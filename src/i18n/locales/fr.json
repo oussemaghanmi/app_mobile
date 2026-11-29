@@ -561,7 +561,11 @@
     "error": "L'alerte n'a pas pu être envoyée. Réessayez ou appelez le 190.",
     "notifTitle": "Alerte SOS en cours",
     "notifBody": "Votre position est partagée avec vos proches. Ouvrez l'application pour arrêter l'alerte.",
-    "channelName": "Partage de position (SOS)"
+    "channelName": "Partage de position (SOS)",
+    "queuedNotifTitle": "Alerte SOS en attente",
+    "queuedNotifBody": "Pas de connexion : l'alerte partira dès le retour du réseau, si l'écran SOS reste ouvert. En cas de danger, appelez le 190.",
+    "sentNotifTitle": "Alerte SOS envoyée",
+    "sentNotifBody": "Le réseau est revenu : vos proches ont été prévenus."
   },
   "alerts": {
     "channelName": "Alertes de sécurité",

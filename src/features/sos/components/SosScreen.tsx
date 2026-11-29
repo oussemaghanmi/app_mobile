@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react';
+import { useCallback, useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { Icon } from '@/components/ui/Icon';
@@ -6,6 +6,7 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { useSos } from '../hooks';
 import type { LocationProvider } from '../location';
 import { defaultLocationProvider } from '../nativeLocation';
+import { notifySos, type SosNotificationKind } from '../notifications';
 
 /** Écran SOS (#139) : déclenchement en deux étapes, appel du 190, partage de position pendant l'alerte, arrêt. */
 export default function SosScreen({ location }: { location?: LocationProvider }) {
@@ -20,7 +21,15 @@ export default function SosScreen({ location }: { location?: LocationProvider })
       }),
     [t],
   );
-  const { state, start, stop } = useSos(profile?.id ?? '', location ?? native);
+  const notify = useCallback(
+    (kind: SosNotificationKind) =>
+      void notifySos({
+        title: t(kind === 'queued' ? 'sos.queuedNotifTitle' : 'sos.sentNotifTitle'),
+        body: t(kind === 'queued' ? 'sos.queuedNotifBody' : 'sos.sentNotifBody'),
+      }).catch(() => undefined),
+    [t],
+  );
+  const { state, start, stop } = useSos(profile?.id ?? '', location ?? native, notify);
   const [confirming, setConfirming] = useState(false);
   const [share, setShare] = useState(false);
   const titleId = useId();

@@ -561,7 +561,11 @@
     "error": "The alert could not be sent. Try again or call 190.",
     "notifTitle": "SOS alert in progress",
     "notifBody": "Your location is being shared with your loved ones. Open the app to stop the alert.",
-    "channelName": "Location sharing (SOS)"
+    "channelName": "Location sharing (SOS)",
+    "queuedNotifTitle": "SOS alert waiting",
+    "queuedNotifBody": "No connection: the alert will be sent as soon as the network is back, if the SOS screen stays open. In danger, call 190.",
+    "sentNotifTitle": "SOS alert sent",
+    "sentNotifBody": "The network is back: your loved ones have been notified."
   },
   "alerts": {
     "channelName": "Safety alerts",

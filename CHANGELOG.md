@@ -39,7 +39,8 @@ Première version utilisable (procédure de publication : `docs/MISE-EN-PRODUCTI
   un incident, avec consentement, effacée à sa fermeture ; 20 zones actives au plus (#115).
 - **SOS** : déclenchement en deux étapes, appel du 190, alerte du cercle, partage de position à la demande pendant que
   l'application est ouverte, envoi différé hors connexion (#139). Sur Android, un service d'avant-plan garde le partage
-  actif écran verrouillé, avec une notification permanente, sans position en arrière-plan (#139).
+  actif écran verrouillé, avec une notification permanente, sans position en arrière-plan (#139). Hors connexion, une
+  notification locale signale l'alerte en attente, puis son envoi (#139).
 - **Notifications push** des alertes (fonction `send-alert`, Android) : prénom et type d'alerte seulement, jamais de
   position ni de donnée de santé ; jeton retiré à la déconnexion (#116). Envoi réel après le projet Firebase (#110).
 - **« Allez-vous bien ? »** : vérification quotidienne à l'heure choisie, ouverte par le serveur, escalade vers le

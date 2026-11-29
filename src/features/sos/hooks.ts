@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { enqueue, flush } from '@/lib/offlineQueue';
 import * as api from './api';
 import { LOCATION_SEND_INTERVAL_MS, type LocationProvider, webLocationProvider } from './location';
+import type { SosNotificationKind } from './notifications';
 
 export type SosNotice = 'not_configured' | 'queued' | 'sharing_denied' | 'error';
 
@@ -22,7 +23,12 @@ const newId = () =>
     ? crypto.randomUUID()
     : `${Date.now()}-${Math.random()}`;
 
-export function useSos(patientId: string, location: LocationProvider = webLocationProvider) {
+export function useSos(
+  patientId: string,
+  location: LocationProvider = webLocationProvider,
+  /** Notification locale hors connexion : alerte en attente, puis envoyée (#139). */
+  notify: (kind: SosNotificationKind) => void = () => undefined,
+) {
   const [state, setState] = useState<SosState>({ phase: 'idle' });
   const stopWatch = useRef<(() => void) | null>(null);
   const lastSent = useRef(0);
@@ -76,6 +82,7 @@ export function useSos(patientId: string, location: LocationProvider = webLocati
           createdAt: new Date().toISOString(),
         });
         setState({ phase: 'queued' });
+        notify('queued');
         return;
       }
       setState({ phase: 'starting' });
@@ -85,7 +92,7 @@ export function useSos(patientId: string, location: LocationProvider = webLocati
         setState({ phase: 'idle', notice: 'error' });
       }
     },
-    [activate],
+    [activate, notify],
   );
 
   const stop = useCallback(async () => {
@@ -108,11 +115,12 @@ export function useSos(patientId: string, location: LocationProvider = webLocati
       void flush<QueuedSos>('sos', async (a) => {
         setState({ phase: 'starting' });
         await activate(a.payload.shareLocation);
+        notify('sent');
       });
     };
     window.addEventListener('online', onOnline);
     return () => window.removeEventListener('online', onOnline);
-  }, [activate]);
+  }, [activate, notify]);
 
   useEffect(() => stopSharing, []);
 
