@@ -17,9 +17,7 @@ export function onSessionChange(cb: (session: Session | null) => void): () => vo
 }
 
 /** S'abonne à tous les événements d'authentification (ex: PASSWORD_RECOVERY). */
-export function onAuthStateChange(
-  cb: (event: string, session: Session | null) => void,
-): () => void {
+export function onAuthStateChange(cb: (event: string, session: Session | null) => void): () => void {
   const { data } = supabase.auth.onAuthStateChange((event, session) => cb(event, session));
   return () => data.subscription.unsubscribe();
 }
@@ -97,11 +95,7 @@ export function authErrorKey(
 }
 
 /** Inscription d'un nouveau patient (le trigger DB crée automatiquement le profil patient). */
-export async function signUp(
-  email: string,
-  password: string,
-  firstName: string,
-): Promise<AuthResult> {
+export async function signUp(email: string, password: string, firstName: string): Promise<AuthResult> {
   const { data, error } = await supabase.auth.signUp({
     email,
     password,

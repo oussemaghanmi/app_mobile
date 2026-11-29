@@ -32,6 +32,13 @@
 
         </activity>
 
+        <!-- Partage de position pendant une alerte SOS, écran verrouillé (#139) : démarré seulement par un geste de la
+             personne, application visible ; arrêté avec l'alerte. -->
+        <service
+            android:name=".sos.SosLocationService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -53,6 +60,9 @@
          arrière-plan (ACCESS_BACKGROUND_LOCATION) : elle exige une déclaration Google Play (#140) et relève de #119. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Service d'avant-plan de type position pendant une alerte SOS (#139) ; ne donne PAS la position en arrière-plan. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <!-- Lecture du code QR d'un appareil par la caméra de la vue web (#137) ; aucune image n'est conservée. -->
     <uses-permission android:name="android.permission.CAMERA" />
 </manifest>
