@@ -49,4 +49,8 @@
     <!-- Rappels médicamenteux à l'heure exacte (Android 12+) ; sans cette autorisation, Android
          peut décaler légèrement la notification. POST_NOTIFICATIONS est déclarée par le plugin. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- SOS et partage de position à la demande (#139) : position PENDANT l'utilisation seulement. Aucune position en
+         arrière-plan (ACCESS_BACKGROUND_LOCATION) : elle exige une déclaration Google Play (#140) et relève de #119. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 </manifest>

@@ -295,6 +295,13 @@ APNs) ; secret `FCM_SERVICE_ACCOUNT` (`docs/PIPELINE.md`). Tests : `jetons_appar
 `checkin_missed` et l'alerte est diffusée par la logique partagée `supabase/functions/_shared/dispatch.ts`, **même si
 le téléphone s'est éteint**. Une vérification acquittée n'alerte jamais (testé dans `verifications.test.sql`).
 
+**SOS (#139)** : écran `/patient/sos`, déclenchement en deux étapes, appel du 190 par le numéroteur. « Prévenir mes
+proches » ouvre un événement `sos` et appelle `send-alert` ; si la personne coche « Partager ma position », son
+consentement est enregistré (`safety_settings`) et la position est envoyée pendant que l'application est ouverte
+(géolocalisation de la vue web, au plus toutes les 20 secondes), derrière l'interface `LocationProvider` que
+l'implémentation native reprendra (#119, #147). Hors ligne, l'alerte attend dans `src/lib/offlineQueue.ts` et part
+une seule fois au retour du réseau. Permissions : position pendant l'utilisation seulement (Android et iOS).
+
 Garde-fous complémentaires :
 - **Changement de rôle impossible** : `revoke update on profiles` puis `grant update (first_name, …)`
   sans la colonne `role`. Seul `service_role` promeut un médecin ou un infirmier.

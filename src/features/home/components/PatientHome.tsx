@@ -17,6 +17,7 @@ const QUICK: { to: string; key: string; icon: IconName; warm?: boolean }[] = [
   { to: 'calendar', key: 'sections.calendar', icon: 'calendar', warm: true },
   { to: 'tracking', key: 'sections.tracking', icon: 'chart' },
   { to: 'assistant', key: 'sections.bot', icon: 'bot' },
+  { to: 'sos', key: 'sections.sos', icon: 'alert', warm: true },
 ];
 /** Écran d'accueil — cahier des charges §1 */
 export default function PatientHome() {

@@ -11,6 +11,7 @@ import MedicationsScreen from '@/features/medicaments/components/MedicationsScre
 import JournalScreen from '@/features/journal/components/JournalScreen';
 import CommunityScreen from '@/features/communaute/components/CommunityScreen';
 import CrohnBotScreen from '@/features/crohnbot/components/CrohnBotScreen';
+import SosScreen from '@/features/sos/components/SosScreen';
 import Settings from '@/features/settings/components/Settings';
 import PatientRecord from '@/features/professional/components/PatientRecord';
 import TrackingScreen from '@/features/suivi/components/TrackingScreen';
@@ -272,6 +273,12 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
 
   it('Assistant CrohnBot', async () => {
     const { container } = inRouter(<CrohnBotScreen />);
+    await screen.findByRole('heading', { level: 1 });
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('SOS', async () => {
+    const { container } = inRouter(<SosScreen />);
     await screen.findByRole('heading', { level: 1 });
     expect(await seriousViolations(container)).toEqual([]);
   });
