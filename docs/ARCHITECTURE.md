@@ -294,6 +294,11 @@ APNs) ; secret `FCM_SERVICE_ACCOUNT` (`docs/PIPELINE.md`). Tests : `jetons_appar
 `service_role`) appelle `process_missed_checkins()` : toute échéance dépassée sans réponse ouvre un événement
 `checkin_missed` et l'alerte est diffusée par la logique partagée `supabase/functions/_shared/dispatch.ts`, **même si
 le téléphone s'est éteint**. Une vérification acquittée n'alerte jamais (testé dans `verifications.test.sql`).
+Depuis la migration 0025, c'est le **serveur** qui ouvre la vérification à l'heure choisie (`open_scheduled_checkins()`,
+appelée par `process-checkins` avant l'escalade, plage de silence comprise) : une notification locale ne réveille pas
+l'application fermée, et une personne qui ne répond pas doit quand même déclencher l'escalade. Le téléphone programme une
+notification quotidienne à boutons (`src/features/verification/notifications.ts`, jamais effacée par les rappels de
+médicaments) et répond par `answer_checkin()` depuis l'écran `/patient/checkin` ; réglages dans Paramètres.
 
 **SOS (#139)** : écran `/patient/sos`, déclenchement en deux étapes, appel du 190 par le numéroteur. « Prévenir mes
 proches » ouvre un événement `sos` et appelle `send-alert` ; si la personne coche « Partager ma position », son

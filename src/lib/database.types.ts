@@ -1395,6 +1395,10 @@ export type Database = {
         Args: { p_connection?: string; p_display_name: string; p_patient: string };
         Returns: string;
       };
+      current_checkin: {
+        Args: Record<PropertyKey, never>;
+        Returns: Database['public']['Tables']['pending_checkins']['Row'][];
+      };
       delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined };
       export_my_data: { Args: Record<PropertyKey, never>; Returns: Json };
       forget_device_tokens: { Args: { p_tokens: string[] }; Returns: number };
@@ -1417,6 +1421,7 @@ export type Database = {
         }[];
       };
       my_role: { Args: Record<PropertyKey, never>; Returns: Database['public']['Enums']['app_role'] };
+      open_scheduled_checkins: { Args: Record<PropertyKey, never>; Returns: number };
       process_missed_checkins: {
         Args: Record<PropertyKey, never>;
         Returns: { checkin_id: string; event_id: string; patient_id: string }[];

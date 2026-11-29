@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useRecoveryDeepLink } from '@/features/auth/useRecoveryDeepLink';
+import { useCheckinActions } from '@/features/verification/useCheckinActions';
 import { useTranslation } from 'react-i18next';
 import { RequireRole } from '@/features/auth/components/RequireRole';
 import { useAuth } from '@/features/auth/AuthProvider';
@@ -21,6 +22,7 @@ const CommunityScreen = lazy(() => import('@/features/communaute/components/Comm
 const JournalScreen = lazy(() => import('@/features/journal/components/JournalScreen'));
 const TrackingScreen = lazy(() => import('@/features/suivi/components/TrackingScreen'));
 const SosScreen = lazy(() => import('@/features/sos/components/SosScreen'));
+const CheckinScreen = lazy(() => import('@/features/verification/components/CheckinScreen'));
 const CalendarScreen = lazy(() => import('@/features/calendrier/components/CalendarScreen'));
 const CrohnBotScreen = lazy(() => import('@/features/crohnbot/components/CrohnBotScreen'));
 const Settings = lazy(() => import('@/features/settings/components/Settings'));
@@ -57,6 +59,8 @@ function RootRedirect() {
 export default function App() {
   // Lien « Mot de passe oublié » ouvert dans l'APK (#88).
   useRecoveryDeepLink();
+  // Réponse à « Allez-vous bien ? » depuis la notification (#120).
+  useCheckinActions();
   return (
     <Suspense fallback={<ScreenFallback />}>
       <Routes>
@@ -79,6 +83,7 @@ export default function App() {
             <Route path="calendar" element={<CalendarScreen />} />
             <Route path="tracking" element={<TrackingScreen />} />
             <Route path="sos" element={<SosScreen />} />
+            <Route path="checkin" element={<CheckinScreen />} />
             <Route path="assistant" element={<CrohnBotScreen />} />
             <Route path="settings" element={<Settings />} />
           </Route>

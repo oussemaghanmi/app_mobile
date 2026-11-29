@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/features/auth/AuthProvider';
+import { CheckinSettingsSection } from '@/features/verification/components/CheckinSettingsSection';
 import * as api from '../api';
 import {
   checkPermission,
@@ -151,6 +152,8 @@ export default function Settings() {
         ))}
         {isPatient && reminderNote && <p className="text-sm text-ink/70">{t(reminderNote)}</p>}
       </section>
+
+      {isPatient && <CheckinSettingsSection patientId={profile.id} />}
 
       {isPatient && (
         <section className="card flex flex-col gap-2">

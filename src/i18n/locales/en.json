@@ -558,5 +558,32 @@
     "stopped": "Alert stopped. Your location is no longer shared.",
     "queued": "No connection: the alert will be sent as soon as the network is back. Call 190 if needed.",
     "error": "The alert could not be sent. Try again or call 190."
+  },
+  "checkin": {
+    "title": "Are you OK?",
+    "question": "Are you OK?",
+    "ok": "Yes, I'm fine",
+    "help": "No, call emergency services",
+    "limit": "This feature does not replace an emergency service and can be wrong.",
+    "error": "The answer could not be sent. Try again or call 190.",
+    "none": "No check-in waiting right now.",
+    "thanks": "Thank you, noted. Have a good day!",
+    "helpSent": "Your relatives have been alerted. The dialer opens with 190.",
+    "helpCall": "Your answer is recorded. Call 190 if you need help.",
+    "settingsTitle": "“Are you OK?” check-in",
+    "settingsText": "Every day at the time you choose, the app asks if you are OK. If you do not answer in time, your relatives who receive your alerts are notified.",
+    "enable": "Turn on the daily check-in",
+    "time": "Check-in time",
+    "delay": "Time to answer",
+    "minutes": "{{count}} minutes",
+    "quiet": "Quiet hours (optional)",
+    "quietStart": "Start",
+    "quietEnd": "End",
+    "iphoneSilent": "On an iPhone in silent mode, the notification may not ring.",
+    "saved": "Settings saved.",
+    "savedWeb": "Settings saved. The daily notification works in the app installed on the phone.",
+    "needTime": "Choose a time to turn on the check-in.",
+    "needBoth": "Enter both the start and end of quiet hours, or neither.",
+    "notifDenied": "Settings saved, but notifications are blocked: allow them in the phone settings."
   }
 }

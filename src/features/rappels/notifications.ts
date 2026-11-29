@@ -1,5 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
+import { CHECKIN_NOTIFICATION_ID } from '@/features/verification/notifications';
 
 export interface Reminder {
   /** Identifiant de la prise (uuid). */
@@ -33,12 +34,14 @@ export async function requestPermission(): Promise<ReminderPermission> {
   return display === 'granted' ? 'granted' : display === 'denied' ? 'denied' : 'prompt';
 }
 
-/** Annule tous les rappels programmés par l'application. */
+/** Annule tous les rappels de médicaments programmés (pas la vérification « Allez-vous bien ? »). */
 export async function cancelAllReminders(): Promise<void> {
   if (!remindersSupported()) return;
   const { notifications } = await LocalNotifications.getPending();
-  if (notifications.length) {
-    await LocalNotifications.cancel({ notifications: notifications.map((n) => ({ id: n.id })) });
+  // La vérification quotidienne « Allez-vous bien ? » n'est pas un rappel : elle n'est jamais annulée ici (#120).
+  const reminders = notifications.filter((n) => n.id !== CHECKIN_NOTIFICATION_ID);
+  if (reminders.length) {
+    await LocalNotifications.cancel({ notifications: reminders.map((n) => ({ id: n.id })) });
   }
 }
 
