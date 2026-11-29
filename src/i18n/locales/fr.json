@@ -558,7 +558,10 @@
     "stop": "Arrêter l'alerte",
     "stopped": "Alerte arrêtée. Votre position n'est plus partagée.",
     "queued": "Pas de connexion : l'alerte sera envoyée dès le retour du réseau. Appelez le 190 si besoin.",
-    "error": "L'alerte n'a pas pu être envoyée. Réessayez ou appelez le 190."
+    "error": "L'alerte n'a pas pu être envoyée. Réessayez ou appelez le 190.",
+    "notifTitle": "Alerte SOS en cours",
+    "notifBody": "Votre position est partagée avec vos proches. Ouvrez l'application pour arrêter l'alerte.",
+    "channelName": "Partage de position (SOS)"
   },
   "alerts": {
     "channelName": "Alertes de sécurité",
