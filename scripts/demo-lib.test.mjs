@@ -52,4 +52,21 @@ describe('démonstration locale', () => {
       receives_alerts: true,
     });
   });
+
+  it('partage de connexion iPhone : préféré aux cartes virtuelles VirtualBox, Hyper-V et WSL', () => {
+    const ifs = {
+      'VirtualBox Host-Only Network': [{ family: 'IPv4', address: '192.168.56.1', internal: false }],
+      'vEthernet (WSL)': [{ family: 'IPv4', address: '172.29.16.1', internal: false }],
+      'Ethernet 3': [{ family: 'IPv4', address: '172.20.10.3', internal: false }],
+    };
+    expect(lanAddress(ifs)).toBe('172.20.10.3');
+  });
+
+  it("sans partage iPhone : le Wi-Fi domestique plutôt qu'un VPN", () => {
+    const ifs = {
+      Tailscale: [{ family: 'IPv4', address: '100.101.102.103', internal: false }],
+      'Wi-Fi': [{ family: 4, address: '10.0.0.12', internal: false }],
+    };
+    expect(lanAddress(ifs)).toBe('10.0.0.12');
+  });
 });
