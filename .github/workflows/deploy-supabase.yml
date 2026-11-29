@@ -35,10 +35,12 @@ jobs:
       - run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
       - name: Migrations
         run: supabase db push
-      - name: Edge Functions (crohnbot)
+      - name: Edge Functions (crohnbot, send-alert)
         run: |
-          if [ -d supabase/functions/crohnbot ]; then
-            supabase functions deploy crohnbot --project-ref "$SUPABASE_PROJECT_REF"
-          else
-            echo "supabase/functions/crohnbot absent : rien à déployer"
-          fi
+          for fn in crohnbot send-alert; do
+            if [ -d "supabase/functions/$fn" ]; then
+              supabase functions deploy "$fn" --project-ref "$SUPABASE_PROJECT_REF"
+            else
+              echo "supabase/functions/$fn absent : rien à déployer"
+            fi
+          done

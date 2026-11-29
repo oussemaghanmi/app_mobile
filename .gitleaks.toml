@@ -7,3 +7,8 @@ description = "Valeurs factices documentées"
 paths = [
   '''\.env\.example$''',
 ]
+regexes = [
+  # Jeton d'inscription FICTIF des tests des QR d'appareils (src/features/appareils/qr.test.ts, #137) : tout
+  # l'alphabet des jetons, dans l'ordre ; aucun jeton réel n'est jamais écrit dans le code (ils naissent en base).
+  '''ABCDEFGHJKMNPQRSTUVWXYZ234567892''',
+]

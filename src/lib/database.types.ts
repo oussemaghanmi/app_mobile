@@ -331,6 +331,101 @@ export type Database = {
           },
         ];
       };
+      device_enrollments: {
+        Row: {
+          connection: string;
+          created_at: string;
+          created_by: string | null;
+          device_id: string | null;
+          display_name: string;
+          expires_at: string;
+          id: string;
+          patient_id: string;
+          token_hash: string;
+          used_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          connection?: string;
+          created_at?: string;
+          created_by?: string | null;
+          device_id?: string | null;
+          display_name: string;
+          expires_at?: string;
+          id?: string;
+          patient_id: string;
+          token_hash: string;
+          used_at?: string | null;
+        };
+        Update: {
+          connection?: string;
+          created_at?: string;
+          created_by?: string | null;
+          device_id?: string | null;
+          display_name?: string;
+          expires_at?: string;
+          id?: string;
+          patient_id?: string;
+          token_hash?: string;
+          used_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'device_enrollments_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'device_enrollments_device_id_fkey';
+            columns: ['device_id'];
+            isOneToOne: false;
+            referencedRelation: 'health_devices';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'device_enrollments_patient_id_fkey';
+            columns: ['patient_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      device_tokens: {
+        Row: {
+          created_at: string;
+          platform: string;
+          token: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          platform: string;
+          token: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          platform?: string;
+          token?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'device_tokens_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       health_devices: {
         Row: {
           connection: string;
@@ -972,6 +1067,8 @@ export type Database = {
       };
       safety_events: {
         Row: {
+          alert_recipients: number | null;
+          alert_sent_at: string | null;
           closed_at: string | null;
           created_at: string;
           id: string;
@@ -982,6 +1079,8 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          alert_recipients?: number | null;
+          alert_sent_at?: string | null;
           closed_at?: string | null;
           created_at?: string;
           id?: string;
@@ -991,6 +1090,8 @@ export type Database = {
           zone_id?: string | null;
         };
         Update: {
+          alert_recipients?: number | null;
+          alert_sent_at?: string | null;
           closed_at?: string | null;
           created_at?: string;
           id?: string;
@@ -1177,6 +1278,16 @@ export type Database = {
         Returns: undefined;
       };
       admin_unassign: { Args: { p_patient: string; p_professional: string }; Returns: undefined };
+      alert_targets: {
+        Args: { p_event: string };
+        Returns: {
+          kind: string;
+          patient_first_name: string;
+          platform: string;
+          recipient_language: string;
+          token: string;
+        }[];
+      };
       can_receive_alerts: { Args: { p_patient: string }; Returns: boolean };
       circle_overview: {
         Args: Record<PropertyKey, never>;
@@ -1191,10 +1302,16 @@ export type Database = {
           status: string;
         }[];
       };
+      claim_alert_dispatch: { Args: { p_event: string }; Returns: string };
       consume_chatbot_quota: { Args: { p_limit?: number }; Returns: number };
       create_circle_invitation: { Args: { p_receives_alerts?: boolean }; Returns: string };
+      create_device_enrollment: {
+        Args: { p_connection?: string; p_display_name: string; p_patient: string };
+        Returns: string;
+      };
       delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined };
       export_my_data: { Args: Record<PropertyKey, never>; Returns: Json };
+      forget_device_tokens: { Args: { p_tokens: string[] }; Returns: number };
       generate_intakes: { Args: { p_days?: number }; Returns: number };
       in_my_care_team: { Args: { p_profile: string }; Returns: boolean };
       in_my_circle: { Args: { p_patient: string }; Returns: boolean };
@@ -1214,6 +1331,9 @@ export type Database = {
         }[];
       };
       my_role: { Args: Record<PropertyKey, never>; Returns: Database['public']['Enums']['app_role'] };
+      record_alert_dispatch: { Args: { p_event: string; p_recipients: number }; Returns: undefined };
+      redeem_device_enrollment: { Args: { p_token: string }; Returns: string };
+      register_device_token: { Args: { p_platform: string; p_token: string }; Returns: undefined };
     };
     Enums: {
       app_role: 'patient' | 'doctor' | 'nurse';

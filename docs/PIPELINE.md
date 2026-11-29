@@ -48,6 +48,15 @@ npx supabase secrets set ANTHROPIC_API_KEY=sk-ant-... --project-ref <ref>
 npx supabase secrets set CROHNBOT_MODEL=claude-haiku-5-5 --project-ref <ref>   # optionnel
 ```
 
+Secret **Supabase** pour les alertes push (`send-alert`, #116), une fois le projet Firebase créé (#110) : le fichier JSON
+du compte de service Firebase (*Paramètres du projet → Comptes de service → Générer une nouvelle clé privée*), passé
+**depuis un fichier**, jamais collé dans un chat ni commité :
+```bash
+npx supabase secrets set FCM_SERVICE_ACCOUNT="$(cat chemin/vers/compte-de-service.json)" --project-ref <ref>
+```
+Sans lui, `send-alert` répond `503 not_configured` et ne consomme pas la diffusion de l'événement.
+`SUPABASE_SERVICE_ROLE_KEY` est fournie automatiquement aux Edge Functions par Supabase.
+
 ## Protection des branches
 
 À faire une fois par le propriétaire du dépôt : la session Claude Code n'a pas les droits

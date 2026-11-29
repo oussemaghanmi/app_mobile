@@ -426,3 +426,8 @@ enabled = true
 enabled = true
 # Le JWT est vérifié par la passerelle puis par la fonction (auth.getUser).
 verify_jwt = true
+
+[functions.send-alert]
+enabled = true
+# Alerte de sécurité (#116) : JWT vérifié par la passerelle puis par la fonction ; service_role utilisée ensuite.
+verify_jwt = true
