@@ -65,7 +65,8 @@
     "home": "Accueil",
     "settings": "Paramètres",
     "bot": "CrohnBot",
-    "tracking": "Mon suivi"
+    "tracking": "Mon suivi",
+    "sos": "SOS"
   },
   "settings": {
     "profile": "Profil patient",
@@ -538,5 +539,24 @@
     "date": "Date",
     "value": "Valeur",
     "lastOfDay": "Si vous avez fait plusieurs saisies le même jour, la dernière est affichée."
+  },
+  "sos": {
+    "title": "SOS",
+    "subtitle": "Prévenir vos proches ou appeler les secours",
+    "limit": "Cette fonction ne remplace pas un service d'urgence. En cas de danger immédiat, appelez le 190.",
+    "button": "Déclencher une alerte SOS",
+    "confirmTitle": "Envoyer une alerte ?",
+    "confirmText": "Vos proches qui reçoivent vos alertes seront prévenus.",
+    "shareLocation": "Partager ma position pendant l'alerte",
+    "alertCircle": "Prévenir mes proches",
+    "active": "Alerte en cours",
+    "notified": "Proches prévenus : {{count}}",
+    "notConfigured": "Les notifications ne sont pas encore disponibles : vos proches verront l'alerte en ouvrant l'application.",
+    "sharingOn": "Votre position est partagée avec vos proches tant que l'alerte est en cours.",
+    "sharingDenied": "Position non partagée : l'autorisation de localisation a été refusée.",
+    "stop": "Arrêter l'alerte",
+    "stopped": "Alerte arrêtée. Votre position n'est plus partagée.",
+    "queued": "Pas de connexion : l'alerte sera envoyée dès le retour du réseau. Appelez le 190 si besoin.",
+    "error": "L'alerte n'a pas pu être envoyée. Réessayez ou appelez le 190."
   }
 }
