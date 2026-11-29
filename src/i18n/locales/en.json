@@ -538,5 +538,14 @@
     "date": "Date",
     "value": "Value",
     "lastOfDay": "If you made several entries on the same day, the latest one is shown."
+  },
+  "alerts": {
+    "channelName": "Safety alerts",
+    "pushTitle": "Safety alerts",
+    "pushText": "Get a notification when a relative or patient in your circle triggers an alert.",
+    "pushEnable": "Turn on alert notifications",
+    "pushEnabled": "Alert notifications are on for this phone.",
+    "pushDenied": "Notifications are blocked: allow them in the phone settings.",
+    "pushError": "Alert notifications are not available yet. Try again later."
   }
 }

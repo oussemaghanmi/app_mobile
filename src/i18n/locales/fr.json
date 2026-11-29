@@ -538,5 +538,14 @@
     "date": "Date",
     "value": "Valeur",
     "lastOfDay": "Si vous avez fait plusieurs saisies le même jour, la dernière est affichée."
+  },
+  "alerts": {
+    "channelName": "Alertes de sécurité",
+    "pushTitle": "Alertes de sécurité",
+    "pushText": "Recevez une notification quand un proche ou un patient de votre cercle déclenche une alerte.",
+    "pushEnable": "Activer les notifications d'alerte",
+    "pushEnabled": "Les notifications d'alerte sont activées sur ce téléphone.",
+    "pushDenied": "Les notifications sont bloquées : autorisez-les dans les paramètres du téléphone.",
+    "pushError": "Les notifications d'alerte ne sont pas encore disponibles. Réessayez plus tard."
   }
 }
