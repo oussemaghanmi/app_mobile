@@ -67,6 +67,11 @@ L'administration lui retire tout accès :
 Il ne voit alors plus aucun dossier ; ses prescriptions et observations restent visibles des soignants affectés au
 patient, avec leur auteur. **Ne jamais** supprimer ses écritures pour débloquer la suppression du compte.
 
+S'il tente de supprimer son compte (même après être repassé « patient »), `delete_my_account()` refuse avec le
+message `caregiver_has_history` (migration `0017_suppression_soignant.sql`) et rien n'est effacé. Un soignant qui
+n'a écrit aucune prescription ni observation peut, lui, supprimer son compte. Procédure et refus testés dans
+`supabase/tests/suppression_soignant.test.sql`.
+
 ## Modération de la communauté
 **Règle** : dès **3 signalements** de personnes différentes, une publication ou un commentaire est **masqué
 automatiquement** (déclencheur `auto_hide_reported`, migration 0006) ; son auteur le voit toujours, les autres non.
