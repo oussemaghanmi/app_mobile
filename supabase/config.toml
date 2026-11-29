@@ -431,3 +431,9 @@ verify_jwt = true
 enabled = true
 # Alerte de sécurité (#116) : JWT vérifié par la passerelle puis par la fonction ; service_role utilisée ensuite.
 verify_jwt = true
+
+[functions.process-checkins]
+enabled = true
+# Escalade « Allez-vous bien ? » (#120) : appelée par la tâche planifiée avec la clé service_role (vérifiée aussi
+# par la fonction, en temps constant).
+verify_jwt = true

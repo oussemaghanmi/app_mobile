@@ -3,7 +3,7 @@
 // avec la clé publique d'une paire générée pour le test.
 // Lancer : deno test --allow-net --allow-env supabase/functions/send-alert/
 import assert from 'node:assert/strict';
-import { alertText } from './messages.ts';
+import { alertText } from '../_shared/messages.ts';
 
 type Handler = (req: Request) => Response | Promise<Response>;
 

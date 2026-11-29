@@ -179,6 +179,45 @@ export type Database = {
           },
         ];
       };
+      checkin_settings: {
+        Row: {
+          check_time: string | null;
+          enabled: boolean;
+          patient_id: string;
+          quiet_end: string | null;
+          quiet_start: string | null;
+          response_minutes: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          check_time?: string | null;
+          enabled?: boolean;
+          patient_id?: string;
+          quiet_end?: string | null;
+          quiet_start?: string | null;
+          response_minutes?: number;
+          updated_at?: string;
+        };
+        Update: {
+          check_time?: string | null;
+          enabled?: boolean;
+          patient_id?: string;
+          quiet_end?: string | null;
+          quiet_start?: string | null;
+          response_minutes?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'checkin_settings_patient_id_fkey';
+            columns: ['patient_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       circle_invitations: {
         Row: {
           code_hash: string;
@@ -715,6 +754,52 @@ export type Database = {
           },
           {
             foreignKeyName: 'nursing_notes_patient_id_fkey';
+            columns: ['patient_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      pending_checkins: {
+        Row: {
+          answered_at: string | null;
+          due_at: string;
+          event_id: string | null;
+          id: string;
+          patient_id: string;
+          sent_at: string;
+          status: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          answered_at?: string | null;
+          due_at: string;
+          event_id?: string | null;
+          id?: string;
+          patient_id: string;
+          sent_at?: string;
+          status?: string;
+        };
+        Update: {
+          answered_at?: string | null;
+          due_at?: string;
+          event_id?: string | null;
+          id?: string;
+          patient_id?: string;
+          sent_at?: string;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'pending_checkins_event_id_fkey';
+            columns: ['event_id'];
+            isOneToOne: false;
+            referencedRelation: 'safety_events';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'pending_checkins_patient_id_fkey';
             columns: ['patient_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
@@ -1288,6 +1373,7 @@ export type Database = {
           token: string;
         }[];
       };
+      answer_checkin: { Args: { p_checkin: string; p_ok: boolean }; Returns: string };
       can_receive_alerts: { Args: { p_patient: string }; Returns: boolean };
       circle_overview: {
         Args: Record<PropertyKey, never>;
@@ -1318,9 +1404,17 @@ export type Database = {
       is_assigned_to: { Args: { p_patient: string }; Returns: boolean };
       monthly_adherence: { Args: { p_month?: string }; Returns: number };
       my_role: { Args: Record<PropertyKey, never>; Returns: Database['public']['Enums']['app_role'] };
+      process_missed_checkins: {
+        Args: Record<PropertyKey, never>;
+        Returns: { checkin_id: string; event_id: string; patient_id: string }[];
+      };
       record_alert_dispatch: { Args: { p_event: string; p_recipients: number }; Returns: undefined };
       redeem_device_enrollment: { Args: { p_token: string }; Returns: string };
       register_device_token: { Args: { p_platform: string; p_token: string }; Returns: undefined };
+      start_checkin: {
+        Args: Record<PropertyKey, never>;
+        Returns: Database['public']['Tables']['pending_checkins']['Row'];
+      };
     };
     Enums: {
       app_role: 'patient' | 'doctor' | 'nurse';

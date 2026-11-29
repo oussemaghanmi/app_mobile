@@ -57,6 +57,12 @@ npx supabase secrets set FCM_SERVICE_ACCOUNT="$(cat chemin/vers/compte-de-servic
 Sans lui, `send-alert` répond `503 not_configured` et ne consomme pas la diffusion de l'événement.
 `SUPABASE_SERVICE_ROLE_KEY` est fournie automatiquement aux Edge Functions par Supabase.
 
+**Tâche planifiée « Allez-vous bien ? »** (#120, ADR-0016) : l'escalade sans réponse est faite par le serveur, même si
+le téléphone s'est éteint. Une fois `process-checkins` déployée, créer **une fois** une tâche qui l'appelle chaque
+minute : **Supabase → Integrations → Cron → Create job** (intitulés de l'interface à vérifier au moment de le faire), type *Supabase Edge Function*, fonction `process-checkins`,
+méthode `POST`, planification `* * * * *`, en-tête `Authorization: Bearer <service_role>` (la clé reste dans Supabase,
+jamais dans Git). Sans cette tâche, les vérifications sans réponse ne déclenchent aucune alerte.
+
 ## Protection des branches
 
 À faire une fois par le propriétaire du dépôt : la session Claude Code n'a pas les droits

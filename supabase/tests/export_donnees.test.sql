@@ -1,7 +1,7 @@
 -- Tests de public.export_my_data() (migration 0013) : export complet des données de la personne connectée.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(39);
+select plan(40);
 
 create schema if not exists tests;
 create or replace function tests.create_user(p_id uuid, p_role public.app_role, p_name text)
@@ -99,6 +99,9 @@ insert into public.device_enrollments (patient_id, created_by, token_hash, displ
 insert into public.device_tokens (user_id, token, platform) values
   ('00000000-0000-0000-0000-0000000000a1', 'jeton-push-A', 'android'),
   ('00000000-0000-0000-0000-0000000000f1', 'jeton-push-F', 'ios');
+-- Vérification « Allez-vous bien ? » (0023)
+insert into public.checkin_settings (patient_id, enabled, check_time) values ('00000000-0000-0000-0000-0000000000a1', true, '09:30');
+insert into public.pending_checkins (patient_id, due_at) values ('00000000-0000-0000-0000-0000000000a1', now() + interval '30 minutes');
 insert into public.safe_zones (patient_id, name, center_lat, center_lng, radius_m, status, created_by) values
   ('00000000-0000-0000-0000-0000000000a1', 'zone-A', 36.8, 10.18, 200, 'active', '00000000-0000-0000-0000-0000000000a1');
 insert into public.safety_events (id, patient_id, kind) values
@@ -123,12 +126,12 @@ grant select on export_a to authenticated;
 
 select is(
   (select array_agg(k order by k) from export_a, jsonb_object_keys(j) k),
-  array['appointments', 'care_assignments', 'care_circle', 'chatbot_usage', 'circle_invitations',
+  array['appointments', 'care_assignments', 'care_circle', 'chatbot_usage', 'checkin_settings', 'circle_invitations',
         'community_comments', 'community_posts', 'community_profiles', 'device_enrollments', 'device_tokens', 'health_devices', 'health_measurements',
         'live_locations', 'measurement_types', 'medication_intakes', 'mood_logs', 'nursing_notes',
-        'prescriptions', 'private_journal', 'profiles', 'reports', 'safe_zones', 'safety_event_acks',
+        'pending_checkins', 'prescriptions', 'private_journal', 'profiles', 'reports', 'safe_zones', 'safety_event_acks',
         'safety_events', 'safety_settings', 'symptom_logs']::text[],
-  'les 26 clés exactes');
+  'les 28 clés exactes');
 
 select is((select jsonb_array_length(j->'profiles') from export_a), 1, 'profiles : sa ligne');
 select is((select j->'profiles'->0->>'id' from export_a), '00000000-0000-0000-0000-0000000000a1', 'profiles : la bonne personne');
@@ -171,6 +174,8 @@ select ok((select j->'device_enrollments'->0->>'display_name' = 'inscription-A' 
   'device_enrollments : son inscription, sans l''empreinte du jeton');
 select is((select array_agg(t->>'token') from export_a, jsonb_array_elements(j->'device_tokens') t), array['jeton-push-A'],
   'device_tokens : seulement le sien');
+select ok((select jsonb_array_length(j->'checkin_settings') = 1 and jsonb_array_length(j->'pending_checkins') = 1 from export_a),
+  'checkin_settings et pending_checkins : les siens');
 select ok(
   (select position('00000000-0000-0000-0000-0000000000b1' in j::text) = 0
       and position('-B' in j::text) = 0 from export_a),
