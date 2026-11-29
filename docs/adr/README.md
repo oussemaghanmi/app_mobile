@@ -18,3 +18,4 @@ nouveau qui le remplace (statut « Remplacé par ADR-XXXX »).
 | [0011](0011-types-de-mesure-en-table.md) | Les types de mesure sont une table, pas une contrainte | Accepté |
 | [0012](0012-compte-soignant-avec-historique.md) | Un soignant qui a écrit dans des dossiers ne supprime pas son compte (provisoire) | Accepté (provisoire) |
 | [0013](0013-hebergement-donnees-de-demonstration.md) | Projet Supabase créé maintenant, données de démonstration uniquement (provisoire) | Accepté (provisoire) |
+| [0020](0020-detection-sur-le-telephone-alerte-par-internet.md) | Sécurité du patient : détection sur le téléphone, alerte par Internet, position effacée à la fin de l'incident | Accepté |

@@ -432,6 +432,52 @@ export type Database = {
           },
         ];
       };
+      live_locations: {
+        Row: {
+          accuracy_m: number | null;
+          event_id: string;
+          id: string;
+          lat: number;
+          lng: number;
+          patient_id: string;
+          recorded_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          accuracy_m?: number | null;
+          event_id: string;
+          id?: string;
+          lat: number;
+          lng: number;
+          patient_id?: string;
+          recorded_at?: string;
+        };
+        Update: {
+          accuracy_m?: number | null;
+          event_id?: string;
+          id?: string;
+          lat?: number;
+          lng?: number;
+          patient_id?: string;
+          recorded_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'live_locations_event_id_fkey';
+            columns: ['event_id'];
+            isOneToOne: false;
+            referencedRelation: 'safety_events';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'live_locations_patient_id_fkey';
+            columns: ['patient_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       measurement_types: {
         Row: {
           code: string;
@@ -835,6 +881,174 @@ export type Database = {
           },
         ];
       };
+      safe_zones: {
+        Row: {
+          accepted_at: string | null;
+          center_lat: number;
+          center_lng: number;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          name: string;
+          patient_id: string;
+          radius_m: number;
+          status: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          accepted_at?: string | null;
+          center_lat: number;
+          center_lng: number;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          name: string;
+          patient_id: string;
+          radius_m: number;
+          status?: string;
+        };
+        Update: {
+          accepted_at?: string | null;
+          center_lat?: number;
+          center_lng?: number;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          name?: string;
+          patient_id?: string;
+          radius_m?: number;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'safe_zones_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'safe_zones_patient_id_fkey';
+            columns: ['patient_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      safety_event_acks: {
+        Row: {
+          acked_at: string;
+          event_id: string;
+          member_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          acked_at?: string;
+          event_id: string;
+          member_id?: string;
+        };
+        Update: {
+          acked_at?: string;
+          event_id?: string;
+          member_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'safety_event_acks_event_id_fkey';
+            columns: ['event_id'];
+            isOneToOne: false;
+            referencedRelation: 'safety_events';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'safety_event_acks_member_id_fkey';
+            columns: ['member_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      safety_events: {
+        Row: {
+          closed_at: string | null;
+          created_at: string;
+          id: string;
+          kind: string;
+          patient_id: string;
+          status: string;
+          zone_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          closed_at?: string | null;
+          created_at?: string;
+          id?: string;
+          kind: string;
+          patient_id?: string;
+          status?: string;
+          zone_id?: string | null;
+        };
+        Update: {
+          closed_at?: string | null;
+          created_at?: string;
+          id?: string;
+          kind?: string;
+          patient_id?: string;
+          status?: string;
+          zone_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'safety_events_patient_id_fkey';
+            columns: ['patient_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'safety_events_zone_id_fkey';
+            columns: ['zone_id'];
+            isOneToOne: false;
+            referencedRelation: 'safe_zones';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      safety_settings: {
+        Row: {
+          alert_caregivers: boolean;
+          location_sharing_changed_at: string | null;
+          location_sharing_enabled: boolean;
+          patient_id: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          alert_caregivers?: boolean;
+          location_sharing_changed_at?: string | null;
+          location_sharing_enabled?: boolean;
+          patient_id?: string;
+          updated_at?: string;
+        };
+        Update: {
+          alert_caregivers?: boolean;
+          location_sharing_changed_at?: string | null;
+          location_sharing_enabled?: boolean;
+          patient_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'safety_settings_patient_id_fkey';
+            columns: ['patient_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       stores: {
         Row: {
           address: string | null;
@@ -963,6 +1177,7 @@ export type Database = {
         Returns: undefined;
       };
       admin_unassign: { Args: { p_patient: string; p_professional: string }; Returns: undefined };
+      can_receive_alerts: { Args: { p_patient: string }; Returns: boolean };
       circle_overview: {
         Args: Record<PropertyKey, never>;
         Returns: {
