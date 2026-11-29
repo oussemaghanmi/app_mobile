@@ -567,5 +567,39 @@
     "pushEnabled": "Les notifications d'alerte sont activées sur ce téléphone.",
     "pushDenied": "Les notifications sont bloquées : autorisez-les dans les paramètres du téléphone.",
     "pushError": "Les notifications d'alerte ne sont pas encore disponibles. Réessayez plus tard."
+  },
+  "devices": {
+    "lendTitle": "Prêter un appareil de la clinique",
+    "lendText": "Créez un code à usage unique : le patient le scanne dans l'application pour rattacher l'appareil à son compte.",
+    "name": "Nom de l'appareil",
+    "connection": "Façon de relever les mesures",
+    "connections": {
+      "manual": "Saisie manuelle",
+      "screen_scan": "Photo de l'écran",
+      "ble_standard": "Bluetooth (profil standard)"
+    },
+    "createCode": "Créer le code",
+    "createError": "Le code n'a pas pu être créé. Réessayez.",
+    "qrAlt": "Code QR d'inscription de l'appareil",
+    "manualCode": "Code à saisir",
+    "validity": "Valable 24 heures, une seule fois. Il ne contient aucune donnée de santé.",
+    "another": "Créer un autre code",
+    "scanTitle": "Ajouter un appareil",
+    "scanSubtitle": "Scannez le code donné par votre soignant ou celui de l'emballage",
+    "startScan": "Scanner un code QR",
+    "cameraLabel": "Image de la caméra",
+    "cameraDenied": "La caméra est bloquée : autorisez-la dans les paramètres du téléphone, ou saisissez le code.",
+    "cameraUnavailable": "La caméra n'est pas disponible : saisissez le code.",
+    "manualTitle": "Saisir le code à la main",
+    "addWithCode": "Ajouter l'appareil",
+    "outcome": {
+      "added": "Appareil ajouté à votre compte.",
+      "invalid": "Ce code n'est pas valable (inconnu, expiré ou déjà utilisé). Demandez-en un nouveau à votre soignant.",
+      "error": "L'appareil n'a pas pu être ajouté. Réessayez.",
+      "supported": "Modèle reconnu : {{name}}.",
+      "unsupported": "Ce modèle n'est pas encore pris en charge : saisissez vos mesures à la main ou photographiez l'écran de l'appareil.",
+      "url": "Ce code contient une adresse ({{url}}). Elle n'est pas ouverte automatiquement.",
+      "unknown": "Ce code n'est pas reconnu."
+    }
   }
 }

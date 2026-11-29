@@ -567,5 +567,39 @@
     "pushEnabled": "Alert notifications are on for this phone.",
     "pushDenied": "Notifications are blocked: allow them in the phone settings.",
     "pushError": "Alert notifications are not available yet. Try again later."
+  },
+  "devices": {
+    "lendTitle": "Lend a clinic device",
+    "lendText": "Create a one-time code: the patient scans it in the app to link the device to their account.",
+    "name": "Device name",
+    "connection": "How measurements are taken",
+    "connections": {
+      "manual": "Manual entry",
+      "screen_scan": "Photo of the screen",
+      "ble_standard": "Bluetooth (standard profile)"
+    },
+    "createCode": "Create the code",
+    "createError": "The code could not be created. Try again.",
+    "qrAlt": "Device enrollment QR code",
+    "manualCode": "Code to enter",
+    "validity": "Valid for 24 hours, once. It contains no health data.",
+    "another": "Create another code",
+    "scanTitle": "Add a device",
+    "scanSubtitle": "Scan the code from your caregiver or the packaging",
+    "startScan": "Scan a QR code",
+    "cameraLabel": "Camera view",
+    "cameraDenied": "The camera is blocked: allow it in the phone settings, or enter the code.",
+    "cameraUnavailable": "The camera is not available: enter the code.",
+    "manualTitle": "Enter the code by hand",
+    "addWithCode": "Add the device",
+    "outcome": {
+      "added": "Device added to your account.",
+      "invalid": "This code is not valid (unknown, expired or already used). Ask your caregiver for a new one.",
+      "error": "The device could not be added. Try again.",
+      "supported": "Model recognised: {{name}}.",
+      "unsupported": "This model is not supported yet: enter your measurements by hand or take a photo of the device screen.",
+      "url": "This code contains an address ({{url}}). It is not opened automatically.",
+      "unknown": "This code is not recognised."
+    }
   }
 }

@@ -53,4 +53,6 @@
          arrière-plan (ACCESS_BACKGROUND_LOCATION) : elle exige une déclaration Google Play (#140) et relève de #119. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Lecture du code QR d'un appareil par la caméra de la vue web (#137) ; aucune image n'est conservée. -->
+    <uses-permission android:name="android.permission.CAMERA" />
 </manifest>
