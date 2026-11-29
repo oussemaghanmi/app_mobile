@@ -65,6 +65,8 @@ Première version utilisable (procédure de publication : `docs/MISE-EN-PRODUCTI
 - CI : lint, typecheck, i18n, tests unitaires, build, tests de la base, tests de CrohnBot,
   scan des secrets, parcours de bout en bout Playwright ; APK debug à chaque push ; limite de travail en cours.
 - Mise en ligne : `scripts/mise-en-ligne.sh` (secrets saisis masqués, protection des branches, déploiement).
+- **Démonstration locale** : `npm run demo` démarre une base Supabase locale, des comptes et données fictifs, et ouvre
+  l'application sur le téléphone du même réseau (`docs/ESSAI-TELEPHONE-CLAUDE-LOCAL.md`).
 
 ### Limites connues
 - Textes médicaux en attente de validation par l'équipe soignante (#44).
