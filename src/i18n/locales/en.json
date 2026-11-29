@@ -65,7 +65,8 @@
     "home": "Home",
     "settings": "Settings",
     "bot": "CrohnBot",
-    "tracking": "My tracking"
+    "tracking": "My tracking",
+    "sos": "SOS"
   },
   "settings": {
     "profile": "Patient profile",
@@ -538,6 +539,25 @@
     "date": "Date",
     "value": "Value",
     "lastOfDay": "If you made several entries on the same day, the latest one is shown."
+  },
+  "sos": {
+    "title": "SOS",
+    "subtitle": "Alert your relatives or call for help",
+    "limit": "This feature does not replace an emergency service. In immediate danger, call 190.",
+    "button": "Trigger an SOS alert",
+    "confirmTitle": "Send an alert?",
+    "confirmText": "Your relatives who receive your alerts will be notified.",
+    "shareLocation": "Share my location during the alert",
+    "alertCircle": "Alert my relatives",
+    "active": "Alert in progress",
+    "notified": "Relatives notified: {{count}}",
+    "notConfigured": "Notifications are not available yet: your relatives will see the alert when they open the app.",
+    "sharingOn": "Your location is shared with your relatives while the alert is in progress.",
+    "sharingDenied": "Location not shared: location permission was denied.",
+    "stop": "Stop the alert",
+    "stopped": "Alert stopped. Your location is no longer shared.",
+    "queued": "No connection: the alert will be sent as soon as the network is back. Call 190 if needed.",
+    "error": "The alert could not be sent. Try again or call 190."
   },
   "alerts": {
     "channelName": "Safety alerts",
