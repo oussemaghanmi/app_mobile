@@ -30,17 +30,22 @@ body {
   font-family: 'DM Sans', 'Noto Sans Arabic', 'Segoe UI', sans-serif;
 }
 
-.card {
-  @apply rounded-2xl bg-white p-4 shadow-sm;
-}
-.btn {
-  @apply min-h-11 rounded-xl bg-sage-dark px-4 py-3 font-medium text-white active:brightness-90 disabled:opacity-50;
-}
-.btn-danger {
-  @apply min-h-11 rounded-xl border border-terracotta px-4 py-3 font-medium text-terracotta-dark active:bg-terracotta/10;
-}
-.input {
-  @apply min-h-11 w-full rounded-xl border border-ink/55 bg-white px-3 py-2 focus:border-sage-dark focus:outline-none focus:ring-2 focus:ring-sage/40;
+/* Composants : dans la couche `components` de Tailwind, pour qu'une classe utilitaire placée à côté
+   (bg-terracotta-dark, p-0, min-h-12…) les surcharge. Hors couche, ces règles l'emportent sur toutes les
+   utilitaires et ignorent silencieusement leurs couleurs et tailles (#172). */
+@layer components {
+  .card {
+    @apply rounded-2xl bg-white p-4 shadow-sm;
+  }
+  .btn {
+    @apply min-h-11 rounded-xl bg-sage-dark px-4 py-3 font-medium text-white active:brightness-90 disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply min-h-11 rounded-xl border border-terracotta px-4 py-3 font-medium text-terracotta-dark active:bg-terracotta/10;
+  }
+  .input {
+    @apply min-h-11 w-full rounded-xl border border-ink/55 bg-white px-3 py-2 focus:border-sage-dark focus:outline-none focus:ring-2 focus:ring-sage/40;
+  }
 }
 h1,
 h2 {
