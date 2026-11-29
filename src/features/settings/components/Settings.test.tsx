@@ -112,7 +112,7 @@ describe('<Settings /> — suppressions confirmées', () => {
   });
 
   it('« Supprimer le compte » confirmé et réussi : déconnexion', async () => {
-    vi.mocked(api.deleteMyAccount).mockResolvedValueOnce(true);
+    vi.mocked(api.deleteMyAccount).mockResolvedValueOnce('deleted');
     render(<Settings />);
     await userEvent.click(screen.getByRole('button', { name: 'Supprimer le compte' }));
     const dialog = screen.getByRole('alertdialog', { name: 'Supprimer mon compte' });
@@ -121,13 +121,48 @@ describe('<Settings /> — suppressions confirmées', () => {
     expect(auth.signOut).toHaveBeenCalledTimes(1);
   });
 
-  it('« Supprimer le compte » confirmé mais échoué : pas de déconnexion', async () => {
-    vi.mocked(api.deleteMyAccount).mockResolvedValueOnce(false);
-    render(<Settings />);
+  const confirmAccountDeletion = async () => {
     await userEvent.click(screen.getByRole('button', { name: 'Supprimer le compte' }));
     const dialog = screen.getByRole('alertdialog', { name: 'Supprimer mon compte' });
     await userEvent.click(within(dialog).getByRole('button', { name: 'Supprimer le compte' }));
-    expect(api.deleteMyAccount).toHaveBeenCalledTimes(1);
+  };
+
+  it('« Supprimer le compte » refusé car des prescriptions ou observations restent au dossier : message clair, pas de déconnexion (#158)', async () => {
+    vi.mocked(api.deleteMyAccount).mockResolvedValueOnce('caregiver_has_history');
+    render(<Settings />);
+    await confirmAccountDeletion();
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('prescriptions ou des observations');
+    expect(alert).toHaveTextContent('Contactez l’équipe CronCare');
     expect(auth.signOut).not.toHaveBeenCalled();
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+  });
+
+  it('« Supprimer le compte » confirmé mais échoué (réseau, session) : message d’erreur générique, pas de déconnexion (#158)', async () => {
+    vi.mocked(api.deleteMyAccount).mockResolvedValueOnce('failed');
+    render(<Settings />);
+    await confirmAccountDeletion();
+    expect(await screen.findByRole('alert')).toHaveTextContent('Une erreur est survenue.');
+    expect(auth.signOut).not.toHaveBeenCalled();
+  });
+
+  it('une nouvelle tentative efface l’ancien message', async () => {
+    vi.mocked(api.deleteMyAccount).mockResolvedValueOnce('failed').mockResolvedValueOnce('deleted');
+    render(<Settings />);
+    await confirmAccountDeletion();
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    await confirmAccountDeletion();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(auth.signOut).toHaveBeenCalledTimes(1);
+  });
+
+  it('« Supprimer le journal » qui échoue : message d’erreur et la boîte se ferme (#158)', async () => {
+    vi.mocked(api.deleteJournals).mockRejectedValueOnce(new Error('réseau'));
+    render(<Settings />);
+    await userEvent.click(screen.getByRole('button', { name: /Supprimer le journal/ }));
+    const dialog = screen.getByRole('alertdialog');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Supprimer' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Une erreur est survenue.');
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
   });
 });
