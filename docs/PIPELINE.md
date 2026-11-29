@@ -79,6 +79,9 @@ done
 gh repo edit oussemaghanmi/app_mobile --default-branch develop
 ```
 
+Le script `scripts/mise-en-ligne.sh` fait la même chose (`bash scripts/mise-en-ligne.sh protection`), ainsi que la
+création des secrets ci-dessus en saisie masquée (`bash scripts/mise-en-ligne.sh secrets`).
+
 ## Installer l'APK
 
 1. GitHub → onglet **Actions** → workflow **Android (APK debug)** → dernière exécution verte.
