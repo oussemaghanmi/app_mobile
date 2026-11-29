@@ -6,7 +6,7 @@ import { Tabs } from '@/components/ui/Tabs';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { AsyncView } from '@/components/AsyncView';
 import { useAuth } from '@/features/auth/AuthProvider';
-import { intlLocale } from '@/lib/format';
+import { TIME_24H, intlLocale } from '@/lib/format';
 import * as api from '../api';
 import { usePrivateEntries, useSymptomLogs } from '../hooks';
 import { SymptomForm } from './SymptomForm';
@@ -28,8 +28,7 @@ export default function JournalScreen() {
       weekday: 'short',
       day: 'numeric',
       month: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
+      ...TIME_24H,
     });
 
   if (!profile) return null;

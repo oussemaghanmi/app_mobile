@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/ui/Icon';
+import { formatTime } from '@/lib/format';
 import { displayStatus } from '../status';
 import type { DisplayStatus, Intake } from '../types';
 
@@ -25,10 +26,7 @@ export function IntakeRow({ intake, locale, onTake }: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   const status = displayStatus(intake);
-  const time = new Date(intake.scheduled_at).toLocaleTimeString(locale, {
-    hour: '2-digit',
-    minute: '2-digit',
-  });
+  const time = formatTime(intake.scheduled_at, locale);
   const canTake = onTake && intake.status === 'pending';
 
   const take = async () => {
