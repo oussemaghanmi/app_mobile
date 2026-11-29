@@ -92,7 +92,8 @@
     "about": "About",
     "aboutText": "CronCare supports Crohn's disease patients in Tunisia. Final-year project.",
     "logout": "Sign out",
-    "exportError": "The export failed. Your data was not downloaded. Please try again later."
+    "exportError": "The export failed. Your data was not downloaded. Please try again later.",
+    "deleteAccountHasHistory": "Your account contains prescriptions or notes that are part of patients' records, so it cannot be deleted here. Please contact the CronCare team."
   },
   "pro": {
     "patients": "My patients",

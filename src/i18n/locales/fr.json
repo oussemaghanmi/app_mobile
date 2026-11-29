@@ -92,7 +92,8 @@
     "about": "À propos",
     "aboutText": "CronCare accompagne les patients atteints de la maladie de Crohn en Tunisie. Projet de fin d'études.",
     "logout": "Se déconnecter",
-    "exportError": "L'export a échoué. Vos données n'ont pas été téléchargées. Réessayez plus tard."
+    "exportError": "L'export a échoué. Vos données n'ont pas été téléchargées. Réessayez plus tard.",
+    "deleteAccountHasHistory": "Votre compte contient des prescriptions ou des observations qui font partie du dossier de patients : il ne peut pas être supprimé ici. Contactez l’équipe CronCare."
   },
   "pro": {
     "patients": "Mes patients",
