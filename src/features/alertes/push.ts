@@ -4,7 +4,7 @@
 // renvoie une erreur d'enregistrement, annoncée comme telle.
 import { Capacitor } from '@capacitor/core';
 import { PushNotifications } from '@capacitor/push-notifications';
-import { registerDeviceToken } from './api';
+import { forgetDeviceToken, registerDeviceToken } from './api';
 
 export type PushStatus = 'granted' | 'denied' | 'prompt' | 'unsupported';
 export type PushResult = 'enabled' | 'denied' | 'unsupported' | 'error';
@@ -12,6 +12,33 @@ export type PushResult = 'enabled' | 'denied' | 'unsupported' | 'error';
 /** Canal des alertes de sécurité ; son identifiant est celui que send-alert envoie (android.notification.channel_id). */
 export const ALERT_CHANNEL_ID = 'alerts';
 const REGISTRATION_TIMEOUT_MS = 15_000;
+/** Dernier jeton enregistré par ce téléphone, pour le retirer à la déconnexion. */
+const TOKEN_KEY = 'croncare.pushToken';
+
+function rememberToken(token: string | null): void {
+  try {
+    if (token) localStorage.setItem(TOKEN_KEY, token);
+    else localStorage.removeItem(TOKEN_KEY);
+  } catch {
+    // stockage indisponible : le jeton sera retiré au prochain enregistrement d'un autre compte (côté base)
+  }
+}
+
+/**
+ * À la déconnexion, AVANT de fermer la session : retire le jeton de ce téléphone, pour que les alertes du compte
+ * ne continuent pas d'y arriver. Sans effet si aucun jeton n'a été enregistré.
+ */
+export async function forgetPushToken(): Promise<void> {
+  let token: string | null = null;
+  try {
+    token = localStorage.getItem(TOKEN_KEY);
+  } catch {
+    token = null;
+  }
+  if (!token) return;
+  await forgetDeviceToken(token);
+  rememberToken(null);
+}
 
 export const pushSupported = () => Capacitor.getPlatform() === 'android';
 
@@ -43,6 +70,7 @@ async function registerToken(channelName: string): Promise<PushResult> {
     void PushNotifications.addListener('registration', async ({ value }) => {
       try {
         await registerDeviceToken(value, 'android');
+        rememberToken(value);
         finish('enabled');
       } catch {
         finish('error');
