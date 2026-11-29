@@ -11,7 +11,8 @@ Première version utilisable (procédure de publication : `docs/MISE-EN-PRODUCTI
   **Alimentation** (recettes, repères, carte des magasins), **Communauté**, **Journal privé**, **Calendrier**.
 - **Mon suivi** : douleur, selles, humeur et observance des 30 derniers jours, en graphiques accessibles (#111).
 - **Médicaments** : génération des prises, suivi de l'observance, **rappels** par notifications locales Android ;
-  nom du médicament jamais tronqué (#100).
+  nom du médicament jamais tronqué (#100) ; heures sur 24 h dans les quatre langues, pour ne pas confondre 8 h et
+  20 h en arabe et en darija (#154).
 - **CrohnBot** : assistant d'information générale (Edge Function, quota de 30 messages par jour,
   le journal privé n'est jamais envoyé au modèle).
 - Quatre langues : français, anglais, arabe et darija tunisienne (arabe et darija de droite à gauche) ; langue du
@@ -53,5 +54,6 @@ Première version utilisable (procédure de publication : `docs/MISE-EN-PRODUCTI
 - Traductions en arabe et en darija non relues par des locuteurs (#64).
 - **Données de démonstration uniquement** : les questions juridiques sur l'hébergement des données de santé
   (INPDP) sont ouvertes (ADR-0013, #69).
-- Suppression du compte d'un soignant qui a écrit dans des dossiers : refusée (décision provisoire, ADR-0012) ;
+- Suppression du compte d'un soignant qui a écrit dans des dossiers : refusée avec un message clair (décision
+  provisoire, ADR-0012, #65) ;
   un message CrohnBot consommé par une erreur du modèle n'est pas rendu (#67).
