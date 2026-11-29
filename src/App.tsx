@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useRecoveryDeepLink } from '@/features/auth/useRecoveryDeepLink';
+import { usePushBootstrap } from '@/features/alertes/usePushBootstrap';
 import { useCheckinActions } from '@/features/verification/useCheckinActions';
 import { useTranslation } from 'react-i18next';
 import { RequireRole } from '@/features/auth/components/RequireRole';
@@ -59,6 +60,8 @@ function RootRedirect() {
 export default function App() {
   // Lien « Mot de passe oublié » ouvert dans l'APK (#88).
   useRecoveryDeepLink();
+  // Jeton push rafraîchi après la connexion, si l'autorisation est déjà donnée (#116).
+  usePushBootstrap();
   // Réponse à « Allez-vous bien ? » depuis la notification (#120).
   useCheckinActions();
   return (

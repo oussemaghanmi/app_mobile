@@ -559,6 +559,15 @@
     "queued": "Pas de connexion : l'alerte sera envoyée dès le retour du réseau. Appelez le 190 si besoin.",
     "error": "L'alerte n'a pas pu être envoyée. Réessayez ou appelez le 190."
   },
+  "alerts": {
+    "channelName": "Alertes de sécurité",
+    "pushTitle": "Alertes de sécurité",
+    "pushText": "Recevez une notification quand un proche ou un patient de votre cercle déclenche une alerte.",
+    "pushEnable": "Activer les notifications d'alerte",
+    "pushEnabled": "Les notifications d'alerte sont activées sur ce téléphone.",
+    "pushDenied": "Les notifications sont bloquées : autorisez-les dans les paramètres du téléphone.",
+    "pushError": "Les notifications d'alerte ne sont pas encore disponibles. Réessayez plus tard."
+  },
   "checkin": {
     "title": "Allez-vous bien ?",
     "question": "Allez-vous bien ?",

@@ -559,6 +559,15 @@
     "queued": "No connection: the alert will be sent as soon as the network is back. Call 190 if needed.",
     "error": "The alert could not be sent. Try again or call 190."
   },
+  "alerts": {
+    "channelName": "Safety alerts",
+    "pushTitle": "Safety alerts",
+    "pushText": "Get a notification when a relative or patient in your circle triggers an alert.",
+    "pushEnable": "Turn on alert notifications",
+    "pushEnabled": "Alert notifications are on for this phone.",
+    "pushDenied": "Notifications are blocked: allow them in the phone settings.",
+    "pushError": "Alert notifications are not available yet. Try again later."
+  },
   "checkin": {
     "title": "Are you OK?",
     "question": "Are you OK?",
