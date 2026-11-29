@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/ui/Icon';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { usePatientContext } from '@/components/PatientLayout';
-import { intlLocale } from '@/lib/format';
+import { formatTime, intlLocale } from '@/lib/format';
 import { displayStatus } from '@/features/medicaments/status';
 import { IntakeRow } from '@/features/medicaments/components/IntakeRow';
 import { useMonthData } from '../hooks';
@@ -137,7 +137,7 @@ export default function CalendarScreen() {
                 <p className="font-medium">
                   <Icon name="calendar" className="me-1 inline h-4 w-4 align-[-3px] text-terracotta-dark" />
                   {t('calendar.appointment')} —{' '}
-                  {new Date(a.starts_at).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}
+                  {formatTime(a.starts_at, locale)}
                 </p>
                 {a.location && (
                   <p className="text-sm">

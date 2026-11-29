@@ -61,3 +61,16 @@ describe('<IntakeRow /> — nom du médicament', () => {
     expect(screen.getByText('Pris')).toBeInTheDocument();
   });
 });
+
+describe('<IntakeRow /> — heure (#154)', () => {
+  it('affiche 20:00 en arabe, pas « 08:00 م »', () => {
+    const evening: Intake = { ...intake('pending'), scheduled_at: new Date(2026, 10, 13, 20, 0).toISOString() };
+    render(
+      <ul>
+        <IntakeRow intake={evening} locale="ar" />
+      </ul>,
+    );
+    expect(screen.getByText(/20.00/)).toBeInTheDocument();
+    expect(screen.queryByText(/08.00/)).not.toBeInTheDocument();
+  });
+});

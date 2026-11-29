@@ -44,6 +44,8 @@ describe('<PatientHome /> — prochaine prise', () => {
     intakes = [intake('a', 'pending', -1)];
     renderHome();
     expect(screen.getByText('En retard')).toBeInTheDocument();
+    // #155 : le badge ne se coupe pas sur deux lignes
+    expect(screen.getByText('En retard')).toHaveClass('whitespace-nowrap');
   });
 
   it("affiche une erreur si l'enregistrement échoue", async () => {
