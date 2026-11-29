@@ -663,5 +663,34 @@
       "problem": "Battery saving can delay or block reminders on some phones. You can choose \"Don't optimise\" for CronCare.",
       "fix": "Open battery settings"
     }
+  },
+  "zoneMonitor": {
+    "title": "Monitoring my zones",
+    "text": "When your phone leaves one of your active zones (your home, for example), your loved ones who receive your alerts are notified, even if the app is closed.",
+    "enable": "Turn on monitoring",
+    "accept": "I understand, turn on",
+    "info": {
+      "what": "Sent: only \"exit\" or \"return\" for the zone, without your location.",
+      "who": "Notified: your loved ones who receive your alerts, and your caregivers if you chose so.",
+      "always": "The phone will ask for location \"Allow all the time\": system zones need it, even with the app closed.",
+      "limits": "Detection can take a few minutes. Internet is needed to notify your loved ones: without a network, the alert is sent when the connection returns.",
+      "stop": "You can stop at any time here; signing out also stops monitoring."
+    },
+    "active": "Monitoring on: {{count}} zone(s) monitored.",
+    "stop": "Stop monitoring",
+    "stopTitle": "Stop monitoring?",
+    "stopText": "Your loved ones will no longer be notified when you leave a zone.",
+    "limit": "This feature does not replace an emergency service. In danger, call 190.",
+    "exitTitle": "Zone exit detected",
+    "exitBody": "Your loved ones will be notified. In danger, call 190.",
+    "channelName": "Zone exits",
+    "result": {
+      "foreground_denied": "Location denied: monitoring cannot work. You can allow it in the phone settings.",
+      "background_denied": "\"Allow all the time\" was not chosen: monitoring would not work with the app closed. It stays off.",
+      "no_zones": "No active zone: first add or accept a safety zone.",
+      "unavailable": "Monitoring could not start: check that the phone's location is on.",
+      "stopped": "Monitoring stopped.",
+      "error": "Something went wrong. Please try again later."
+    }
   }
 }

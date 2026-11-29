@@ -2,7 +2,7 @@
 -- (cascades depuis auth.users) et uniquement les siennes.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(41);
+select plan(42);
 
 create schema if not exists tests;
 create or replace function tests.create_user(p_id uuid, p_role public.app_role, p_name text)
@@ -106,6 +106,7 @@ insert into public.checkin_settings (patient_id, enabled, check_time) values ('0
 insert into public.pending_checkins (patient_id, due_at) values ('00000000-0000-0000-0000-00000000aaa1', now() + interval '30 minutes');
 insert into public.n1_experiments (patient_id, habit, outcome, start_date, schedule) values
   ('00000000-0000-0000-0000-00000000aaa1', 'daily_walk', 'pain', '2026-10-01', '{A,B}');
+insert into public.monitoring_keys (patient_id, key_hash) values ('00000000-0000-0000-0000-00000000aaa1', repeat('e', 64));
 
 -- ---------- anon ne peut pas appeler la fonction ----------
 set local role anon;
@@ -154,6 +155,7 @@ select is(
         + (select count(*) from public.pending_checkins where patient_id = '00000000-0000-0000-0000-00000000aaa1'))::int,
   0, 'checkin_settings et pending_checkins');
 select is((select count(*)::int from public.n1_experiments where patient_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'n1_experiments');
+select is((select count(*)::int from public.monitoring_keys where patient_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'monitoring_keys');
 select is((select count(*)::int from public.safety_events where patient_id = '00000000-0000-0000-0000-00000000bbb1'), 1,
   'l''événement de B est intact');
 select is((select count(*)::int from public.safe_zones where patient_id = '00000000-0000-0000-0000-00000000bbb1'), 1,

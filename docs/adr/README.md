@@ -25,3 +25,4 @@ nouveau qui le remplace (statut « Remplacé par ADR-XXXX »).
 | [0018](0018-alerte-des-proches-sans-sms.md) | Alerte des proches par notification seulement, pas de SMS ni de n8n (provisoire) | Accepté (provisoire) |
 | [0019](0019-intelligence-artificielle.md) | Intelligence artificielle : socle explicable sans envoi de données, puis génératif après avis (provisoire) | Accepté (provisoire) |
 | [0020](0020-detection-sur-le-telephone-alerte-par-internet.md) | Sécurité du patient : détection sur le téléphone, alerte par Internet, position effacée à la fin de l'incident | Accepté |
+| [0021](0021-cle-de-surveillance-des-zones.md) | Clé de surveillance : signaler une sortie de zone application fermée | Accepté |

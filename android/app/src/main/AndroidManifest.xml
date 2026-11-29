@@ -39,6 +39,20 @@
             android:exported="false"
             android:foregroundServiceType="location" />
 
+        <!-- Surveillance des zones (#119, ADR-0021) : transitions signalées par le système, application fermée ;
+             réenregistrement des zones après un redémarrage ou une mise à jour. -->
+        <receiver
+            android:name=".zones.GeofenceReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".zones.BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -56,13 +70,17 @@
     <!-- Rappels médicamenteux à l'heure exacte (Android 12+) ; sans cette autorisation, Android
          peut décaler légèrement la notification. POST_NOTIFICATIONS est déclarée par le plugin. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-    <!-- SOS et partage de position à la demande (#139) : position PENDANT l'utilisation seulement. Aucune position en
-         arrière-plan (ACCESS_BACKGROUND_LOCATION) : elle exige une déclaration Google Play (#140) et relève de #119. -->
+    <!-- SOS et partage de position à la demande (#139) : position PENDANT l'utilisation. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- Service d'avant-plan de type position pendant une alerte SOS (#139) ; ne donne PAS la position en arrière-plan. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <!-- Zones de sécurité (#119) : « Toujours autoriser », exigé par les zones du système, demandé seulement après
+         l'écran d'information et le consentement. AVANT toute publication sur Google Play : déclaration de la
+         position en arrière-plan, vidéo et approbation (#140), sinon les mises à jour sont bloquées. -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Lecture du code QR d'un appareil par la caméra de la vue web (#137) ; aucune image n'est conservée. -->
     <uses-permission android:name="android.permission.CAMERA" />
 </manifest>
