@@ -985,6 +985,19 @@ export type Database = {
       in_my_circle: { Args: { p_patient: string }; Returns: boolean };
       is_assigned_to: { Args: { p_patient: string }; Returns: boolean };
       monthly_adherence: { Args: { p_month?: string }; Returns: number };
+      my_habit_changes: {
+        Args: { p_threshold?: number; p_today?: string };
+        Returns: {
+          direction: string;
+          is_signal: boolean;
+          recent_days: number;
+          recent_median: number;
+          reference_days: number;
+          reference_median: number;
+          score: number;
+          variable: string;
+        }[];
+      };
       my_role: { Args: Record<PropertyKey, never>; Returns: Database['public']['Enums']['app_role'] };
     };
     Enums: {
