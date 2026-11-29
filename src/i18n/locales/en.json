@@ -632,5 +632,32 @@
       "url": "This code contains an address ({{url}}). It is not opened automatically.",
       "unknown": "This code is not recognised."
     }
+  },
+  "reliability": {
+    "title": "Reminder reliability",
+    "text": "For your reminders and the \"Are you OK?\" check to arrive on time, a few phone settings are needed.",
+    "ok": "set",
+    "blocking": "needs fixing",
+    "advised": "recommended",
+    "error": "Unable to read or open the phone settings. Please open the app settings yourself.",
+    "limit": "Some phones stop background apps despite these settings. If a reminder arrives late, please tell the team.",
+    "notifications": {
+      "title": "Notifications",
+      "ok": "CronCare notifications are allowed.",
+      "problem": "Notifications are blocked: no reminder or check will be shown.",
+      "fix": "Allow notifications"
+    },
+    "exactAlarms": {
+      "title": "Exact-time alarms",
+      "ok": "Reminders can ring at the exact time.",
+      "problem": "Exact alarms are not allowed: reminders may arrive late.",
+      "fix": "Allow exact alarms"
+    },
+    "battery": {
+      "title": "Battery saver",
+      "ok": "CronCare is not restricted by battery saving.",
+      "problem": "Battery saving can delay or block reminders on some phones. You can choose \"Don't optimise\" for CronCare.",
+      "fix": "Open battery settings"
+    }
   }
 }

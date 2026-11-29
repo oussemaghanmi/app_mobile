@@ -632,5 +632,32 @@
       "url": "Ce code contient une adresse ({{url}}). Elle n'est pas ouverte automatiquement.",
       "unknown": "Ce code n'est pas reconnu."
     }
+  },
+  "reliability": {
+    "title": "Fiabilité des rappels",
+    "text": "Pour que vos rappels et la vérification « Allez-vous bien ? » arrivent à l'heure, quelques réglages du téléphone sont nécessaires.",
+    "ok": "réglé",
+    "blocking": "à corriger",
+    "advised": "conseillé",
+    "error": "Impossible de lire ou d'ouvrir les réglages du téléphone. Ouvrez les paramètres de l'application vous-même.",
+    "limit": "Certains téléphones arrêtent les applications en arrière-plan malgré ces réglages. Si un rappel arrive en retard, signalez-le à l'équipe.",
+    "notifications": {
+      "title": "Notifications",
+      "ok": "Les notifications de CronCare sont autorisées.",
+      "problem": "Les notifications sont bloquées : aucun rappel ni aucune vérification ne s'affichera.",
+      "fix": "Autoriser les notifications"
+    },
+    "exactAlarms": {
+      "title": "Alarmes à l'heure exacte",
+      "ok": "Les rappels peuvent sonner à l'heure exacte.",
+      "problem": "Les alarmes exactes sont refusées : les rappels peuvent arriver en retard.",
+      "fix": "Autoriser les alarmes exactes"
+    },
+    "battery": {
+      "title": "Économie de batterie",
+      "ok": "CronCare n'est pas limitée par l'économie de batterie.",
+      "problem": "L'économie de batterie peut retarder ou bloquer les rappels sur certains téléphones. Vous pouvez choisir « Ne pas optimiser » pour CronCare.",
+      "fix": "Ouvrir les réglages de batterie"
+    }
   }
 }
