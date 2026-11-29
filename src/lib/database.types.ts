@@ -106,6 +106,52 @@ export type Database = {
           },
         ];
       };
+      care_circle: {
+        Row: {
+          created_at: string;
+          id: string;
+          member_id: string;
+          patient_id: string;
+          receives_alerts: boolean;
+          revoked_at: string | null;
+          status: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          member_id: string;
+          patient_id: string;
+          receives_alerts?: boolean;
+          revoked_at?: string | null;
+          status?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          member_id?: string;
+          patient_id?: string;
+          receives_alerts?: boolean;
+          revoked_at?: string | null;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'care_circle_member_id_fkey';
+            columns: ['member_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'care_circle_patient_id_fkey';
+            columns: ['patient_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       chatbot_usage: {
         Row: {
           day: string;
@@ -127,6 +173,55 @@ export type Database = {
           {
             foreignKeyName: 'chatbot_usage_user_id_fkey';
             columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      circle_invitations: {
+        Row: {
+          code_hash: string;
+          created_at: string;
+          expires_at: string;
+          id: string;
+          patient_id: string;
+          receives_alerts: boolean;
+          used_at: string | null;
+          used_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          code_hash: string;
+          created_at?: string;
+          expires_at?: string;
+          id?: string;
+          patient_id?: string;
+          receives_alerts?: boolean;
+          used_at?: string | null;
+          used_by?: string | null;
+        };
+        Update: {
+          code_hash?: string;
+          created_at?: string;
+          expires_at?: string;
+          id?: string;
+          patient_id?: string;
+          receives_alerts?: boolean;
+          used_at?: string | null;
+          used_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'circle_invitations_patient_id_fkey';
+            columns: ['patient_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'circle_invitations_used_by_fkey';
+            columns: ['used_by'];
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
@@ -846,6 +941,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      accept_circle_invitation: { Args: { p_code: string }; Returns: string };
       admin_assign: { Args: { p_patient: string; p_professional: string }; Returns: undefined };
       admin_list_reports: {
         Args: Record<PropertyKey, never>;
@@ -867,11 +963,26 @@ export type Database = {
         Returns: undefined;
       };
       admin_unassign: { Args: { p_patient: string; p_professional: string }; Returns: undefined };
+      circle_overview: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          circle_id: string;
+          created_at: string;
+          i_am_patient: boolean;
+          other_first_name: string;
+          other_id: string;
+          other_last_name: string;
+          receives_alerts: boolean;
+          status: string;
+        }[];
+      };
       consume_chatbot_quota: { Args: { p_limit?: number }; Returns: number };
+      create_circle_invitation: { Args: { p_receives_alerts?: boolean }; Returns: string };
       delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined };
       export_my_data: { Args: Record<PropertyKey, never>; Returns: Json };
       generate_intakes: { Args: { p_days?: number }; Returns: number };
       in_my_care_team: { Args: { p_profile: string }; Returns: boolean };
+      in_my_circle: { Args: { p_patient: string }; Returns: boolean };
       is_assigned_to: { Args: { p_patient: string }; Returns: boolean };
       monthly_adherence: { Args: { p_month?: string }; Returns: number };
       my_role: { Args: Record<PropertyKey, never>; Returns: Database['public']['Enums']['app_role'] };
