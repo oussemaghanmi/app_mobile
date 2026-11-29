@@ -437,3 +437,9 @@ enabled = true
 # Escalade « Allez-vous bien ? » (#120) : appelée par la tâche planifiée avec la clé service_role (vérifiée aussi
 # par la fonction, en temps constant).
 verify_jwt = true
+
+[functions.zone-event]
+enabled = true
+# Sortie ou retour de zone signalés par le téléphone, souvent application fermée (#119, ADR-0021) : la passerelle exige
+# un JWT (la clé anon suffit) ; l'autorisation réelle est la clé de surveillance, vérifiée par zone_transition.
+verify_jwt = true

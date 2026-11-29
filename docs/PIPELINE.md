@@ -13,7 +13,7 @@ flowchart LR
   Develop -- "push" --> APK["android.yml<br/>APK debug → artefact croncare-debug-apk"]
   Develop -- "PR Release v0.X.0" --> Main["main"]
   Main -- "push" --> APK2["android.yml"]
-  Main -- "push (environment: production)" --> Deploy["deploy-supabase.yml<br/>link · db push · functions deploy crohnbot"]
+  Main -- "push (environment: production)" --> Deploy["deploy-supabase.yml<br/>link · db push · functions deploy (crohnbot, send-alert, process-checkins, zone-event)"]
   Main -- "tag v0.X.0" --> Release["GitHub Release + APK"]
 ```
 

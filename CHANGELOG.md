@@ -43,6 +43,8 @@ Première version utilisable (procédure de publication : `docs/MISE-EN-PRODUCTI
   notification locale signale l'alerte en attente, puis son envoi (#139).
 - **Notifications push** des alertes (fonction `send-alert`, Android) : prénom et type d'alerte seulement, jamais de
   position ni de donnée de santé ; jeton retiré à la déconnexion (#116). Envoi réel après le projet Firebase (#110).
+- **Clé de surveillance des zones** (base et Edge Function `zone-event`) : le téléphone pourra signaler une sortie ou
+  un retour de zone application fermée, sans session, avec une clé qui ne permet rien d'autre (ADR-0021, #119).
 - **Fiabilité des rappels** (Android) : diagnostic dans les paramètres (notifications, alarmes exactes, économie de
   batterie) avec un bouton vers le bon réglage du téléphone, sans permission restreinte (#141).
 - **« Allez-vous bien ? »** : vérification quotidienne à l'heure choisie, ouverte par le serveur, escalade vers le
