@@ -257,6 +257,8 @@ Notations : **soi** = `patient_id = auth.uid()` (ou `id`/`author_id`/`user_id = 
 | `device_enrollments` (0020) | patient | les siennes (empreinte du jeton seulement) | ✗ | ✗ (via `redeem_device_enrollment()`) | ✗ |
 | | soignant affecté | celles qu'il a créées | ✗ (via `create_device_enrollment()`) | ✗ | les siennes non utilisées |
 | `device_tokens` (0022) | tous | les siens | ✗ (via `register_device_token()`) | ✗ | les siens |
+| `checkin_settings` (0023) | patient | soi | soi | activation, heure, délai (15/30/60), plage de silence | soi |
+| `pending_checkins` (0023) | patient | soi | ✗ (via `start_checkin()`) | ✗ (via `answer_checkin()`) | ✗ |
 
 **Cercle de soins (ADR-0015)** : un proche est une **relation**, pas un rôle. Le patient crée un code à usage unique
 (`create_circle_invitation()`, 10 caractères, 72 heures, 10 en attente au plus) qu'il transmet lui-même ; le proche
@@ -286,6 +288,13 @@ langue du destinataire, **jamais** une position ni une donnée de santé. Envoi 
 APNs) ; secret `FCM_SERVICE_ACCOUNT` (`docs/PIPELINE.md`). Tests : `jetons_appareil.test.sql`,
 `supabase/functions/send-alert/index.test.ts`.
 
+**« Allez-vous bien ? » (#120, ADR-0016)** : le téléphone affiche la vérification à l'heure choisie et appelle
+`start_checkin()`, qui enregistre l'échéance (envoi + délai choisi). « Oui » l'acquitte ; « Non » l'acquitte et ouvre un
+événement `sos` (numéroteur avec le 190 et `send-alert`). La fonction planifiée `process-checkins` (chaque minute, clé
+`service_role`) appelle `process_missed_checkins()` : toute échéance dépassée sans réponse ouvre un événement
+`checkin_missed` et l'alerte est diffusée par la logique partagée `supabase/functions/_shared/dispatch.ts`, **même si
+le téléphone s'est éteint**. Une vérification acquittée n'alerte jamais (testé dans `verifications.test.sql`).
+
 Garde-fous complémentaires :
 - **Changement de rôle impossible** : `revoke update on profiles` puis `grant update (first_name, …)`
   sans la colonne `role`. Seul `service_role` promeut un médecin ou un infirmier.
@@ -294,7 +303,7 @@ Garde-fous complémentaires :
 - Ces règles sont **testées** par pgTAP : [`supabase/tests/rls_rbac.test.sql`](../supabase/tests/rls_rbac.test.sql).
 - Le front (`features/auth/permissions.ts`, `RequireRole`) ne fait qu'**adapter l'interface**.
 
-### Export des données personnelles (`export_my_data()`, migrations 0013, 0015, 0016, 0018, 0019, 0020 et 0022)
+### Export des données personnelles (`export_my_data()`, migrations 0013, 0015, 0016, 0018, 0019, 0020, 0022 et 0023)
 Le patient exporte **toutes** ses données par un seul appel `rpc('export_my_data')`, qui renvoie un objet JSON :
 une clé par table, chaque valeur étant le tableau de ses lignes (`[]` si aucune, jamais `null`).
 
@@ -313,6 +322,7 @@ une clé par table, chaque valeur étant le tableau de ses lignes (`[]` si aucun
 | `safety_event_acks` | `member_id = auth.uid()` (ses « pris en compte » pour les alertes d'autres patients) |
 | `device_enrollments` | `patient_id = auth.uid()`, sans l'empreinte du jeton |
 | `device_tokens` | `user_id = auth.uid()` |
+| `checkin_settings`, `pending_checkins` | `patient_id = auth.uid()` |
 
 - `security invoker` : le RLS reste la barrière ; le filtre explicite exclut les contenus lisibles par tous
   (communauté) et, pour un soignant, les données de ses patients affectés (il n'obtient que son profil).

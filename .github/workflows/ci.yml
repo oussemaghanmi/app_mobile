@@ -56,7 +56,7 @@ jobs:
         with:
           deno-version: v2.x
       - name: Vérification des types
-        run: deno check --no-lock --node-modules-dir=none supabase/functions/crohnbot/index.ts supabase/functions/send-alert/index.ts
+        run: deno check --no-lock --node-modules-dir=none supabase/functions/crohnbot/index.ts supabase/functions/send-alert/index.ts supabase/functions/process-checkins/index.ts
       - name: Tests (faux serveurs, sans clé réelle ni réseau externe)
         run: deno test --no-lock --node-modules-dir=none --allow-net --allow-env supabase/functions/
 
