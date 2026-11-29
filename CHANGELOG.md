@@ -42,6 +42,8 @@ Première version utilisable (procédure de publication : `docs/MISE-EN-PRODUCTI
   actif écran verrouillé, avec une notification permanente, sans position en arrière-plan (#139).
 - **Notifications push** des alertes (fonction `send-alert`, Android) : prénom et type d'alerte seulement, jamais de
   position ni de donnée de santé ; jeton retiré à la déconnexion (#116). Envoi réel après le projet Firebase (#110).
+- **Fiabilité des rappels** (Android) : diagnostic dans les paramètres (notifications, alarmes exactes, économie de
+  batterie) avec un bouton vers le bon réglage du téléphone, sans permission restreinte (#141).
 - **« Allez-vous bien ? »** : vérification quotidienne à l'heure choisie, ouverte par le serveur, escalade vers le
   cercle sans réponse même téléphone éteint, notification à deux boutons, réglages (#120).
 - **Appareils** : prêt d'un appareil de la clinique par code QR à usage unique, lecture des QR d'emballage (identifiant
