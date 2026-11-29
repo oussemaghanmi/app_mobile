@@ -22,6 +22,16 @@ Suivre `docs/BOARD.md` de l'étape 1 à 7. Vérification finale : assigner une i
 1. Créer le projet sur supabase.com, dans la **région européenne proposée la plus proche de Tunis** (ADR-0013), et
    noter la région dans `docs/QUESTIONS.md` (question 3). **Aucune donnée de vrai patient** tant que les questions
    juridiques de #69 n'ont pas de réponse : comptes de test et données de démonstration seulement.
+   **Raccourci pour les étapes 2 à 5 et 7** : une fois le projet créé, lancer dans votre terminal (avec `gh`
+   authentifié en administrateur du dépôt) :
+   ```bash
+   bash scripts/mise-en-ligne.sh
+   ```
+   Le script demande le Reference ID puis chaque secret en saisie masquée (rien ne s'affiche, rien n'est écrit dans
+   Git ni dans l'historique), et confirme avant chaque étape : secrets GitHub, clé CrohnBot, URL de redirection de
+   l'APK, protection des branches, déploiement. `--dry-run` montre ce qu'il ferait sans rien envoyer ; on peut aussi
+   ne lancer qu'une étape (`bash scripts/mise-en-ligne.sh protection`). Les étapes manuelles ci-dessous restent
+   valables si une étape échoue.
 2. Secrets GitHub : tableau « Secrets GitHub à créer » de `docs/PIPELINE.md`.
 3. Clé CrohnBot, **dans votre terminal** :
    ```bash
