@@ -21,3 +21,4 @@ commentaire de PR.
 | 14 | 2026-11-29 | Appareils | **Liste des appareils réels** (marque, modèle) utilisés par la clinique et les patients (ADR-0017), et un **fichier d'export réel** pour l'import de fichiers (#138). | #125 (modèles propriétaires), #138 |
 | 15 | 2026-11-29 | Alertes | Canal SMS pour les proches sans application (ADR-0018) : fournisseur livrant en Tunisie, coût, consentement du proche. | Non |
 | 16 | 2026-11-29 | IA | Statut réglementaire des fonctions d'IA et conditions de conservation du fournisseur du modèle (ADR-0019), avant le résumé de consultation et toute fonction générative nouvelle. | Fonctions d'IA du second temps |
+| 17 | 2026-11-29 | Sécurité | Fermeture automatique d'un événement d'alerte resté ouvert (et effacement de ses positions) : après quelle durée ? (ADR-0020) | Non |

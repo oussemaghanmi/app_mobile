@@ -246,6 +246,14 @@ Notations : **soi** = `patient_id = auth.uid()` (ou `id`/`author_id`/`user_id = 
 | `care_circle` (0018) | patient | son cercle | ✗ (via `accept_circle_invitation()` du proche) | « reçoit les alertes », révocation (définitive) | retirer un proche |
 | | membre (proche) | ses liens | ✗ | ✗ | quitter le cercle |
 | `circle_invitations` (0018) | patient | les siennes (empreinte du code seulement) | ✗ (via `create_circle_invitation()`) | ✗ | les siennes |
+| `safety_settings` (0019) | patient | soi | soi | partage de position, alertes aux soignants (consentement horodaté) | soi |
+| `safe_zones` (0019) | patient | soi | soi (active ou non) | nom, statut (20 actives au plus) | soi |
+| | proche accepté / soignant affecté | zones du patient | proposition seulement (`status='proposed'`) | ✗ | ses propositions |
+| `safety_events` (0019) | patient | soi | soi (ouvert) | fermeture (définitive, efface les positions) | ✗ |
+| | destinataire des alertes | événements du patient | ✗ | ✗ | ✗ |
+| `safety_event_acks` (0019) | destinataire des alertes | événements qu'il reçoit | « pris en compte » à son nom | ✗ | ✗ |
+| `live_locations` (0019) | patient | soi, événement ouvert | soi, événement ouvert ∧ consentement | ✗ | ✗ (effacées à la fermeture) |
+| | destinataire des alertes | événement **ouvert** seulement | ✗ | ✗ | ✗ |
 
 **Cercle de soins (ADR-0015)** : un proche est une **relation**, pas un rôle. Le patient crée un code à usage unique
 (`create_circle_invitation()`, 10 caractères, 72 heures, 10 en attente au plus) qu'il transmet lui-même ; le proche
@@ -253,6 +261,11 @@ l'utilise (`accept_circle_invitation(code)`) et devient membre accepté. `in_my_
 sert aux zones et alertes (#115, #116) ; `circle_overview()` donne le prénom et le nom des personnes liées sans ouvrir
 `profiles`. Un membre du cercle ne lit **aucune** donnée médicale ni le journal privé (testé dans
 `cercle_de_soins.test.sql`).
+
+**Zones et alertes (ADR-0020)** : détection sur le téléphone ; la base stocke les zones, ouvre et ferme les événements
+et ne garde une position que pendant un événement ouvert, si le patient a consenti. **Destinataires**
+(`can_receive_alerts(p_patient)`) : membres acceptés du cercle « reçoit les alertes » et soignants affectés si
+`safety_settings.alert_caregivers`. Testé dans `zones_securite.test.sql`.
 
 Garde-fous complémentaires :
 - **Changement de rôle impossible** : `revoke update on profiles` puis `grant update (first_name, …)`
@@ -262,7 +275,7 @@ Garde-fous complémentaires :
 - Ces règles sont **testées** par pgTAP : [`supabase/tests/rls_rbac.test.sql`](../supabase/tests/rls_rbac.test.sql).
 - Le front (`features/auth/permissions.ts`, `RequireRole`) ne fait qu'**adapter l'interface**.
 
-### Export des données personnelles (`export_my_data()`, migrations 0013, 0015, 0016 et 0018)
+### Export des données personnelles (`export_my_data()`, migrations 0013, 0015, 0016, 0018 et 0019)
 Le patient exporte **toutes** ses données par un seul appel `rpc('export_my_data')`, qui renvoie un objet JSON :
 une clé par table, chaque valeur étant le tableau de ses lignes (`[]` si aucune, jamais `null`).
 
@@ -277,6 +290,8 @@ une clé par table, chaque valeur étant le tableau de ses lignes (`[]` si aucun
 | `measurement_types` | `patient_id = auth.uid()` : seulement les types **personnalisés** ; les types standard sont communs, pas des données personnelles |
 | `care_circle` | `auth.uid()` est le patient **ou** le membre (les deux sens) |
 | `circle_invitations` | `patient_id = auth.uid()`, sans l'empreinte du code |
+| `safety_settings`, `safe_zones`, `safety_events`, `live_locations` | `patient_id = auth.uid()` |
+| `safety_event_acks` | `member_id = auth.uid()` (ses « pris en compte » pour les alertes d'autres patients) |
 
 - `security invoker` : le RLS reste la barrière ; le filtre explicite exclut les contenus lisibles par tous
   (communauté) et, pour un soignant, les données de ses patients affectés (il n'obtient que son profil).

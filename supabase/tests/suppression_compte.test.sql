@@ -2,7 +2,7 @@
 -- (cascades depuis auth.users) et uniquement les siennes.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(33);
+select plan(37);
 
 create schema if not exists tests;
 create or replace function tests.create_user(p_id uuid, p_role public.app_role, p_name text)
@@ -87,6 +87,18 @@ insert into public.care_circle (patient_id, member_id) values
   ('00000000-0000-0000-0000-00000000bbb1', '00000000-0000-0000-0000-00000000eee1');
 insert into public.circle_invitations (patient_id, code_hash) values
   ('00000000-0000-0000-0000-00000000aaa1', repeat('a', 64));
+-- Zones, événements, positions (0019) : A partage sa position pendant un SOS ; A a pris en compte un SOS de B
+insert into public.safety_settings (patient_id, location_sharing_enabled) values ('00000000-0000-0000-0000-00000000aaa1', true);
+insert into public.safe_zones (patient_id, name, center_lat, center_lng, radius_m, status, created_by) values
+  ('00000000-0000-0000-0000-00000000aaa1', 'zone A', 36.8, 10.18, 200, 'active', '00000000-0000-0000-0000-00000000aaa1'),
+  ('00000000-0000-0000-0000-00000000bbb1', 'zone B', 36.8, 10.18, 200, 'active', '00000000-0000-0000-0000-00000000bbb1');
+insert into public.safety_events (id, patient_id, kind) values
+  ('60000000-0000-0000-0000-00000000aaa1', '00000000-0000-0000-0000-00000000aaa1', 'sos'),
+  ('60000000-0000-0000-0000-00000000bbb1', '00000000-0000-0000-0000-00000000bbb1', 'sos');
+insert into public.live_locations (event_id, patient_id, lat, lng) values
+  ('60000000-0000-0000-0000-00000000aaa1', '00000000-0000-0000-0000-00000000aaa1', 36.81, 10.19);
+insert into public.safety_event_acks (event_id, member_id) values
+  ('60000000-0000-0000-0000-00000000bbb1', '00000000-0000-0000-0000-00000000aaa1');
 
 -- ---------- anon ne peut pas appeler la fonction ----------
 set local role anon;
@@ -120,6 +132,18 @@ select is((select count(*)::int from public.health_devices where patient_id = '0
 select is((select count(*)::int from public.care_circle where '00000000-0000-0000-0000-00000000aaa1' in (patient_id, member_id)), 0,
   'care_circle : son cercle et sa place dans le cercle de B');
 select is((select count(*)::int from public.circle_invitations where patient_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'circle_invitations');
+select is(
+  (select (select count(*) from public.safety_settings where patient_id = '00000000-0000-0000-0000-00000000aaa1')
+        + (select count(*) from public.safe_zones where patient_id = '00000000-0000-0000-0000-00000000aaa1')
+        + (select count(*) from public.safety_events where patient_id = '00000000-0000-0000-0000-00000000aaa1')
+        + (select count(*) from public.live_locations where patient_id = '00000000-0000-0000-0000-00000000aaa1'))::int,
+  0, 'safety_settings, safe_zones, safety_events et live_locations');
+select is((select count(*)::int from public.safety_event_acks where member_id = '00000000-0000-0000-0000-00000000aaa1'), 0,
+  'safety_event_acks donnés par A');
+select is((select count(*)::int from public.safety_events where patient_id = '00000000-0000-0000-0000-00000000bbb1'), 1,
+  'l''événement de B est intact');
+select is((select count(*)::int from public.safe_zones where patient_id = '00000000-0000-0000-0000-00000000bbb1'), 1,
+  'la zone de B est intacte');
 select is((select count(*)::int from public.care_circle where patient_id = '00000000-0000-0000-0000-00000000bbb1'), 1,
   'le reste du cercle de B est intact');
 
