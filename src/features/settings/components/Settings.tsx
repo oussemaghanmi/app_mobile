@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { AlertPushSection } from '@/features/alertes/components/AlertPushSection';
+import { CheckinSettingsSection } from '@/features/verification/components/CheckinSettingsSection';
 import * as api from '../api';
 import {
   checkPermission,
@@ -154,6 +155,7 @@ export default function Settings() {
       </section>
 
       <AlertPushSection />
+      {isPatient && <CheckinSettingsSection patientId={profile.id} />}
 
       {isPatient && (
         <section className="card flex flex-col gap-2">

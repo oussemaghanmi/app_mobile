@@ -19,6 +19,7 @@ const pkcs8 = new Uint8Array(await crypto.subtle.exportKey('pkcs8', keys.private
 const pem = `-----BEGIN PRIVATE KEY-----\n${btoa(String.fromCharCode(...pkcs8))}\n-----END PRIVATE KEY-----\n`;
 
 const state = {
+  opened: 0,
   missed: [] as { checkin_id: string; patient_id: string; event_id: string }[],
   rpc: [] as { name: string; body: unknown; auth: string | null }[],
   sends: [] as Record<string, unknown>[],
@@ -27,6 +28,7 @@ const fakeSupabase = Deno.serve({ port: 0, onListen() {} }, async (req) => {
   const name = new URL(req.url).pathname.split('/').pop()!;
   const body = await req.text();
   state.rpc.push({ name, body: body ? JSON.parse(body) : null, auth: req.headers.get('authorization') });
+  if (name === 'open_scheduled_checkins') return Response.json(state.opened);
   if (name === 'process_missed_checkins') return Response.json(state.missed);
   if (name === 'claim_alert_dispatch') return Response.json('ok');
   if (name === 'alert_targets')
@@ -85,6 +87,7 @@ const t = (name: string, fn: () => Promise<void> | void) =>
     sanitizeOps: false,
     sanitizeResources: false,
     fn: async () => {
+      state.opened = 0;
       state.missed = [];
       state.rpc = [];
       state.sends = [];
@@ -107,19 +110,25 @@ t("seule la clé service_role est admise (401 sinon), rien n'est lu", async () =
 });
 t("aucune échéance dépassée : rien n'est diffusé", async () => {
   const res = await call();
-  assert.deepEqual(await res.json(), { escalated: 0, notified: 0 });
+  assert.deepEqual(await res.json(), { opened: 0, escalated: 0, notified: 0 });
   assert.deepEqual(
     state.rpc.map((r) => r.name),
-    ['process_missed_checkins'],
+    ['open_scheduled_checkins', 'process_missed_checkins'],
   );
 });
 t('vérification sans réponse : événement ouvert puis alerte diffusée', async () => {
   state.missed = [{ checkin_id: 'c1', patient_id: 'p1', event_id: '12000000-0000-0000-0000-0000000000e1' }];
   const res = await call();
-  assert.deepEqual(await res.json(), { escalated: 1, notified: 1 });
+  assert.deepEqual(await res.json(), { opened: 0, escalated: 1, notified: 1 });
   assert.deepEqual(
     state.rpc.map((r) => r.name),
-    ['process_missed_checkins', 'claim_alert_dispatch', 'alert_targets', 'record_alert_dispatch'],
+    [
+      'open_scheduled_checkins',
+      'process_missed_checkins',
+      'claim_alert_dispatch',
+      'alert_targets',
+      'record_alert_dispatch',
+    ],
   );
   assert.ok(state.rpc.every((r) => r.auth === `Bearer ${SERVICE_KEY}`));
   const msg = state.sends[0] as { notification: { body: string } };
@@ -129,6 +138,12 @@ t('sans compte Firebase : les événements sont ouverts, aucune notification', a
   Deno.env.delete('FCM_SERVICE_ACCOUNT');
   state.missed = [{ checkin_id: 'c1', patient_id: 'p1', event_id: '12000000-0000-0000-0000-0000000000e1' }];
   const res = await call();
-  assert.deepEqual(await res.json(), { escalated: 1, notified: 0, not_configured: true });
+  assert.deepEqual(await res.json(), { opened: 0, escalated: 1, notified: 0, not_configured: true });
   assert.equal(state.sends.length, 0);
+});
+t("les vérifications du jour sont ouvertes avant l'escalade", async () => {
+  state.opened = 3;
+  const res = await call();
+  assert.deepEqual(await res.json(), { opened: 3, escalated: 0, notified: 0 });
+  assert.equal(state.rpc[0].name, 'open_scheduled_checkins');
 });
