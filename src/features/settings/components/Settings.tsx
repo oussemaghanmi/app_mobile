@@ -4,6 +4,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { AlertPushSection } from '@/features/alertes/components/AlertPushSection';
 import { CheckinSettingsSection } from '@/features/verification/components/CheckinSettingsSection';
 import { ReliabilitySection } from '@/features/fiabilite/components/ReliabilitySection';
+import { ZoneMonitoringSection } from '@/features/surveillance/components/ZoneMonitoringSection';
 import * as api from '../api';
 import {
   checkPermission,
@@ -165,6 +166,7 @@ export default function Settings() {
 
       <AlertPushSection />
       {isPatient && <CheckinSettingsSection patientId={profile.id} />}
+      {isPatient && <ZoneMonitoringSection patientId={profile.id} />}
       {isPatient && <ReliabilitySection />}
 
       {isPatient && (

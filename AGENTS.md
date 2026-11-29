@@ -78,7 +78,7 @@ qu'un filet : nouvelle issue → Todo, issue assignée → In progress, label `b
 | Zone | Agent par défaut |
 |---|---|
 | `src/components/`, `src/features/*/components/`, `src/i18n/`, `src/styles/` (interface) | `agent:antigravity` |
-| `supabase/` (migrations, tests, fonctions), `.github/`, `scripts/`, `e2e/`, `docs/` | `agent:claude` |
+| `supabase/` (migrations, tests, fonctions), `.github/`, `scripts/`, `e2e/`, `docs/`, code natif `android/` et `ios/` | `agent:claude` |
 | Projet Supabase, secrets, protection de branches, contenu médical, essais sur téléphone | `humain` |
 
 Une tâche ne modifie pas de fichiers hors de sa zone sans le dire dans la PR. Les fichiers partagés

@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import * as api from './api';
 import type { Profile } from './types';
 import { forgetPushToken } from '@/features/alertes/push';
+import { stopMonitoring } from '@/features/surveillance/monitor';
 
 interface AuthState {
   session: Session | null;
@@ -47,9 +48,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         profile,
         loading,
         refreshProfile: () => loadProfile(session?.user.id),
-        // Le jeton push du téléphone est retiré avant de fermer la session (#116).
+        // Le jeton push du téléphone (#116) et la surveillance des zones avec sa clé (#119) sont retirés avant de
+        // fermer la session.
         signOut: async () => {
           await forgetPushToken().catch(() => undefined);
+          if (profile?.role === 'patient') await stopMonitoring(profile.id).catch(() => undefined);
           await api.signOut();
         },
       }}

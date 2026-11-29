@@ -35,6 +35,9 @@ dependencies {
     implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
     // NotificationCompat et ServiceCompat du service de position SOS (#139).
     implementation "androidx.core:core:$androidxCoreVersion"
+    // Surveillance des zones (#119) : zones natives des services Google et envoi fiable hors connexion.
+    implementation "com.google.android.gms:play-services-location:21.3.0"
+    implementation "androidx.work:work-runtime:2.9.1"
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
