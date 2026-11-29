@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { AlertPushSection } from '@/features/alertes/components/AlertPushSection';
 import { CheckinSettingsSection } from '@/features/verification/components/CheckinSettingsSection';
@@ -155,6 +156,11 @@ export default function Settings() {
       </section>
 
       <AlertPushSection />
+      {isPatient && (
+        <Link to="/patient/circle" className="card flex min-h-11 items-center justify-between font-medium">
+          {t('settings.circleLink')}
+        </Link>
+      )}
       {isPatient && <CheckinSettingsSection patientId={profile.id} />}
 
       {isPatient && (

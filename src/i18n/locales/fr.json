@@ -92,7 +92,8 @@
     "about": "À propos",
     "aboutText": "CronCare accompagne les patients atteints de la maladie de Crohn en Tunisie. Projet de fin d'études.",
     "logout": "Se déconnecter",
-    "exportError": "L'export a échoué. Vos données n'ont pas été téléchargées. Réessayez plus tard."
+    "exportError": "L'export a échoué. Vos données n'ont pas été téléchargées. Réessayez plus tard.",
+    "circleLink": "Mon cercle de soins"
   },
   "pro": {
     "patients": "Mes patients",
@@ -627,6 +628,49 @@
       "unsupported": "Ce modèle n'est pas encore pris en charge : saisissez vos mesures à la main ou photographiez l'écran de l'appareil.",
       "url": "Ce code contient une adresse ({{url}}). Elle n'est pas ouverte automatiquement.",
       "unknown": "Ce code n'est pas reconnu."
+    }
+  },
+  "circle": {
+    "title": "Mon cercle de soins",
+    "subtitle": "Vos proches et vos alertes de sécurité",
+    "intro": "Les proches que vous invitez reçoivent vos alertes de sécurité et, pendant une alerte seulement, votre position. Ils ne voient rien d'autre : ni vos médicaments, ni vos symptômes, ni vos mesures, ni votre journal. Vous pouvez retirer quelqu'un à tout moment.",
+    "members": "Mes proches",
+    "noMembers": "Personne dans votre cercle pour le moment.",
+    "receivesAlerts": "Reçoit mes alertes",
+    "revoked": "Accès retiré",
+    "remove": "Retirer",
+    "removeLabel": "Retirer {{name}} de mon cercle",
+    "removeTitle": "Retirer {{name}} ?",
+    "removeText": "{{name}} ne recevra plus vos alertes ni votre position, immédiatement. Pour revenir, il faudra l'inviter à nouveau.",
+    "invite": "Inviter un proche",
+    "inviteAlerts": "Cette personne reçoit mes alertes",
+    "createCode": "Créer un code d'invitation",
+    "codeTitle": "Code d'invitation",
+    "codeOnce": "Ce code ne s'affiche qu'une seule fois. Transmettez-le vous-même à votre proche : il est valable 72 heures et ne sert qu'une fois.",
+    "copy": "Copier le code",
+    "copied": "Code copié.",
+    "pending": "Invitations en attente",
+    "pendingItem": "Valable jusqu'au {{date}}",
+    "cancelInvitation": "Annuler l'invitation",
+    "cancelTitle": "Annuler cette invitation ?",
+    "cancelText": "Le code ne fonctionnera plus. Vous pourrez en créer un nouveau.",
+    "join": "Rejoindre le cercle d'un proche",
+    "joinHelp": "Saisissez le code que votre proche vous a transmis.",
+    "joinInfo": "En rejoignant un cercle, vous recevez les alertes de cette personne et vous voyez sa position uniquement pendant une alerte. Vous ne voyez rien d'autre.",
+    "codeLabel": "Code d'invitation",
+    "joinAction": "Rejoindre",
+    "joined": "Vous avez rejoint un cercle.",
+    "following": "Les personnes que je suis",
+    "noFollowing": "Vous ne suivez personne pour le moment.",
+    "leave": "Quitter",
+    "leaveLabel": "Quitter le cercle de {{name}}",
+    "leaveTitle": "Quitter le cercle de {{name}} ?",
+    "leaveText": "Vous ne recevrez plus ses alertes. Pour revenir, cette personne devra vous inviter à nouveau.",
+    "someone": "cette personne",
+    "errors": {
+      "invalidCode": "Ce code n'est pas valide, a expiré ou a déjà été utilisé.",
+      "ownCircle": "Vous ne pouvez pas rejoindre votre propre cercle.",
+      "tooMany": "Trop d'invitations en attente (10 au plus). Annulez-en une avant d'en créer une autre."
     }
   }
 }
