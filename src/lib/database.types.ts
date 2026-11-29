@@ -1453,6 +1453,10 @@ export type Database = {
         };
         Returns: Database['public']['Tables']['n1_experiments']['Row'];
       };
+      current_checkin: {
+        Args: Record<PropertyKey, never>;
+        Returns: Database['public']['Tables']['pending_checkins']['Row'][];
+      };
       delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined };
       export_my_data: { Args: Record<PropertyKey, never>; Returns: Json };
       forget_device_tokens: { Args: { p_tokens: string[] }; Returns: number };
@@ -1488,6 +1492,7 @@ export type Database = {
         }[];
       };
       n1_normal_cdf: { Args: { x: number }; Returns: number };
+      open_scheduled_checkins: { Args: Record<PropertyKey, never>; Returns: number };
       process_missed_checkins: {
         Args: Record<PropertyKey, never>;
         Returns: { checkin_id: string; event_id: string; patient_id: string }[];

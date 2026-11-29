@@ -35,3 +35,9 @@ export async function startCheckin(): Promise<PendingCheckin> {
 export async function answerCheckin(checkinId: string, ok: boolean): Promise<string | null> {
   return unwrap(await supabase.rpc('answer_checkin', { p_checkin: checkinId, p_ok: ok }));
 }
+
+/** La vérification ouverte par le serveur à l'heure choisie (0025), à laquelle répondre ; null s'il n'y en a pas. */
+export async function currentCheckin(): Promise<PendingCheckin | null> {
+  const rows = unwrap(await supabase.rpc('current_checkin'));
+  return (rows as PendingCheckin[] | null)?.[0] ?? null;
+}
