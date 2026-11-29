@@ -721,6 +721,54 @@ export type Database = {
           },
         ];
       };
+      n1_experiments: {
+        Row: {
+          created_at: string;
+          habit: string;
+          id: string;
+          outcome: string;
+          patient_id: string;
+          period_days: number;
+          schedule: string[];
+          start_date: string;
+          status: string;
+          washout_days: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          habit: string;
+          id?: string;
+          outcome: string;
+          patient_id?: string;
+          period_days?: number;
+          schedule: string[];
+          start_date: string;
+          status?: string;
+          washout_days?: number;
+        };
+        Update: {
+          created_at?: string;
+          habit?: string;
+          id?: string;
+          outcome?: string;
+          patient_id?: string;
+          period_days?: number;
+          schedule?: string[];
+          start_date?: string;
+          status?: string;
+          washout_days?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'n1_experiments_patient_id_fkey';
+            columns: ['patient_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       nursing_notes: {
         Row: {
           content: string;
@@ -1395,6 +1443,16 @@ export type Database = {
         Args: { p_connection?: string; p_display_name: string; p_patient: string };
         Returns: string;
       };
+      create_n1_experiment: {
+        Args: {
+          p_blocks?: number;
+          p_habit: string;
+          p_outcome: string;
+          p_period_days?: number;
+          p_start?: string;
+        };
+        Returns: Database['public']['Tables']['n1_experiments']['Row'];
+      };
       delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined };
       export_my_data: { Args: Record<PropertyKey, never>; Returns: Json };
       forget_device_tokens: { Args: { p_tokens: string[] }; Returns: number };
@@ -1417,6 +1475,19 @@ export type Database = {
         }[];
       };
       my_role: { Args: Record<PropertyKey, never>; Returns: Database['public']['Enums']['app_role'] };
+      n1_experiment_result: {
+        Args: { p_experiment: string; p_today?: string };
+        Returns: {
+          autocorrelation: number;
+          mean_with: number;
+          mean_without: number;
+          n_with: number;
+          n_without: number;
+          prob_better: number;
+          verdict: string;
+        }[];
+      };
+      n1_normal_cdf: { Args: { x: number }; Returns: number };
       process_missed_checkins: {
         Args: Record<PropertyKey, never>;
         Returns: { checkin_id: string; event_id: string; patient_id: string }[];
