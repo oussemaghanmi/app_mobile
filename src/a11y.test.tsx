@@ -13,6 +13,7 @@ import CommunityScreen from '@/features/communaute/components/CommunityScreen';
 import CrohnBotScreen from '@/features/crohnbot/components/CrohnBotScreen';
 import SosScreen from '@/features/sos/components/SosScreen';
 import CheckinScreen from '@/features/verification/components/CheckinScreen';
+import ScanDeviceScreen from '@/features/appareils/components/ScanDeviceScreen';
 import Settings from '@/features/settings/components/Settings';
 import PatientRecord from '@/features/professional/components/PatientRecord';
 import TrackingScreen from '@/features/suivi/components/TrackingScreen';
@@ -286,6 +287,12 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
 
   it('Allez-vous bien ?', async () => {
     const { container } = inRouter(<CheckinScreen />);
+    await screen.findByRole('heading', { level: 1 });
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Ajouter un appareil', async () => {
+    const { container } = inRouter(<ScanDeviceScreen />);
     await screen.findByRole('heading', { level: 1 });
     expect(await seriousViolations(container)).toEqual([]);
   });

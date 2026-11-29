@@ -15,6 +15,7 @@ import { MoodChart } from './MoodChart';
 import { PrescriptionsSection } from './PrescriptionsSection';
 import { NursingNotesSection } from './NursingNotesSection';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { LendDeviceSection } from '@/features/appareils/components/LendDeviceSection';
 
 /**
  * Fiche patient (médecin / infirmier affecté) : identité, humeur 30 jours, symptômes, observance,
@@ -160,6 +161,8 @@ export default function PatientRecord() {
           )}
         </AsyncView>
       </section>
+
+      <LendDeviceSection patientId={id} />
 
       <ConfirmDialog
         open={deleteAppointmentId !== null}

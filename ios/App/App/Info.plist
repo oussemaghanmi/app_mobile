@@ -15,6 +15,9 @@
 	<!-- SOS et partage de position à la demande (#139) : position « lorsque l'app est active » seulement. -->
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>CronCare partage votre position avec vos proches seulement pendant une alerte que vous déclenchez.</string>
+	<!-- Lecture du code QR d'un appareil (#137) : aucune image n'est envoyée ni conservée. -->
+	<key>NSCameraUsageDescription</key>
+	<string>CronCare utilise la caméra pour lire le code QR d'un appareil de mesure ; aucune image n'est conservée.</string>
 	<key>CFBundleDisplayName</key>
         <string>CronCare</string>
 	<key>CFBundleExecutable</key>
