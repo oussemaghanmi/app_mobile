@@ -256,6 +256,7 @@ Notations : **soi** = `patient_id = auth.uid()` (ou `id`/`author_id`/`user_id = 
 | | destinataire des alertes | événement **ouvert** seulement | ✗ | ✗ | ✗ |
 | `device_enrollments` (0020) | patient | les siennes (empreinte du jeton seulement) | ✗ | ✗ (via `redeem_device_enrollment()`) | ✗ |
 | | soignant affecté | celles qu'il a créées | ✗ (via `create_device_enrollment()`) | ✗ | les siennes non utilisées |
+| `device_tokens` (0022) | tous | les siens | ✗ (via `register_device_token()`) | ✗ | les siens |
 
 **Cercle de soins (ADR-0015)** : un proche est une **relation**, pas un rôle. Le patient crée un code à usage unique
 (`create_circle_invitation()`, 10 caractères, 72 heures, 10 en attente au plus) qu'il transmet lui-même ; le proche
@@ -276,6 +277,15 @@ Jeton inconnu, expiré, réutilisé ou destiné à un autre patient : même erre
 (`src/features/appareils/qr.ts`) ne retient que l'identifiant GS1 (GTIN, numéro de série) et n'ouvre jamais une
 adresse lue. Testé dans `inscription_appareils.test.sql` et `qr.test.ts`.
 
+**Alertes push (#116)** : le téléphone du patient ouvre un événement puis appelle l'Edge Function `send-alert`. Elle
+vérifie le JWT, lit l'événement **avec le jeton de l'appelant** (il doit être le sien et ouvert), puis seulement alors
+utilise `service_role` pour `claim_alert_dispatch()` (une diffusion par événement, 10 par heure et par patient),
+`alert_targets()` (jetons des destinataires de `can_receive_alerts`) et `forget_device_tokens()`. Ces fonctions ne sont
+exécutables que par `service_role`. La notification contient le prénom du patient et le type d'événement, dans la
+langue du destinataire, **jamais** une position ni une donnée de santé. Envoi par FCM HTTP v1 (Android, et iOS via
+APNs) ; secret `FCM_SERVICE_ACCOUNT` (`docs/PIPELINE.md`). Tests : `jetons_appareil.test.sql`,
+`supabase/functions/send-alert/index.test.ts`.
+
 Garde-fous complémentaires :
 - **Changement de rôle impossible** : `revoke update on profiles` puis `grant update (first_name, …)`
   sans la colonne `role`. Seul `service_role` promeut un médecin ou un infirmier.
@@ -284,7 +294,7 @@ Garde-fous complémentaires :
 - Ces règles sont **testées** par pgTAP : [`supabase/tests/rls_rbac.test.sql`](../supabase/tests/rls_rbac.test.sql).
 - Le front (`features/auth/permissions.ts`, `RequireRole`) ne fait qu'**adapter l'interface**.
 
-### Export des données personnelles (`export_my_data()`, migrations 0013, 0015, 0016, 0018, 0019 et 0020)
+### Export des données personnelles (`export_my_data()`, migrations 0013, 0015, 0016, 0018, 0019, 0020 et 0022)
 Le patient exporte **toutes** ses données par un seul appel `rpc('export_my_data')`, qui renvoie un objet JSON :
 une clé par table, chaque valeur étant le tableau de ses lignes (`[]` si aucune, jamais `null`).
 
@@ -302,6 +312,7 @@ une clé par table, chaque valeur étant le tableau de ses lignes (`[]` si aucun
 | `safety_settings`, `safe_zones`, `safety_events`, `live_locations` | `patient_id = auth.uid()` |
 | `safety_event_acks` | `member_id = auth.uid()` (ses « pris en compte » pour les alertes d'autres patients) |
 | `device_enrollments` | `patient_id = auth.uid()`, sans l'empreinte du jeton |
+| `device_tokens` | `user_id = auth.uid()` |
 
 - `security invoker` : le RLS reste la barrière ; le filtre explicite exclut les contenus lisibles par tous
   (communauté) et, pour un soignant, les données de ses patients affectés (il n'obtient que son profil).

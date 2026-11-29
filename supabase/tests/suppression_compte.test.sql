@@ -2,7 +2,7 @@
 -- (cascades depuis auth.users) et uniquement les siennes.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(38);
+select plan(39);
 
 create schema if not exists tests;
 create or replace function tests.create_user(p_id uuid, p_role public.app_role, p_name text)
@@ -101,6 +101,7 @@ insert into public.safety_event_acks (event_id, member_id) values
   ('60000000-0000-0000-0000-00000000bbb1', '00000000-0000-0000-0000-00000000aaa1');
 insert into public.device_enrollments (patient_id, created_by, token_hash, display_name) values
   ('00000000-0000-0000-0000-00000000aaa1', '00000000-0000-0000-0000-00000000ddd1', repeat('c', 64), 'inscription A');
+insert into public.device_tokens (user_id, token, platform) values ('00000000-0000-0000-0000-00000000aaa1', 'jeton A', 'android');
 
 -- ---------- anon ne peut pas appeler la fonction ----------
 set local role anon;
@@ -143,6 +144,7 @@ select is(
 select is((select count(*)::int from public.safety_event_acks where member_id = '00000000-0000-0000-0000-00000000aaa1'), 0,
   'safety_event_acks donnés par A');
 select is((select count(*)::int from public.device_enrollments where patient_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'device_enrollments');
+select is((select count(*)::int from public.device_tokens where user_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'device_tokens');
 select is((select count(*)::int from public.safety_events where patient_id = '00000000-0000-0000-0000-00000000bbb1'), 1,
   'l''événement de B est intact');
 select is((select count(*)::int from public.safe_zones where patient_id = '00000000-0000-0000-0000-00000000bbb1'), 1,
