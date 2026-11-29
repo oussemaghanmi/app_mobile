@@ -18,3 +18,9 @@ nouveau qui le remplace (statut « Remplacé par ADR-XXXX »).
 | [0011](0011-types-de-mesure-en-table.md) | Les types de mesure sont une table, pas une contrainte | Accepté |
 | [0012](0012-compte-soignant-avec-historique.md) | Un soignant qui a écrit dans des dossiers ne supprime pas son compte (provisoire) | Accepté (provisoire) |
 | [0013](0013-hebergement-donnees-de-demonstration.md) | Projet Supabase créé maintenant, données de démonstration uniquement (provisoire) | Accepté (provisoire) |
+| [0014](0014-consentement-position-et-mesures.md) | Position et mesures : consentement par fonction, minimum de données (provisoire) | Accepté (provisoire) |
+| [0015](0015-cercle-de-soins.md) | Cercle de soins : les proches sont une relation choisie par le patient (provisoire) | Accepté (provisoire) |
+| [0016](0016-verification-allez-vous-bien.md) | « Allez-vous bien ? » : vérification programmée, immobilité en option (provisoire) | Accepté (provisoire) |
+| [0017](0017-appareils-connectes.md) | Appareils : saisie et caméra, puis Health Connect et HealthKit, puis Bluetooth standard (provisoire) | Accepté (provisoire) |
+| [0018](0018-alerte-des-proches-sans-sms.md) | Alerte des proches par notification seulement, pas de SMS ni de n8n (provisoire) | Accepté (provisoire) |
+| [0019](0019-intelligence-artificielle.md) | Intelligence artificielle : socle explicable sans envoi de données, puis génératif après avis (provisoire) | Accepté (provisoire) |
