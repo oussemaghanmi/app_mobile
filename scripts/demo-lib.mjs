@@ -20,15 +20,23 @@ export function lanAddress(interfaces = networkInterfaces()) {
         candidates.push({ name, address: a.address });
     }
   }
-  // Préférer les réseaux privés usuels (Wi-Fi, partage de connexion) aux interfaces virtuelles (Docker, WSL).
+  // Ordre de préférence : partage de connexion iPhone (172.20.10.0/28), puis réseaux domestiques ou partage Android
+  // (192.168.x, 10.x), puis le reste ; les cartes virtuelles (Docker, WSL, Hyper-V, VirtualBox, VMware, VPN) en dernier,
+  // car le téléphone ne peut pas les joindre.
+  const virtual =
+    /docker|br-|veth|vethernet|wsl|hyper-v|virtualbox|vbox|vmware|vmnet|virbr|loopback|tailscale|zerotier|tun|tap|utun|wireguard|vpn/i;
   const score = (c) =>
-    /^(docker|br-|veth|vEthernet|vmnet|virbr)/i.test(c.name)
-      ? 3
-      : /^192\.168\./.test(c.address)
+    virtual.test(c.name)
+      ? 9
+      : /^172\.20\.10\./.test(c.address)
         ? 0
-        : /^172\.(1[6-9]|2\d|3[01])\./.test(c.address)
-          ? 2
-          : 1;
+        : /^192\.168\./.test(c.address)
+          ? 1
+          : /^10\./.test(c.address)
+            ? 2
+            : /^172\.(1[6-9]|2\d|3[01])\./.test(c.address)
+              ? 3
+              : 4;
   candidates.sort((a, b) => score(a) - score(b));
   return candidates[0]?.address ?? null;
 }
