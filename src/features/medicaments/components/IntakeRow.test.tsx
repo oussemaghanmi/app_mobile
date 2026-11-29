@@ -64,7 +64,10 @@ describe('<IntakeRow /> — nom du médicament', () => {
 
 describe('<IntakeRow /> — heure (#154)', () => {
   it('affiche 20:00 en arabe, pas « 08:00 م »', () => {
-    const evening: Intake = { ...intake('pending'), scheduled_at: new Date(2026, 10, 13, 20, 0).toISOString() };
+    const evening: Intake = {
+      ...intake('pending'),
+      scheduled_at: new Date(2026, 10, 13, 20, 0).toISOString(),
+    };
     render(
       <ul>
         <IntakeRow intake={evening} locale="ar" />

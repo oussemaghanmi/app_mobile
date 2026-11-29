@@ -136,8 +136,7 @@ export default function CalendarScreen() {
               <li key={a.id} className="rounded-xl bg-terracotta/10 p-3">
                 <p className="font-medium">
                   <Icon name="calendar" className="me-1 inline h-4 w-4 align-[-3px] text-terracotta-dark" />
-                  {t('calendar.appointment')} —{' '}
-                  {formatTime(a.starts_at, locale)}
+                  {t('calendar.appointment')} — {formatTime(a.starts_at, locale)}
                 </p>
                 {a.location && (
                   <p className="text-sm">
