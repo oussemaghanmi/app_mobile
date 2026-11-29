@@ -7,7 +7,7 @@ import { AsyncView } from '@/components/AsyncView';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { homePathFor } from '@/features/auth/permissions';
 import { adherenceOf } from '@/features/medicaments/status';
-import { intlLocale } from '@/lib/format';
+import { TIME_24H, intlLocale } from '@/lib/format';
 import * as api from '../api';
 import { usePatientRecord } from '../hooks';
 import { AppointmentForm } from './AppointmentForm';
@@ -34,7 +34,7 @@ export default function PatientRecord() {
     new Date(iso).toLocaleDateString(locale, {
       day: 'numeric',
       month: 'short',
-      ...(withTime ? { hour: '2-digit', minute: '2-digit' } : {}),
+      ...(withTime ? TIME_24H : {}),
     });
   const adherence = record.intakes.data ? adherenceOf(record.intakes.data) : null;
   const missed = (record.intakes.data ?? []).filter(
