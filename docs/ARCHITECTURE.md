@@ -243,6 +243,16 @@ Notations : **soi** = `patient_id = auth.uid()` (ou `id`/`author_id`/`user_id = 
 | | médecin / infirmier | types de ses patients affectés | ✗ | ✗ | ✗ |
 | `health_devices` (0016) | patient | soi | soi | nom et dernière synchronisation seulement | soi |
 | | médecin / infirmier | affecté | ✗ | ✗ | ✗ |
+| `care_circle` (0018) | patient | son cercle | ✗ (via `accept_circle_invitation()` du proche) | « reçoit les alertes », révocation (définitive) | retirer un proche |
+| | membre (proche) | ses liens | ✗ | ✗ | quitter le cercle |
+| `circle_invitations` (0018) | patient | les siennes (empreinte du code seulement) | ✗ (via `create_circle_invitation()`) | ✗ | les siennes |
+
+**Cercle de soins (ADR-0015)** : un proche est une **relation**, pas un rôle. Le patient crée un code à usage unique
+(`create_circle_invitation()`, 10 caractères, 72 heures, 10 en attente au plus) qu'il transmet lui-même ; le proche
+l'utilise (`accept_circle_invitation(code)`) et devient membre accepté. `in_my_circle(p_patient)` (security definer)
+sert aux zones et alertes (#115, #116) ; `circle_overview()` donne le prénom et le nom des personnes liées sans ouvrir
+`profiles`. Un membre du cercle ne lit **aucune** donnée médicale ni le journal privé (testé dans
+`cercle_de_soins.test.sql`).
 
 Garde-fous complémentaires :
 - **Changement de rôle impossible** : `revoke update on profiles` puis `grant update (first_name, …)`
@@ -252,7 +262,7 @@ Garde-fous complémentaires :
 - Ces règles sont **testées** par pgTAP : [`supabase/tests/rls_rbac.test.sql`](../supabase/tests/rls_rbac.test.sql).
 - Le front (`features/auth/permissions.ts`, `RequireRole`) ne fait qu'**adapter l'interface**.
 
-### Export des données personnelles (`export_my_data()`, migrations 0013, 0015 et 0016)
+### Export des données personnelles (`export_my_data()`, migrations 0013, 0015, 0016 et 0018)
 Le patient exporte **toutes** ses données par un seul appel `rpc('export_my_data')`, qui renvoie un objet JSON :
 une clé par table, chaque valeur étant le tableau de ses lignes (`[]` si aucune, jamais `null`).
 
@@ -265,6 +275,8 @@ une clé par table, chaque valeur étant le tableau de ses lignes (`[]` si aucun
 | `reports` | `reporter_id = auth.uid()` |
 | `health_devices` | `patient_id = auth.uid()` |
 | `measurement_types` | `patient_id = auth.uid()` : seulement les types **personnalisés** ; les types standard sont communs, pas des données personnelles |
+| `care_circle` | `auth.uid()` est le patient **ou** le membre (les deux sens) |
+| `circle_invitations` | `patient_id = auth.uid()`, sans l'empreinte du code |
 
 - `security invoker` : le RLS reste la barrière ; le filtre explicite exclut les contenus lisibles par tous
   (communauté) et, pour un soignant, les données de ses patients affectés (il n'obtient que son profil).

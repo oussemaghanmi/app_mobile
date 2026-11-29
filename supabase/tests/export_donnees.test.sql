@@ -1,7 +1,7 @@
 -- Tests de public.export_my_data() (migration 0013) : export complet des données de la personne connectée.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(30);
+select plan(33);
 
 create schema if not exists tests;
 create or replace function tests.create_user(p_id uuid, p_role public.app_role, p_name text)
@@ -84,6 +84,12 @@ insert into public.measurement_types (code, value_count, units, patient_id, labe
 insert into public.health_devices (patient_id, display_name, connection) values
   ('00000000-0000-0000-0000-0000000000a1', 'appareil-A', 'manual'),
   ('00000000-0000-0000-0000-0000000000b1', 'appareil-B', 'manual');
+-- Cercle de soins (0018) : F (sans autre donnée) est membre du cercle de A ; une invitation de A en attente
+select tests.create_user('00000000-0000-0000-0000-0000000000f1', 'patient', 'exportF');
+insert into public.care_circle (patient_id, member_id) values
+  ('00000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000f1');
+insert into public.circle_invitations (patient_id, code_hash) values
+  ('00000000-0000-0000-0000-0000000000a1', repeat('e', 64));
 
 -- ---------- Contrat de la fonction ----------
 select has_function('public', 'export_my_data', array[]::text[], 'export_my_data() existe');
@@ -98,11 +104,11 @@ grant select on export_a to authenticated;
 
 select is(
   (select array_agg(k order by k) from export_a, jsonb_object_keys(j) k),
-  array['appointments', 'care_assignments', 'chatbot_usage', 'community_comments', 'community_posts',
-        'community_profiles', 'health_devices', 'health_measurements', 'measurement_types',
+  array['appointments', 'care_assignments', 'care_circle', 'chatbot_usage', 'circle_invitations',
+        'community_comments', 'community_posts', 'community_profiles', 'health_devices', 'health_measurements', 'measurement_types',
         'medication_intakes', 'mood_logs', 'nursing_notes',
         'prescriptions', 'private_journal', 'profiles', 'reports', 'symptom_logs']::text[],
-  'les 17 clés exactes');
+  'les 19 clés exactes');
 
 select is((select jsonb_array_length(j->'profiles') from export_a), 1, 'profiles : sa ligne');
 select is((select j->'profiles'->0->>'id' from export_a), '00000000-0000-0000-0000-0000000000a1', 'profiles : la bonne personne');
@@ -132,6 +138,10 @@ select is(
   array['appareil-A'], 'health_devices : seulement son appareil');
 select is((select count(*)::int from export_a, jsonb_array_elements(j->'measurement_types') t where t->>'patient_id' is null), 0,
   'les types standard (communs) ne sont pas des données personnelles');
+select is((select j->'care_circle'->0->>'member_id' from export_a), '00000000-0000-0000-0000-0000000000f1',
+  'care_circle : le membre de son cercle');
+select is((select jsonb_array_length(j->'circle_invitations') from export_a), 1, 'circle_invitations : son invitation');
+select ok((select not (j->'circle_invitations'->0 ? 'code_hash') from export_a), 'circle_invitations : sans l''empreinte du code');
 select ok(
   (select position('00000000-0000-0000-0000-0000000000b1' in j::text) = 0
       and position('-B' in j::text) = 0 from export_a),

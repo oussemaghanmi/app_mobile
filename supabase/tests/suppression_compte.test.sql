@@ -2,7 +2,7 @@
 -- (cascades depuis auth.users) et uniquement les siennes.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(30);
+select plan(33);
 
 create schema if not exists tests;
 create or replace function tests.create_user(p_id uuid, p_role public.app_role, p_name text)
@@ -80,6 +80,13 @@ insert into public.health_devices (id, patient_id, display_name, connection) val
 insert into public.health_measurements (patient_id, kind, value_1, unit, measured_at, device_id) values
   ('00000000-0000-0000-0000-00000000aaa1', 'custom_suppr_a', 5, 'u', now() - interval '1 hour', '50000000-0000-0000-0000-00000000aaa1'),
   ('00000000-0000-0000-0000-00000000bbb1', 'custom_suppr_b', 6, 'u', now() - interval '1 hour', '50000000-0000-0000-0000-00000000bbb1');
+-- Cercle de soins (0018) : B est membre du cercle de A ; A est membre du cercle de B ; l'infirmière aussi
+insert into public.care_circle (patient_id, member_id) values
+  ('00000000-0000-0000-0000-00000000aaa1', '00000000-0000-0000-0000-00000000bbb1'),
+  ('00000000-0000-0000-0000-00000000bbb1', '00000000-0000-0000-0000-00000000aaa1'),
+  ('00000000-0000-0000-0000-00000000bbb1', '00000000-0000-0000-0000-00000000eee1');
+insert into public.circle_invitations (patient_id, code_hash) values
+  ('00000000-0000-0000-0000-00000000aaa1', repeat('a', 64));
 
 -- ---------- anon ne peut pas appeler la fonction ----------
 set local role anon;
@@ -110,6 +117,11 @@ select is((select count(*)::int from public.chatbot_usage where user_id = '00000
 select is((select count(*)::int from public.health_measurements where patient_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'health_measurements (dont celle qui utilise un type personnalisé)');
 select is((select count(*)::int from public.measurement_types where patient_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'measurement_types personnalisés');
 select is((select count(*)::int from public.health_devices where patient_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'health_devices');
+select is((select count(*)::int from public.care_circle where '00000000-0000-0000-0000-00000000aaa1' in (patient_id, member_id)), 0,
+  'care_circle : son cercle et sa place dans le cercle de B');
+select is((select count(*)::int from public.circle_invitations where patient_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'circle_invitations');
+select is((select count(*)::int from public.care_circle where patient_id = '00000000-0000-0000-0000-00000000bbb1'), 1,
+  'le reste du cercle de B est intact');
 
 -- ---------- Les données de B, du médecin et de l'infirmière sont intactes ----------
 select is((select count(*)::int from public.community_posts where id = '40000000-0000-0000-0000-00000000bbb1'), 1, 'la publication de B existe toujours');
