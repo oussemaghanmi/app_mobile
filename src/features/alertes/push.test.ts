@@ -15,12 +15,13 @@ const plugin = vi.hoisted(() => ({
   }),
 }));
 const registerDeviceToken = vi.hoisted(() => vi.fn());
+const forgetDeviceToken = vi.hoisted(() => vi.fn());
 
 vi.mock('@capacitor/core', () => ({ Capacitor: { getPlatform: () => platform.value } }));
 vi.mock('@capacitor/push-notifications', () => ({ PushNotifications: plugin }));
-vi.mock('./api', () => ({ registerDeviceToken }));
+vi.mock('./api', () => ({ registerDeviceToken, forgetDeviceToken }));
 
-import { ALERT_CHANNEL_ID, enablePushAlerts, resumePushAlerts } from './push';
+import { ALERT_CHANNEL_ID, enablePushAlerts, forgetPushToken, resumePushAlerts } from './push';
 
 describe('alertes/push', () => {
   beforeEach(() => {
@@ -73,5 +74,15 @@ describe('alertes/push', () => {
     expect(plugin.requestPermissions).not.toHaveBeenCalled();
     plugin.checkPermissions.mockResolvedValue({ receive: 'granted' });
     expect(await resumePushAlerts('Alertes')).toBe('enabled');
+  });
+
+  it('déconnexion : le jeton enregistré par ce téléphone est retiré, une seule fois', async () => {
+    plugin.requestPermissions.mockResolvedValue({ receive: 'granted' });
+    forgetDeviceToken.mockResolvedValue(undefined);
+    await enablePushAlerts('Alertes');
+    await forgetPushToken();
+    expect(forgetDeviceToken).toHaveBeenCalledWith('jeton-fcm');
+    await forgetPushToken();
+    expect(forgetDeviceToken).toHaveBeenCalledTimes(1);
   });
 });
