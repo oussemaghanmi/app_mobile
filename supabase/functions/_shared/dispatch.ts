@@ -11,6 +11,9 @@ export interface Target {
   kind: string;
 }
 
+/** Alertes qui comptent sur le moment même (niveau iOS « sensible au temps »). */
+const TIME_SENSITIVE_KINDS = new Set(['sos', 'zone_exit', 'checkin_missed']);
+
 /** Message FCM v1 : un bloc par plateforme, pas de code propre à Android en dur. */
 export function buildMessage(target: Target, eventId: string): Record<string, unknown> {
   const { title, body } = alertText(target.recipient_language, target.kind, target.patient_first_name);
@@ -21,9 +24,16 @@ export function buildMessage(target: Target, eventId: string): Record<string, un
   };
   if (target.platform === 'android')
     message.android = { priority: 'HIGH', notification: { channel_id: 'alerts' } };
-  // iOS : priorité immédiate. Le niveau d'interruption (« sensible au temps », critique) relève de #146.
-  if (target.platform === 'ios')
-    message.apns = { headers: { 'apns-priority': '10', 'apns-push-type': 'alert' } };
+  // iOS : priorité immédiate. Niveau « sensible au temps » (#146) pour les alertes urgentes : il traverse les modes
+  // Concentration mais respecte le bouton silencieux (Apple). Jamais « critical » : il exige une autorisation d'Apple, à
+  // demander (humain) avant de l'utiliser. Le retour dans la zone n'est pas urgent : niveau normal. Sans la capacité
+  // « Time Sensitive Notifications » dans l'application signée (compte Apple, #144), iOS ignore la clé : sans danger.
+  if (target.platform === 'ios') {
+    const apns: Record<string, unknown> = { headers: { 'apns-priority': '10', 'apns-push-type': 'alert' } };
+    if (TIME_SENSITIVE_KINDS.has(target.kind))
+      apns.payload = { aps: { 'interruption-level': 'time-sensitive' } };
+    message.apns = apns;
+  }
   return message;
 }
 
