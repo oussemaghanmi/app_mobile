@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { useRecoveryDeepLink } from '@/features/auth/useRecoveryDeepLink';
 import { usePushBootstrap } from '@/features/alertes/usePushBootstrap';
 import { useZoneMonitorBootstrap } from '@/features/surveillance/useZoneMonitorBootstrap';
+import { useFollowUpActions } from '@/features/rappels/hooks';
 import { useCheckinActions } from '@/features/verification/useCheckinActions';
 import { useTranslation } from 'react-i18next';
 import { RequireRole } from '@/features/auth/components/RequireRole';
@@ -29,6 +30,9 @@ const ScanDeviceScreen = lazy(() => import('@/features/appareils/components/Scan
 const CalendarScreen = lazy(() => import('@/features/calendrier/components/CalendarScreen'));
 const CrohnBotScreen = lazy(() => import('@/features/crohnbot/components/CrohnBotScreen'));
 const Settings = lazy(() => import('@/features/settings/components/Settings'));
+const CircleScreen = lazy(() => import('@/features/cercle/components/CircleScreen'));
+const ZonesScreen = lazy(() => import('@/features/zones/components/ZonesScreen'));
+const ZoneProposalScreen = lazy(() => import('@/features/zones/components/ZoneProposalScreen'));
 const ProDashboard = lazy(() => import('@/features/professional/components/ProDashboard'));
 const PatientRecord = lazy(() => import('@/features/professional/components/PatientRecord'));
 
@@ -68,6 +72,8 @@ export default function App() {
   useZoneMonitorBootstrap();
   // Réponse à « Allez-vous bien ? » depuis la notification (#120).
   useCheckinActions();
+  // Réponse au suivi « Avez-vous pris… ? » depuis la notification (#204).
+  useFollowUpActions();
   return (
     <Suspense fallback={<ScreenFallback />}>
       <Routes>
@@ -94,6 +100,9 @@ export default function App() {
             <Route path="devices/scan" element={<ScanDeviceScreen />} />
             <Route path="assistant" element={<CrohnBotScreen />} />
             <Route path="settings" element={<Settings />} />
+            <Route path="circle" element={<CircleScreen />} />
+            <Route path="zones" element={<ZonesScreen />} />
+            <Route path="zones/propose/:patientId" element={<ZoneProposalScreen />} />
           </Route>
         </Route>
 

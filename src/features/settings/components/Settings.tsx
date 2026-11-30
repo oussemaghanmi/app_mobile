@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { AlertPushSection } from '@/features/alertes/components/AlertPushSection';
 import { CheckinSettingsSection } from '@/features/verification/components/CheckinSettingsSection';
 import { HabitChangeToggle } from '@/features/suivi/components/HabitChangeToggle';
 import { ReliabilitySection } from '@/features/fiabilite/components/ReliabilitySection';
+import { FollowUpSetting } from '@/features/rappels/components/FollowUpSetting';
 import { ZoneMonitoringSection } from '@/features/surveillance/components/ZoneMonitoringSection';
 import * as api from '../api';
 import {
@@ -163,9 +165,20 @@ export default function Settings() {
           </label>
         ))}
         {isPatient && reminderNote && <p className="text-sm text-ink/70">{t(reminderNote)}</p>}
+        {isPatient && profile.notif_meds && permission !== 'unsupported' && <FollowUpSetting />}
       </section>
 
       <AlertPushSection />
+      {isPatient && (
+        <Link to="/patient/circle" className="card flex min-h-11 items-center justify-between font-medium">
+          {t('settings.circleLink')}
+        </Link>
+      )}
+      {isPatient && (
+        <Link to="/patient/zones" className="card flex min-h-11 items-center justify-between font-medium">
+          {t('settings.zonesLink')}
+        </Link>
+      )}
       {isPatient && <CheckinSettingsSection patientId={profile.id} />}
       {isPatient && <HabitChangeToggle patientId={profile.id} />}
       {isPatient && <ZoneMonitoringSection patientId={profile.id} />}
