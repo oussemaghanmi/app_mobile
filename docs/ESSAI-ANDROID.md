@@ -15,7 +15,9 @@
 3. **Android Studio** avec un émulateur **« Google Play »** (image système avec les services Google : les zones du
    système en ont besoin), Android 13 ou 14 de préférence. Ou un téléphone Android en mode développeur.
 4. Des comptes fictifs dans le projet en ligne : une patiente avec **une zone active** (rayon ≥ 100 m) et un proche
-   accepté dans son cercle avec « reçoit les alertes ».
+   accepté dans son cercle avec « reçoit les alertes ». Tant que les écrans des zones (#118) et du cercle (#117,
+   PR #185) ne sont pas fusionnés, créer ces lignes dans le tableau de bord Supabase (`safe_zones` avec
+   `status = 'active'`, `care_circle` avec `status = 'accepted'`).
 5. **Où voir les alertes** : aucun écran du proche n'affiche encore les événements (écrans du cercle et des zones :
    #117, #118). On vérifie dans le tableau de bord Supabase → *Table Editor* → `safety_events` (et `live_locations`
    pendant un SOS). Avec un projet Firebase (#110) et le proche connecté sur un autre appareil Android, une
