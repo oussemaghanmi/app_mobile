@@ -42,8 +42,9 @@ Suivre `docs/BOARD.md` de l'étape 1 à 7. Vérification finale : assigner une i
    ```bash
    npx supabase db push --project-ref <ref>
    ```
+   Puis chaque Edge Function (`crohnbot`, `send-alert`, `process-checkins`, `zone-event`), par exemple :
    ```bash
-   npx supabase functions deploy crohnbot --project-ref <ref>
+   npx supabase functions deploy zone-event --project-ref <ref>
    ```
 5. Protection de `main` et `develop` : section « Protection des branches » de `docs/PIPELINE.md`.
    **Quatre** checks obligatoires : `quality`, `database`, `edge-functions`, `secrets-scan`. Le check

@@ -73,7 +73,7 @@ Conventions détaillées : `docs/ARCHITECTURE.md` §5.
 
 ## Pipeline CI/CD (`.github/workflows/`)
 - `ci.yml` : sur chaque PR → lint, typecheck, check i18n, tests, build, tests RLS (Supabase local).
-- `android.yml` : sur `develop`/`main` → APK debug en artefact téléchargeable.
+- `android.yml` : sur `develop`/`main` et les PR qui touchent `android/` → APK debug en artefact téléchargeable.
 - `ios.yml` : sur `develop`/`main` et les PR qui touchent `ios/`, `src/` ou `package.json` → compilation pour le
   simulateur iOS, sans signature, et captures fr/ar (artefact `captures-ios`).
 - `deploy-supabase.yml` : sur `main` → migrations + Edge Functions vers le projet Supabase.

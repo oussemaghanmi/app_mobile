@@ -17,6 +17,8 @@ vi.mock('../api', () => ({
   sendPosition: vi.fn(),
 }));
 const m = vi.mocked(api);
+const notifySos = vi.hoisted(() => vi.fn((_t: { title: string; body: string }) => Promise.resolve()));
+vi.mock('../notifications', () => ({ notifySos }));
 
 function fakeLocation() {
   const ctl: { push?: (p: Position) => void; fail?: (e: LocationError) => void; stopped: boolean } = {
@@ -140,5 +142,10 @@ describe('<SosScreen />', () => {
     });
     expect(await screen.findByRole('heading', { name: 'Alerte en cours' })).toBeInTheDocument();
     expect(m.openSosEvent).toHaveBeenCalledTimes(1);
+    // Notification locale : « en attente », puis « envoyée » une seule fois.
+    expect(notifySos.mock.calls.map((c) => c[0].title)).toEqual([
+      'Alerte SOS en attente',
+      'Alerte SOS envoyée',
+    ]);
   });
 });

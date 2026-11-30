@@ -93,7 +93,9 @@
     "aboutText": "CronCare supports Crohn's disease patients in Tunisia. Final-year project.",
     "logout": "Sign out",
     "exportError": "The export failed. Your data was not downloaded. Please try again later.",
-    "circleLink": "My care circle"
+    "deleteAccountHasHistory": "Your account contains prescriptions or notes that are part of patients' records, so it cannot be deleted here. Please contact the CronCare team.",
+    "circleLink": "My care circle",
+    "zonesLink": "My safety zones"
   },
   "pro": {
     "patients": "My patients",
@@ -558,7 +560,14 @@
     "stop": "Stop the alert",
     "stopped": "Alert stopped. Your location is no longer shared.",
     "queued": "No connection: the alert will be sent as soon as the network is back. Call 190 if needed.",
-    "error": "The alert could not be sent. Try again or call 190."
+    "error": "The alert could not be sent. Try again or call 190.",
+    "notifTitle": "SOS alert in progress",
+    "notifBody": "Your location is being shared with your loved ones. Open the app to stop the alert.",
+    "channelName": "Location sharing (SOS)",
+    "queuedNotifTitle": "SOS alert waiting",
+    "queuedNotifBody": "No connection: the alert will be sent as soon as the network is back, if the SOS screen stays open. In danger, call 190.",
+    "sentNotifTitle": "SOS alert sent",
+    "sentNotifBody": "The network is back: your loved ones have been notified."
   },
   "alerts": {
     "channelName": "Safety alerts",
@@ -630,6 +639,62 @@
       "unknown": "This code is not recognised."
     }
   },
+  "reliability": {
+    "title": "Reminder reliability",
+    "text": "For your reminders and the \"Are you OK?\" check to arrive on time, a few phone settings are needed.",
+    "ok": "set",
+    "blocking": "needs fixing",
+    "advised": "recommended",
+    "error": "Unable to read or open the phone settings. Please open the app settings yourself.",
+    "limit": "Some phones stop background apps despite these settings. If a reminder arrives late, please tell the team.",
+    "notifications": {
+      "title": "Notifications",
+      "ok": "CronCare notifications are allowed.",
+      "problem": "Notifications are blocked: no reminder or check will be shown.",
+      "fix": "Allow notifications"
+    },
+    "exactAlarms": {
+      "title": "Exact-time alarms",
+      "ok": "Reminders can ring at the exact time.",
+      "problem": "Exact alarms are not allowed: reminders may arrive late.",
+      "fix": "Allow exact alarms"
+    },
+    "battery": {
+      "title": "Battery saver",
+      "ok": "CronCare is not restricted by battery saving.",
+      "problem": "Battery saving can delay or block reminders on some phones. You can choose \"Don't optimise\" for CronCare.",
+      "fix": "Open battery settings"
+    }
+  },
+  "zoneMonitor": {
+    "title": "Monitoring my zones",
+    "text": "When your phone leaves one of your active zones (your home, for example), your loved ones who receive your alerts are notified, even if the app is closed.",
+    "enable": "Turn on monitoring",
+    "accept": "I understand, turn on",
+    "info": {
+      "what": "Sent: only \"exit\" or \"return\" for the zone, without your location.",
+      "who": "Notified: your loved ones who receive your alerts, and your caregivers if you chose so.",
+      "always": "The phone will ask for location \"Allow all the time\": system zones need it, even with the app closed.",
+      "limits": "Detection can take a few minutes. Internet is needed to notify your loved ones: without a network, the alert is sent when the connection returns.",
+      "stop": "You can stop at any time here; signing out also stops monitoring."
+    },
+    "active": "Monitoring on: {{count}} zone(s) monitored.",
+    "stop": "Stop monitoring",
+    "stopTitle": "Stop monitoring?",
+    "stopText": "Your loved ones will no longer be notified when you leave a zone.",
+    "limit": "This feature does not replace an emergency service. In danger, call 190.",
+    "exitTitle": "Zone exit detected",
+    "exitBody": "Your loved ones will be notified. In danger, call 190.",
+    "channelName": "Zone exits",
+    "result": {
+      "foreground_denied": "Location denied: monitoring cannot work. You can allow it in the phone settings.",
+      "background_denied": "\"Allow all the time\" was not chosen: monitoring would not work with the app closed. It stays off.",
+      "no_zones": "No active zone: first add or accept a safety zone.",
+      "unavailable": "Monitoring could not start: check that the phone's location is on.",
+      "stopped": "Monitoring stopped.",
+      "error": "Something went wrong. Please try again later."
+    }
+  },
   "circle": {
     "title": "My care circle",
     "subtitle": "Your relatives and your safety alerts",
@@ -671,6 +736,57 @@
       "invalidCode": "This code is not valid, has expired or has already been used.",
       "ownCircle": "You cannot join your own circle.",
       "tooMany": "Too many pending invitations (10 at most). Cancel one before creating another."
+    }
+  },
+  "zones": {
+    "title": "My safety zones",
+    "subtitle": "Places that alert your relatives if you leave them",
+    "intro": "A zone is a place (home, work…). If you leave it, the relatives you chose for alerts are notified. Your location is shared only during an alert, never continuously. This feature helps your relatives; it does not replace an emergency service.",
+    "proposals": "Proposals to review",
+    "mine": "My zones",
+    "empty": "No zones yet.",
+    "statusActive": "Active",
+    "statusDisabled": "Disabled",
+    "statusProposed": "Proposed",
+    "radiusValue": "Radius: {{meters}} m",
+    "add": "Add a zone",
+    "name": "Zone name",
+    "namePlaceholder": "E.g. Home",
+    "radius": "Radius (in meters)",
+    "radiusHelp": "Between {{min}} and {{max}} m. Below {{min}} m, leaving the zone is not detected reliably.",
+    "radiusError": "The radius must be between {{min}} and {{max}} m.",
+    "useHere": "Use my current location",
+    "locating": "Finding your location…",
+    "positionOk": "Location found. It will not be displayed.",
+    "positionDenied": "Location is denied. Allow it in your phone settings to set a zone here.",
+    "positionUnavailable": "Location not found. Try again outdoors or with location turned on.",
+    "needPosition": "Use your current location first.",
+    "save": "Create the zone",
+    "created": "Zone created.",
+    "enable": "Enable",
+    "disable": "Disable",
+    "delete": "Delete",
+    "enableLabel": "Enable the zone {{name}}",
+    "disableLabel": "Disable the zone {{name}}",
+    "deleteLabel": "Delete the zone {{name}}",
+    "deleteTitle": "Delete the zone “{{name}}”?",
+    "deleteText": "The zone will be permanently deleted.",
+    "accept": "Accept",
+    "refuse": "Decline",
+    "acceptLabel": "Accept the zone {{name}}",
+    "refuseLabel": "Decline the zone {{name}}",
+    "refuseTitle": "Decline the zone “{{name}}”?",
+    "refuseText": "The proposal will be deleted.",
+    "proposedBy": "Proposed by {{name}}",
+    "proposedByUnknown": "Proposed by a relative or a caregiver",
+    "acceptHelp": "By accepting, you let your chosen relatives know if you leave this zone. Your location is shared only during an alert.",
+    "proposeTitle": "Propose a zone",
+    "proposeFor": "For {{name}}",
+    "proposeHelp": "The zone will be created where you are right now. The person must accept it before it becomes active.",
+    "proposeSend": "Send the proposal",
+    "proposeSent": "Proposal sent. It is waiting for the person to accept.",
+    "errors": {
+      "tooManyActive": "20 active zones at most. Disable one before enabling another."
     }
   }
 }
