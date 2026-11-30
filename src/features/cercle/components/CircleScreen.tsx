@@ -106,7 +106,7 @@ export default function CircleScreen() {
   const rowBtn = 'btn-danger min-h-11';
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 p-4">
       <ScreenHeader title={t('circle.title')} subtitle={t('circle.subtitle')} backTo="/patient/settings" />
       <p className="text-sm text-ink/80">{t('circle.intro')}</p>
 
