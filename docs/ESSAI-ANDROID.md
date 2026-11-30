@@ -1,7 +1,8 @@
 # Essai des fonctions Android natives (émulateur ou téléphone Android)
 
 > Pour les fonctions qui n'existent que dans l'application **installée** sur Android : surveillance des zones (#119),
-> partage de position écran verrouillé pendant un SOS (#139), diagnostic « Fiabilité des rappels » (#141).
+> partage de position écran verrouillé pendant un SOS (#139), diagnostic « Fiabilité des rappels » (#141), import
+> Health Connect (#124).
 > L'essai dans Safari ou Chrome (`npm run demo`, `docs/ESSAI-TELEPHONE-CLAUDE-LOCAL.md`) ne les montre pas.
 > Données fictives seulement (ADR-0013).
 
@@ -64,6 +65,26 @@ Position simulée dans l'émulateur : **⋯ (Extended controls) → Location**, 
    bouton ouvre le bon écran.
 3. Sur un **vrai** téléphone de chaque marque disponible : remplir le tableau de `docs/FIABILITE-ANDROID.md` (nuit,
    redémarrage, économiseur de batterie).
+
+## D. Import Health Connect (#124, ADR-0026)
+Android **14 ou plus** (Health Connect est intégré au système ; avant, la section ne s'affiche pas). Sur l'émulateur :
+ouvrir **Réglages → Sécurité et confidentialité → Confidentialité → Health Connect** ; des données fictives peuvent y
+être écrites par une application de test (par exemple « Health Connect Toolbox » de Google, si l'équipe l'installe)
+ou par une vraie montre sur un téléphone.
+1. Mes mesures → « Connecter Health Connect » : l'écran d'information s'affiche **avant** toute fenêtre du système ;
+   aucun type n'est coché ; « J'accepte et je continue » reste grisé tant qu'aucun type n'est coché.
+2. Cocher « Fréquence cardiaque » et « Tension artérielle » → la fenêtre Health Connect ne propose **que** ces deux
+   types. Tout refuser : message « L'accès a été refusé », aucune ligne `health_devices` de connexion
+   `health_connect` dans le tableau de bord.
+3. Recommencer et accepter : une ligne `health_devices` (`health_connect`) apparaît ; les mesures des 30 derniers jours
+   arrivent avec la source « Health Connect » ; la tension a ses deux valeurs.
+4. Quitter puis rouvrir l'écran : synchronisation automatique, **aucun doublon**. Ajouter une mesure dans Health
+   Connect, « Synchroniser maintenant » : « Nouvelles mesures ajoutées : 1. ».
+5. « Arrêter l'import » → confirmation → la ligne `health_devices` disparaît ; les mesures restent ; une nouvelle
+   synchronisation n'est plus proposée. Dans Health Connect, les autorisations de CronCare sont retirées après la
+   fermeture de l'application.
+6. Depuis Health Connect → CronCare → lien de confidentialité : l'application s'ouvre (entrée
+   `VIEW_PERMISSION_USAGE`).
 
 ## Rapport
 Pour chaque étape : ✅ / ❌, le délai observé quand il y en a un, l'appareil (modèle ou image d'émulateur, version

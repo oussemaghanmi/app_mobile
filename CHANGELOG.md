@@ -7,6 +7,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; ve
 Première version utilisable (procédure de publication : `docs/MISE-EN-PRODUCTION.md`).
 
 ### Patient
+- **Import Health Connect** (Android 14 et plus) : écran d'information avant toute permission, choix des types
+  (fréquence cardiaque, tension, glycémie, saturation, température, poids), consentement enregistré en base,
+  synchronisation à l'ouverture de « Mes mesures » et sur demande (30 jours au plus, jamais en arrière-plan), sans
+  doublon, retrait à tout moment ; extension native sans plugin tiers, interface commune prête pour Apple Santé
+  (#124, ADR-0026, migration 0033).
 - Écrans **Ma maladie** (cycle féminin, arrêt du tabac), **Conseils** (carte tabac prioritaire),
   **Alimentation** (recettes, repères, carte des magasins), **Communauté**, **Journal privé**, **Calendrier**.
 - **« Adapter à ma routine »** (essai, désactivé par défaut) : le délai du second rappel suit l'heure habituelle de

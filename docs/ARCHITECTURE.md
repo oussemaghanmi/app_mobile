@@ -244,7 +244,7 @@ Notations : **soi** = `patient_id = auth.uid()` (ou `id`/`author_id`/`user_id = 
 | | médecin / infirmier | affecté | ✗ | ✗ | ✗ |
 | `measurement_types` (0016) | tous | types standard (`patient_id` nul) + les siens | types personnalisés à son nom (`code` commençant par `custom_`) | ✗ **jamais** | siens, si aucune mesure ne les utilise |
 | | médecin / infirmier | types de ses patients affectés | ✗ | ✗ | ✗ |
-| `health_devices` (0016) | patient | soi | soi | nom et dernière synchronisation seulement | soi |
+| `health_devices` (0016, 0033) | patient | soi | soi ; une seule connexion `health_connect` / `health_kit` (= consentement à l'import, ADR-0026) | nom et dernière synchronisation seulement | soi (retire le consentement) |
 | | médecin / infirmier | affecté | ✗ | ✗ | ✗ |
 | `care_circle` (0018) | patient | son cercle | ✗ (via `accept_circle_invitation()` du proche) | « reçoit les alertes », révocation (définitive) | retirer un proche |
 | | membre (proche) | ses liens | ✗ | ✗ | quitter le cercle |
@@ -290,6 +290,12 @@ donnée de santé ; le patient scanne et `redeem_device_enrollment(jeton)` crée
 Jeton inconnu, expiré, réutilisé ou destiné à un autre patient : même erreur. La lecture des QR d'emballage
 (`src/features/appareils/qr.ts`) ne retient que l'identifiant GS1 (GTIN, numéro de série) et n'ouvre jamais une
 adresse lue. Testé dans `inscription_appareils.test.sql` et `qr.test.ts`.
+
+**Import Health Connect (#124, ADR-0026)** : la ligne `health_devices` de connexion `health_connect` (une par patient)
+est le consentement. Le téléphone ne lit Health Connect (extension native `HealthConnect`, Android 14+) qu'avec elle et
+pour les types accordés, puis envoie des lots à `import_health_measurements(source, lignes)` (`security invoker`) :
+refus sans consentement, validation de 0016, doublons ignorés par `source_ref`, `last_sync_at` mis à jour. Testé dans
+`import_sante_telephone.test.sql`, `health-store.test.ts` et `sync.test.ts`.
 
 **Alertes push (#116)** : le téléphone du patient ouvre un événement puis appelle l'Edge Function `send-alert`. Elle
 vérifie le JWT, lit l'événement **avec le jeton de l'appelant** (il doit être le sien et ouvert), puis seulement alors
