@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { Icon } from '@/components/ui/Icon';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Tabs } from '@/components/ui/Tabs';
@@ -66,6 +67,10 @@ export default function JournalScreen() {
   return (
     <div className="flex flex-col gap-4 p-4">
       <ScreenHeader title={t('sections.journal')} />
+      <Link to="/patient/voice" className="card flex min-h-11 flex-col gap-0.5">
+        <span className="font-medium">{t('voice.link')}</span>
+        <span className="text-sm text-ink/70">{t('voice.linkHelp')}</span>
+      </Link>
       <Tabs
         label={t('journal.tabsLabel')}
         active={tab}
