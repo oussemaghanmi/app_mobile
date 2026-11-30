@@ -1,7 +1,7 @@
 -- Tests de public.export_my_data() (migration 0013) : export complet des données de la personne connectée.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(49);
+select plan(51);
 
 create schema if not exists tests;
 create or replace function tests.create_user(p_id uuid, p_role public.app_role, p_name text)
