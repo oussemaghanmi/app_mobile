@@ -214,7 +214,7 @@ Notations : **soi** = `patient_id = auth.uid()` (ou `id`/`author_id`/`user_id = 
 | | médecin / infirmier | soi + patients affectés | ✗ | soi (sans `role`) | ✗ |
 | `care_assignments` | tous | lignes où l'on est patient ou soignant | ✗ (admin) | ✗ | ✗ |
 | `prescriptions` | patient | soi | ✗ | ✗ | ✗ |
-| | médecin | affecté | `my_role()='doctor'` ∧ affecté ∧ `prescribed_by=auth.uid()` | `my_role()='doctor'` ∧ affecté | ✗ (on désactive : `active=false`) |
+| | médecin | affecté | `my_role()='doctor'` ∧ affecté ∧ `prescribed_by=auth.uid()` | `my_role()='doctor'` ∧ affecté ; colonnes `medication, dosage, times_of_day, start_date, end_date, active` (0011) et `missed_dose_note` (0027, consigne « si prise oubliée », 500 caractères, affichée telle quelle) | ✗ (on désactive : `active=false`) |
 | | infirmier | affecté | ✗ | ✗ | ✗ |
 | `medication_intakes` | patient | soi | via `generate_intakes()` (security definer, 0002) | soi (cocher « Pris ») | ✗ |
 | | médecin / infirmier | affecté | ✗ | ✗ | ✗ |
