@@ -928,7 +928,23 @@
     "delete": "Delete",
     "deleteLabel": "Delete the {{type}} measurement of {{date}}",
     "deleteTitle": "Delete this measurement?",
-    "deleteText": "This measurement will be permanently deleted."
+    "deleteText": "This measurement will be permanently deleted.",
+    "charts": {
+      "heading": "Health measurements over 30 days",
+      "showValues": "Show the values",
+      "date": "Date and time",
+      "value": "Value",
+      "source": "Source",
+      "noData": "No measurement in the last {{days}} days.",
+      "latest": "Latest measurement:",
+      "averageOf": "average of {{count}} measurements",
+      "severalSources": "several sources",
+      "perMeasure": "One mark per recorded measurement, joined by straight segments.",
+      "perDay": "More than {{count}} measurements in the period: daily average.",
+      "systolic": "Systolic (upper)",
+      "diastolic": "Diastolic (lower)",
+      "note": "These curves only show your measurements. The app does not say whether they are normal: show them to your doctor."
+    }
   },
   "habit": {
     "title": "Your last 5 days",

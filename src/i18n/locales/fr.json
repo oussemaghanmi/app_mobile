@@ -928,7 +928,23 @@
     "delete": "Supprimer",
     "deleteLabel": "Supprimer la mesure {{type}} du {{date}}",
     "deleteTitle": "Supprimer cette mesure ?",
-    "deleteText": "Cette mesure sera supprimée définitivement."
+    "deleteText": "Cette mesure sera supprimée définitivement.",
+    "charts": {
+      "heading": "Mesures de santé sur 30 jours",
+      "showValues": "Voir les valeurs",
+      "date": "Date et heure",
+      "value": "Valeur",
+      "source": "Source",
+      "noData": "Aucune mesure sur les {{days}} derniers jours.",
+      "latest": "Dernière mesure :",
+      "averageOf": "moyenne de {{count}} mesures",
+      "severalSources": "plusieurs sources",
+      "perMeasure": "Une marque par mesure enregistrée, reliées par des segments droits.",
+      "perDay": "Plus de {{count}} mesures sur la période : moyenne par jour.",
+      "systolic": "Systolique (haute)",
+      "diastolic": "Diastolique (basse)",
+      "note": "Ces courbes montrent seulement vos mesures. L'application ne dit pas si elles sont normales : montrez-les à votre médecin."
+    }
   },
   "habit": {
     "title": "Vos 5 derniers jours",

@@ -8,6 +8,7 @@ import { adherenceOf } from '@/features/medicaments/status';
 import { intlLocale } from '@/lib/format';
 import { useTracking } from '../hooks';
 import { latestPerDay, toPoints } from '../series';
+import { MeasurementChartsSection } from '@/features/mesures/components/MeasurementCharts';
 import { HabitChangeCard } from './HabitChangeCard';
 
 /**
@@ -100,6 +101,8 @@ export default function TrackingScreen() {
       </AsyncView>
 
       <p className="text-xs text-ink/70">{t('tracking.lastOfDay')}</p>
+
+      <MeasurementChartsSection />
     </div>
   );
 }
