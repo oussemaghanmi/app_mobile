@@ -1,6 +1,7 @@
 import { supabase } from '@/lib/supabase';
 import { unwrap } from '@/lib/errors';
 import type { Intake } from '@/features/medicaments/types';
+import type { HabitRow } from './habit';
 
 // Lecture seule des données déjà saisies par le patient (le RLS ne renvoie que les siennes).
 
@@ -36,4 +37,9 @@ export async function fetchIntakesSince(since: Date): Promise<Pick<Intake, 'stat
         .lte('scheduled_at', new Date().toISOString()),
     ) ?? []
   );
+}
+
+/** « Changement par rapport à votre habitude » (#165) : calcul fait dans la base, sur les données de la personne seule. */
+export async function fetchHabitChanges(): Promise<HabitRow[]> {
+  return unwrap(await supabase.rpc('my_habit_changes')) ?? [];
 }

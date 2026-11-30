@@ -1,6 +1,7 @@
 // Audit d'accessibilité automatisé (issue #40) : aucun écran principal ne doit présenter de violation
 // axe de niveau « serious » ou « critical ». Les données sont simulées ; seule la structure est jugée.
 import { render, screen, type RenderResult } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { seriousViolations } from '@/test/axe';
@@ -157,6 +158,28 @@ vi.mock('@/features/communaute/api', () => ({
 
 vi.mock('@/features/crohnbot/api', () => ({ askCrohnBot: vi.fn() }));
 
+vi.mock('@/features/suivi/habitHooks', () => ({
+  useHabitChanges: () => [
+    {
+      variable: 'pain',
+      direction: 'higher',
+      score: 3,
+      recentMedian: 6,
+      referenceMedian: 3,
+      recentDays: 5,
+      referenceDays: 20,
+    },
+    {
+      variable: 'adherence',
+      direction: 'lower',
+      score: -3,
+      recentMedian: 0.5,
+      referenceMedian: 1,
+      recentDays: 5,
+      referenceDays: 20,
+    },
+  ],
+}));
 vi.mock('@/features/suivi/hooks', () => ({
   useTracking: () => ({
     days: ['2026-11-22', '2026-11-23', '2026-11-24'],
@@ -306,9 +329,11 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
     expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'false');
   });
 
-  it('Mon suivi', async () => {
+  it('Mon suivi (avec la carte « Vos 5 derniers jours », explication dépliée)', async () => {
     const { container } = inRouter(<TrackingScreen />);
     await screen.findByRole('heading', { level: 1 });
+    await userEvent.click(screen.getByRole('button', { name: 'Pourquoi je vois ça ?' }));
+    expect(screen.getByRole('region', { name: 'Pourquoi je vois ça ?' })).toBeInTheDocument();
     expect(await seriousViolations(container)).toEqual([]);
   });
 

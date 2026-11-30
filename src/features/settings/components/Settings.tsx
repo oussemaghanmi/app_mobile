@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { AlertPushSection } from '@/features/alertes/components/AlertPushSection';
 import { CheckinSettingsSection } from '@/features/verification/components/CheckinSettingsSection';
+import { HabitChangeToggle } from '@/features/suivi/components/HabitChangeToggle';
 import { ReliabilitySection } from '@/features/fiabilite/components/ReliabilitySection';
 import { ZoneMonitoringSection } from '@/features/surveillance/components/ZoneMonitoringSection';
 import * as api from '../api';
@@ -166,6 +167,7 @@ export default function Settings() {
 
       <AlertPushSection />
       {isPatient && <CheckinSettingsSection patientId={profile.id} />}
+      {isPatient && <HabitChangeToggle patientId={profile.id} />}
       {isPatient && <ZoneMonitoringSection patientId={profile.id} />}
       {isPatient && <ReliabilitySection />}
 

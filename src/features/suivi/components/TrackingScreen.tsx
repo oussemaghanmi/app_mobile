@@ -7,6 +7,7 @@ import { adherenceOf } from '@/features/medicaments/status';
 import { intlLocale } from '@/lib/format';
 import { useTracking } from '../hooks';
 import { latestPerDay, toPoints } from '../series';
+import { HabitChangeCard } from './HabitChangeCard';
 
 /**
  * « Mon suivi » (#111) : douleur, selles et humeur des 30 derniers jours, plus l'observance.
@@ -25,6 +26,8 @@ export default function TrackingScreen() {
         <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-sage-dark" />
         <span>{t('tracking.note')}</span>
       </p>
+
+      <HabitChangeCard />
 
       <AsyncView state={intakes}>
         {(list) => {
