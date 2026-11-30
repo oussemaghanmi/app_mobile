@@ -1,6 +1,7 @@
 // Audit d'accessibilité automatisé (issue #40) : aucun écran principal ne doit présenter de violation
 // axe de niveau « serious » ou « critical ». Les données sont simulées ; seule la structure est jugée.
 import { render, screen, type RenderResult } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { seriousViolations } from '@/test/axe';
@@ -85,7 +86,7 @@ const intake = (id: string, hours: number, status: 'taken' | 'pending') => ({
   taken_at: status === 'taken' ? iso(hours) : null,
   status,
   prescription_id: 'rx1',
-  prescriptions: { medication: 'Azathioprine', dosage: '50 mg' },
+  prescriptions: { medication: 'Azathioprine', dosage: '50 mg', missed_dose_note: 'Appeler le cabinet.' },
 });
 vi.mock('@/features/medicaments/hooks', () => ({
   useMedications: () => ({
@@ -101,6 +102,7 @@ vi.mock('@/features/medicaments/hooks', () => ({
         end_date: null,
         active: true,
         created_at: iso(-500),
+        missed_dose_note: 'Appeler le cabinet.',
       },
     ]),
     today: ok([intake('t1', -3, 'taken'), intake('t2', 3, 'pending')]),
@@ -254,6 +256,7 @@ vi.mock('@/features/professional/hooks', () => ({
         end_date: null,
         active: true,
         created_at: iso(-500),
+        missed_dose_note: 'Appeler le cabinet.',
         author: { first_name: 'Karim', last_name: 'B' },
       },
     ]),
@@ -311,6 +314,20 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
   it('Médicaments', async () => {
     const { container } = inRouter(<MedicationsScreen />);
     await screen.findByRole('heading', { level: 1 });
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Médicaments (note du médecin dépliée sur une prise, puis onglet Mon traitement)', async () => {
+    const { container } = inRouter(<MedicationsScreen />);
+    await userEvent.click(
+      await screen.findByRole('button', { name: /Voir la note de mon médecin pour Azathioprine/ }),
+    );
+    expect(screen.getByRole('region', { name: 'Note de votre médecin' })).toHaveTextContent(
+      'Appeler le cabinet.',
+    );
+    expect(await seriousViolations(container)).toEqual([]);
+    await userEvent.click(screen.getByRole('tab', { name: 'Mon traitement' }));
+    expect(await screen.findByText('Note de votre médecin')).toBeInTheDocument();
     expect(await seriousViolations(container)).toEqual([]);
   });
 
@@ -381,6 +398,17 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
     session.role = 'doctor';
     const { container } = inRouter(<PatientRecord />, '/doctor/patients/:id', '/doctor/patients/p1');
     await screen.findByRole('heading', { level: 1 });
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Fiche patient (médecin) : formulaire de prescription avec la note ouverte', async () => {
+    session.role = 'doctor';
+    const { container } = inRouter(<PatientRecord />, '/doctor/patients/:id', '/doctor/patients/p1');
+    await screen.findByRole('heading', { level: 1 });
+    await userEvent.click(screen.getByRole('button', { name: 'Modifier' }));
+    expect(screen.getByLabelText(/Que faire si le patient oublie une prise/)).toHaveValue(
+      'Appeler le cabinet.',
+    );
     expect(await seriousViolations(container)).toEqual([]);
   });
 });

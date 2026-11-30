@@ -135,7 +135,11 @@
       "start": "Début",
       "end": "Fin (facultatif)",
       "datesError": "La date de fin doit être postérieure à la date de début.",
-      "regenerateNote": "Après une modification, les prises à venir sont recalculées à la prochaine ouverture de l'application par le patient."
+      "regenerateNote": "Après une modification, les prises à venir sont recalculées à la prochaine ouverture de l'application par le patient.",
+      "missedNote": "Que faire si le patient oublie une prise ? (note visible par le patient)",
+      "missedNoteHelp": "Facultatif. Le patient la lit telle quelle : l'application ne la modifie, ne la traduit ni ne la résume. Sans note, le patient est invité à vous demander.",
+      "missedNoteCount": "{{used}} / {{max}} caractères",
+      "missedNoteShown": "Note si prise oubliée"
     },
     "notes": {
       "empty": "Aucune observation pour le moment.",
@@ -320,7 +324,13 @@
     "readOnly": "Votre traitement est prescrit par votre médecin. Pour toute modification, parlez-en avec lui.",
     "times": "Horaires",
     "since": "Depuis le {{from}}",
-    "fromTo": "Du {{from}} au {{to}}"
+    "fromTo": "Du {{from}} au {{to}}",
+    "missedNote": {
+      "title": "Note de votre médecin",
+      "none": "Votre médecin n'a pas laissé de consigne pour ce médicament. Demandez-lui avant de décider quoi que ce soit.",
+      "show": "Si j'ai oublié cette prise",
+      "showLabel": "Voir la note de mon médecin pour {{name}}"
+    }
   },
   "nutrition": {
     "title": "Alimentation",

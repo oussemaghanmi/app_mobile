@@ -135,7 +135,11 @@
       "start": "Start",
       "end": "End (optional)",
       "datesError": "The end date must be after the start date.",
-      "regenerateNote": "After a change, upcoming doses are recalculated the next time the patient opens the app."
+      "regenerateNote": "After a change, upcoming doses are recalculated the next time the patient opens the app.",
+      "missedNote": "What to do if the patient forgets a dose? (note visible to the patient)",
+      "missedNoteHelp": "Optional. The patient reads it as written: the app does not edit, translate or summarize it. With no note, the patient is invited to ask you.",
+      "missedNoteCount": "{{used}} / {{max}} characters",
+      "missedNoteShown": "Note if a dose is forgotten"
     },
     "notes": {
       "empty": "No observations yet.",
@@ -320,7 +324,13 @@
     "readOnly": "Your treatment is prescribed by your doctor. To change anything, talk to them.",
     "times": "Times",
     "since": "Since {{from}}",
-    "fromTo": "From {{from}} to {{to}}"
+    "fromTo": "From {{from}} to {{to}}",
+    "missedNote": {
+      "title": "Note from your doctor",
+      "none": "Your doctor has not left any instruction for this medication. Ask them before deciding anything.",
+      "show": "If I forgot this dose",
+      "showLabel": "See my doctor's note for {{name}}"
+    }
   },
   "nutrition": {
     "title": "Nutrition",
