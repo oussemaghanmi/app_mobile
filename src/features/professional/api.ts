@@ -132,6 +132,8 @@ const toRow = (input: PrescriptionInput) => ({
   times_of_day: [...new Set(input.times_of_day.filter(Boolean))].sort(),
   start_date: input.start_date,
   end_date: input.end_date || null,
+  // La base refuse une note vide : pas de consigne = null. Le texte est envoyé tel quel (jamais reformulé).
+  missed_dose_note: input.missed_dose_note.trim() || null,
 });
 
 /** RLS : seul un médecin affecté peut prescrire, en son nom (`prescribed_by = auth.uid()`). */

@@ -9,7 +9,7 @@ export interface Intake {
   taken_at: string | null;
   status: IntakeStatus;
   prescription_id: string;
-  prescriptions: { medication: string; dosage: string } | null;
+  prescriptions: { medication: string; dosage: string; missed_dose_note?: string | null } | null;
 }
 
 /** Statut affiché : une prise « pending » dont l'heure est passée depuis plus de 2 h est « oubliée ». */
