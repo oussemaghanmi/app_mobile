@@ -28,6 +28,7 @@ const rx = (over: Partial<PrescriptionWithAuthor> = {}): PrescriptionWithAuthor 
   active: true,
   created_at: '2026-12-01T08:00:00Z',
   missed_dose_note: null,
+  glossary_id: null,
   author: { first_name: 'Karim', last_name: 'T' },
   ...over,
 });

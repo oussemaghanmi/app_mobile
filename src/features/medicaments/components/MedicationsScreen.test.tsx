@@ -19,6 +19,7 @@ const rx = (over: Partial<Prescription>): Prescription => ({
   active: true,
   created_at: '2026-12-01T08:00:00Z',
   missed_dose_note: null,
+  glossary_id: null,
   ...over,
 });
 let prescriptions: Prescription[] = [];
