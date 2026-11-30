@@ -1,7 +1,7 @@
 -- Tests de public.export_my_data() (migration 0013) : export complet des données de la personne connectée.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(49);
+select plan(51);
 
 create schema if not exists tests;
 create or replace function tests.create_user(p_id uuid, p_role public.app_role, p_name text)
@@ -37,7 +37,7 @@ insert into public.care_assignments (patient_id, professional_id) values
   ('00000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000e1'),
   ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000d1');
 
--- nom de médicament INVENTÉ (démonstration), lié au glossaire chez A (0032, #211)
+-- nom de médicament INVENTÉ (démonstration), lié au glossaire chez A (0033, #211)
 insert into public.drug_glossary (id, latin_name, source, status, validated_by, validated_at) values
   ('20000000-0000-0000-0000-0000000000a1', 'MedA', 'Démonstration', 'validated', 'Démonstration', now());
 insert into public.prescriptions (id, patient_id, prescribed_by, medication, dosage, times_of_day, glossary_id) values
@@ -157,9 +157,9 @@ select ok((select j->'prescriptions'->0 ? 'missed_dose_note' from export_a), 'pr
 select is((select jsonb_array_length(j->'prescription_versions') from export_a), 1, 'prescription_versions : la sienne seulement');
 select is((select j->'prescription_versions'->0->>'dosage' from export_a), '1 cp', 'prescription_versions : l''ancien dosage');
 select is((select j->'prescriptions'->0->>'glossary_id' from export_a), '20000000-0000-0000-0000-0000000000a1',
-  'prescriptions : le lien vers le glossaire est exporté (0032)');
+  'prescriptions : le lien vers le glossaire est exporté (0033)');
 select is((select j->'prescription_versions'->0->>'glossary_id' from export_a), '20000000-0000-0000-0000-0000000000a1',
-  'prescription_versions : le lien archivé est exporté (0032)');
+  'prescription_versions : le lien archivé est exporté (0033)');
 select is((select jsonb_array_length(j->'day_extraction_usage') from export_a), 1, 'day_extraction_usage : le sien seulement');
 select is((select j->'day_extraction_usage'->0->>'calls' from export_a), '3', 'day_extraction_usage : son nombre d''appels');
 select is((select jsonb_array_length(j->'treatment_explanation_usage') from export_a), 1, 'treatment_explanation_usage : le sien seulement');
