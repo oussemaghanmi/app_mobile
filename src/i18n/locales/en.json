@@ -1037,10 +1037,10 @@
     "accept": "I understand, allow reading",
     "chooseTypes": "Measurements to import",
     "info": {
-      "what": "Read: only the types you tick, read-only; CronCare writes nothing to Health Connect.",
+      "what": "Read: only the types you tick, read-only; CronCare writes nothing to the phone's health app.",
       "who": "Seen by: you and your assigned caregivers; never your loved ones.",
       "when": "When: when the app opens and on request, never in the background; the first time, the last 30 days.",
-      "stop": "You can stop at any time; permissions are removed in Health Connect."
+      "stop": "You can stop at any time; permissions are removed in the phone's health settings."
     },
     "active": "Import on: {{types}}.",
     "lastSync": "Last sync: {{date}}.",
@@ -1050,6 +1050,14 @@
     "stopText": "No more measurements will be copied. Measurements already imported stay; you can delete them in \"My measurements\". Health Connect will open so you can remove permissions.",
     "denied": "No permission granted: nothing is imported. You can grant them in Health Connect.",
     "unavailable": "Health Connect is not available on this phone (Android 14 or newer required).",
-    "report": "{{imported}} measurement(s) imported, {{ignored}} ignored."
+    "report": "{{imported}} measurement(s) imported, {{ignored}} ignored.",
+    "ios": {
+      "title": "Import from Apple Health",
+      "text": "Measurements recorded by your watch and devices in the Health app can be copied into CronCare.",
+      "unavailable": "Apple Health is not available on this device.",
+      "stopText": "No more measurements will be copied. Measurements already imported stay; you can delete them in \"My measurements\". Settings will open: remove access in Health → Data Access.",
+      "denied": "No type chosen: nothing is imported.",
+      "empty": "No data read: if you have measurements in Health, check in Settings → Health → Data Access that CronCare is allowed (Apple does not tell the app when access is denied)."
+    }
   }
 }

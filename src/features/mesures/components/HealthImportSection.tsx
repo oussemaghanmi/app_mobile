@@ -10,7 +10,7 @@ import {
   type ImportSettings,
   type StoreStatus,
 } from '../healthImport';
-import { healthConnectAdapter, healthConnectSupported } from '../healthConnect';
+import { currentHealthStore } from '../healthStore';
 import { syncHealthStore, type SyncResult } from '../sync';
 
 const DEFAULT_TYPES: ImportableType[] = ['heart_rate', 'blood_pressure', 'blood_glucose'];
@@ -21,8 +21,8 @@ const DEFAULT_TYPES: ImportableType[] = ['heart_rate', 'blood_pressure', 'blood_
  * moment ; les autorisations se retirent dans Health Connect. Android installé seulement.
  */
 export function HealthImportSection({
-  supported = healthConnectSupported(),
-  adapter = healthConnectAdapter,
+  adapter: given,
+  supported = given !== undefined || currentHealthStore() !== null,
   sync = syncHealthStore,
 }: {
   supported?: boolean;
@@ -30,6 +30,10 @@ export function HealthImportSection({
   sync?: (a: HealthStoreAdapter) => Promise<SyncResult | null>;
 }) {
   const { t } = useTranslation();
+  const adapter = (given ?? currentHealthStore()) as HealthStoreAdapter;
+  // Textes : « Health Connect » ou « Apple Santé » selon le magasin.
+  const k = (key: string) =>
+    adapter?.source === 'health_kit' ? `healthImport.ios.${key}` : `healthImport.${key}`;
   const [settings, setSettings] = useState<ImportSettings>(readImportSettings);
   const [status, setStatus] = useState<StoreStatus | null>(null);
   const [informed, setInformed] = useState(false);
@@ -41,7 +45,7 @@ export function HealthImportSection({
   const [confirmStop, setConfirmStop] = useState(false);
 
   useEffect(() => {
-    if (!supported) return;
+    if (!supported || !adapter) return;
     void adapter
       .status()
       .then(setStatus)
@@ -93,9 +97,9 @@ export function HealthImportSection({
 
   return (
     <section className="card flex flex-col gap-3" aria-labelledby="health-import-title">
-      <h2 id="health-import-title">{t('healthImport.title')}</h2>
+      <h2 id="health-import-title">{t(k('title'))}</h2>
       {status && !status.available ? (
-        <p className="text-sm text-ink/80">{t('healthImport.unavailable')}</p>
+        <p className="text-sm text-ink/80">{t(k('unavailable'))}</p>
       ) : settings.enabled ? (
         <>
           <p role="status" className="text-sm text-sage-dark">
@@ -141,7 +145,7 @@ export function HealthImportSection({
         </>
       ) : (
         <>
-          <p className="text-sm text-ink/80">{t('healthImport.text')}</p>
+          <p className="text-sm text-ink/80">{t(k('text'))}</p>
           <button className="btn" onClick={() => setInformed(true)}>
             {t('healthImport.enable')}
           </button>
@@ -149,7 +153,7 @@ export function HealthImportSection({
       )}
       {result === 'denied' && (
         <p role="alert" className="text-sm text-terracotta-dark">
-          {t('healthImport.denied')}
+          {t(k('denied'))}
         </p>
       )}
       {result === 'error' && (
@@ -163,12 +167,17 @@ export function HealthImportSection({
             imported: result.imported,
             ignored: result.unknownType + result.invalid,
           })}
+          {/* Apple Santé : un refus ressemble à « aucune donnée » ; ne jamais conclure « pas de mesure » (#148). */}
+          {adapter.source === 'health_kit' &&
+            result.imported + result.duplicates + result.unknownType + result.invalid === 0 && (
+              <> {t('healthImport.ios.empty')}</>
+            )}
         </p>
       )}
       <ConfirmDialog
         open={confirmStop}
         title={t('healthImport.stopTitle')}
-        description={t('healthImport.stopText')}
+        description={t(k('stopText'))}
         confirmLabel={t('healthImport.stop')}
         danger
         onConfirm={() => {
