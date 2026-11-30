@@ -1,5 +1,5 @@
 -- =============================================================
--- 0033 — « Mon traitement expliqué » : compteur et noms validés (#200, plan #192, ADR-0022)
+-- 0032 — « Mon traitement expliqué » : compteur et noms validés (#200, plan #192, ADR-0022)
 -- 1. Compteur quotidien PROPRE à l'Edge Function explain-treatment (même modèle que 0031) : date et nombre seulement,
 --    jamais la question ni la réponse. Plafond choisi par l'Edge Function (réglage de coût), la base accepte 1 à 50.
 -- 2. glossary_names(medication) : noms VALIDÉS du glossaire (0030) pour un nom de prescription. security definer car

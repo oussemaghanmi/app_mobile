@@ -1,4 +1,4 @@
--- « Mon traitement expliqué » (0033, #200) : compteur propre à la fonction (sans texte, plafonné, non modifiable) et
+-- « Mon traitement expliqué » (0032, #200) : compteur propre à la fonction (sans texte, plafonné, non modifiable) et
 -- noms validés du glossaire (seulement les lignes validées ; forme arabe seulement si validée). Noms INVENTÉS.
 begin;
 create extension if not exists pgtap with schema extensions;
