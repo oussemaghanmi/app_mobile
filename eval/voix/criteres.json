@@ -1,0 +1,17 @@
+{
+  "status": "PROPOSITION à valider par Amal et l'équipe soignante",
+  "posee_le": "2026-11-30",
+  "avant_toute_mesure": true,
+  "gates": {
+    "invented_max": 0.05,
+    "wrong_max": 0.05,
+    "missed_max": 0.3
+  },
+  "justification": {
+    "invented_max": "Une valeur proposée alors que la phrase n'en contient pas est la pire erreur : la personne, fatiguée, peut valider sans relire. Seuil bas. 5 % est une PROPOSITION, pas une valeur tirée d'une étude ; l'équipe soignante la confirme ou la change.",
+    "wrong_max": "Même gravité qu'une valeur inventée (la confirmation peut laisser passer une valeur fausse). Même seuil proposé.",
+    "missed_max": "Une valeur manquée laisse un champ vide que la personne remplit à la main : moins grave. 30 % est une PROPOSITION.",
+    "wer": "Le taux d'erreur de mots est RAPPORTÉ sans seuil : une erreur sur un mot sans importance ne change pas la saisie. La décision repose sur l'extraction, champ par champ."
+  },
+  "confiance": "Pour « inventé » et « faux », la borne haute de l'intervalle de Wilson à 95 % doit rester sous le seuil : un petit corpus sans erreur ne suffit pas à certifier (voir README)."
+}
