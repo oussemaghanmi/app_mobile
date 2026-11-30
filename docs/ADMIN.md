@@ -103,6 +103,29 @@ l'administration comme les précédentes (testé dans `supabase/tests/moderation
 La modération ne juge pas le contenu médical : en cas de doute sur une information de santé, demander l'avis de
 l'équipe soignante avant de restaurer.
 
+## Notices de médicaments (« Mon traitement expliqué », #199)
+Contenu de référence, écrit par `service_role` seulement (migration 0028). **Aucun vrai texte de notice avant la
+décision #198** ; aujourd'hui, seulement les documents inventés de `supabase/demo-notices/`.
+1. Préparer un fichier `.md` par notice (format : `supabase/demo-notices/README.md`) avec la source, la date du
+   document et la personne soignante qui l'a validé.
+2. Vérifier sans rien écrire :
+   ```bash
+   node scripts/ingest-notices.mjs <dossier> --dry-run
+   ```
+3. Publier (la clé `service_role` reste dans le terminal, jamais dans un fichier ni dans Git) :
+   ```bash
+   SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<clé> node scripts/ingest-notices.mjs <dossier>
+   ```
+   Chaque document devient une **nouvelle version** ; l'ancienne reste lisible (`superseded`). Un document identique à la
+   version publiée est ignoré. Un document publié ne se modifie ni ne se supprime.
+4. Relier un nom de prescription à un médicament documenté, **après vérification par une personne soignante**
+   (SQL Editor) :
+   ```sql
+   insert into public.medication_aliases (alias_key, medication_key, validated_by)
+   values (public.medication_key('Nom tel que prescrit'), public.medication_key('Nom du document'), 'Nom du validateur');
+   ```
+   Sans correspondance, l'application ne montre aucun document pour ce médicament.
+
 ## Environnement local
 `supabase start` puis `npm run db:reset` rejouent les migrations et `supabase/seed.sql`. Les mêmes fonctions
 s'utilisent dans le SQL Editor local (Studio, http://localhost:54323).

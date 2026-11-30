@@ -260,6 +260,8 @@ Notations : **soi** = `patient_id = auth.uid()` (ou `id`/`author_id`/`user_id = 
 | `checkin_settings` (0023) | patient | soi | soi | activation, heure, délai (15/30/60), plage de silence | soi |
 | `pending_checkins` (0023) | patient | soi | ✗ (via `start_checkin()`) | ✗ (via `answer_checkin()`) | ✗ |
 | `monitoring_keys` (0026) | patient | la sienne (empreinte seulement) | ✗ (via `create_monitoring_key()`) | ✗ | la sienne |
+| `drug_documents`, `drug_document_passages` (0028) | connecté | documents publiés (validés ou remplacés), jamais les brouillons | ✗ (service_role, `ingest_drug_document()`) | ✗ (publiés immuables, sauf validé → remplacé) | ✗ |
+| `medication_aliases` (0028) | connecté | tout | ✗ (service_role, après validation soignante) | ✗ | ✗ |
 
 **Cercle de soins (ADR-0015)** : un proche est une **relation**, pas un rôle. Le patient crée un code à usage unique
 (`create_circle_invitation()`, 10 caractères, 72 heures, 10 en attente au plus) qu'il transmet lui-même ; le proche
