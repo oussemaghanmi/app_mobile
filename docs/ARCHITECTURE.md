@@ -266,6 +266,7 @@ Notations : **soi** = `patient_id = auth.uid()` (ou `id`/`author_id`/`user_id = 
 | `monitoring_keys` (0026) | patient | la sienne (empreinte seulement) | ✗ (via `create_monitoring_key()`) | ✗ | la sienne |
 | `drug_documents`, `drug_document_passages` (0028) | connecté | documents publiés (validés ou remplacés), jamais les brouillons | ✗ (service_role, `ingest_drug_document()`) | ✗ (publiés immuables, sauf validé → remplacé) | ✗ |
 | `medication_aliases` (0028) | connecté | tout | ✗ (service_role, après validation soignante) | ✗ | ✗ |
+| `drug_glossary` (0030) | toute personne connectée | les lignes validées ; un médecin lit aussi ses candidats | ✗ (import et candidats par l'administration ou la fonction de #211) | ✗ (une ligne validée ne change pas sur place) | ✗ |
 
 **Cercle de soins (ADR-0015)** : un proche est une **relation**, pas un rôle. Le patient crée un code à usage unique
 (`create_circle_invitation()`, 10 caractères, 72 heures, 10 en attente au plus) qu'il transmet lui-même ; le proche

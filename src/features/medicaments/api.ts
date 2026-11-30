@@ -22,7 +22,7 @@ export async function markIntakeTaken(intakeId: string): Promise<void> {
 }
 
 const INTAKE_COLUMNS =
-  'id, scheduled_at, taken_at, status, prescription_id, prescriptions(medication, dosage)';
+  'id, scheduled_at, taken_at, status, prescription_id, prescriptions(medication, dosage, missed_dose_note)';
 
 /** Prescriptions actives du patient connecté (lecture seule pour le patient : RLS). */
 export async function fetchActivePrescriptions(): Promise<Prescription[]> {

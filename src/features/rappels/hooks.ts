@@ -5,6 +5,7 @@ import type { Profile } from '@/features/auth/types';
 import { fetchIntakesBetween, INTAKE_HORIZON_DAYS, markIntakeTaken } from '@/features/medicaments/api';
 import { getCheckinSettings } from '@/features/verification/api';
 import { parseTime } from '@/features/verification/schedule';
+import { recordFollowUps, ROUTINE_WINDOW_DAYS, routineDelays, slotKey } from './routine';
 import {
   nextFollowUp,
   planNotifications,
@@ -85,9 +86,40 @@ export function useMedicationReminders(profile: Profile | null, intakesReady: bo
             medication: i.prescriptions?.medication ?? '',
             dosage: i.prescriptions?.dosage ?? '',
           }));
-        await replacePlannedNotifications(
-          planNotifications(pending, settings, { now, quiet, budget: notificationBudget() }),
-          texts,
+        // « Adapter à ma routine » (#205) : délai calculé sur le téléphone à partir des heures de cochage passées.
+        let delayFor: ((intakeId: string) => number) | undefined;
+        if (settings.enabled && settings.adaptive) {
+          const history = await fetchIntakesBetween(
+            new Date(now.getTime() - ROUTINE_WINDOW_DAYS * 24 * 3600_000),
+            now,
+          );
+          if (!alive) return;
+          const routines = routineDelays(
+            history
+              .filter((i) => i.status === 'taken' && i.taken_at)
+              .map((i) => ({
+                slot: slotKey(i.prescription_id, new Date(i.scheduled_at)),
+                scheduledAt: new Date(i.scheduled_at),
+                takenAt: new Date(i.taken_at!),
+              })),
+            settings.delayMinutes,
+            now,
+          );
+          const slotOf = new Map(
+            intakes.map((i) => [i.id, slotKey(i.prescription_id, new Date(i.scheduled_at))]),
+          );
+          delayFor = (id) => routines.get(slotOf.get(id) ?? '')?.delayMinutes ?? settings.delayMinutes;
+        }
+        const planned = planNotifications(pending, settings, {
+          now,
+          quiet,
+          budget: notificationBudget(),
+          delayFor,
+        });
+        await replacePlannedNotifications(planned, texts);
+        recordFollowUps(
+          planned.filter((p) => p.kind === 'followup'),
+          now,
         );
       } catch {
         // Un échec de programmation ne doit jamais bloquer l'application.

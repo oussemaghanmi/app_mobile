@@ -72,6 +72,7 @@ Avec des seuils 0,9 et 0,1, le banc a trouvé **18 % de fausses conclusions** su
 | Corpus | *à décider (#198)* — aucune base publique tunisienne de notices trouvée. Aujourd'hui : **documents de démonstration inventés** seulement (`supabase/demo-notices/`) |
 | Données utilisées | Documents de **référence** (notices), non personnels ; pour l'explication (#200) : question, nom du médicament, extraits du document |
 | Données envoyées hors de la base | Base documentaire : **aucune**. Explication : *à compléter (#200)* |
+| Noms de médicaments | **jamais traduits par le modèle** : ils viennent du glossaire validé par une personne (`docs/glossaire-medicaments.md`, ADR-0023, #210) ; nom latin toujours, forme arabe seulement si elle est validée |
 | Jamais utilisé | `private_journal`, identité, autres données de santé ; aucune ligne de la base documentaire n'est liée à un patient (`export_my_data()` inchangé) |
 | Versions | Une nouvelle version **ne remplace pas** l'ancienne (`superseded`, lisible) ; passages publiés immuables ; `document_for(nom, date)` donne la version valable à la date d'une ordonnance (avant la première version : la plus ancienne, signalée `is_exact = false`) |
 | Médicament ↔ document | Correspondance **explicite** (`medication_aliases`, validée par une personne) ; **aucun rapprochement approximatif** : sans correspondance, aucun document, et l'explication dit qu'elle ne sait pas |
@@ -86,9 +87,13 @@ Avec des seuils 0,9 et 0,1, le banc a trouvé **18 % de fausses conclusions** su
 |---|---|
 | Où | *à compléter (#204, #205)* |
 | Premier temps (#204) | **pas de l'IA** : règle fixe, heure prescrite + délai choisi par la personne, sur le téléphone |
-| Second temps (#205) | *à compléter* — prévu : délai adapté à la routine, calculé sur le téléphone, borné, pilote mesuré |
+| Second temps (#205) | « Adapter à ma routine » (désactivé par défaut, sous le réglage du suivi) : `src/features/rappels/routine.ts`. Par créneau (prescription × heure) : délai entre l'heure prescrite et l'heure de **cochage** des 28 derniers jours ; cochages très tardifs (> 3 h) et groupés (≥ 2 dans la même minute) écartés ; démarrage à froid sous **7** cochages retenus → délai fixe ; délai = médiane + 2 × 1,4826 × MAD, arrondi aux 5 min, **borné entre 30 et 120 min**. Toutes ces valeurs sont des **propositions à valider** par l'équipe soignante (`TODO(validation-médicale)`) |
+| Données utilisées (#205) | Heures prescrites et heures de cochage des prises déjà téléchargées, **sur le téléphone** |
+| Jamais utilisé (#205) | Toute autre donnée ; rien n'est envoyé à un serveur ni à un modèle |
+| Ce que la donnée dit | `taken_at` est l'heure où la personne **coche**, pas celle où elle prend le médicament : on apprend quand elle a l'habitude de cocher, rien de plus |
+| Compteurs locaux | Suivis envoyés et prises cochées dans les 30 min, calculés sur le téléphone à partir de l'heure des suivis programmés (« Pourquoi ce délai ? ») |
 | Données envoyées hors du téléphone | **aucune** (prévu) |
 | Ce qui ne change jamais | l'heure prescrite ; aucune consigne de rattrapage ; la note du médecin (#202, #203) affichée telle quelle, jamais générée |
-| Évaluation | *à compléter (#205)* |
+| Évaluation (#205) | Routines **simulées**, 28 jours d'apprentissage puis 28 jours mesurés (`routine.test.ts`). Critères posés **avant** : (A) régulière et dérive : pas plus de suivis inutiles (prise cochée dans les 10 min après le suivi) qu'avec le délai fixe de 30 min ; (B) oublis tous couverts ; (C) cochage le soir → délai fixe ; (D) bornes. **Les quatre sont tenus.** Chiffres (part des jours) : **régulière** (cochage à +40 ± 8 min) — fixe 30 : suivis 96 %, inutiles 29 % ; fixe 60 : 4 %, 4 % ; adapté (60–65 min) : 4 %, 4 %. **Dérive** (+20 → +35 min en 8 semaines) — fixe 30 : 68 %, 57 % ; fixe 60 : 0 %, 0 % ; adapté (40–50 min) : 7 %, 7 %. **Coche le soir** les prises du matin — tous : 100 %, 0 % ; adapté = fixe (60). **Oublie** 30 % des prises — tous : 21 %, 0 %, oublis couverts 100 % ; adapté : suivi **plus tôt** (30 min). Lecture honnête : l'adaptation évite surtout les suivis d'un délai trop court ; face au délai par défaut de 60 min, elle n'est pas meilleure pour la routine qui dérive (7 % contre 0 %) et rapproche le suivi pour qui coche vite. La personne simulée **ne réagit pas** aux suivis : l'effet sur la prise effective n'est **pas mesuré** ni démontré (la preuve publiée trouvée concerne l'activité physique, pas les médicaments, #143) |
 | Limites | *à compléter* — limite de 64 notifications programmées sur iOS (réponse d'un ingénieur Apple sur les forums ; page de documentation **non trouvée**) |
 
