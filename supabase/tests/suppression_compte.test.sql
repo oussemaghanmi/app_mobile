@@ -48,6 +48,8 @@ insert into public.prescriptions (id, patient_id, prescribed_by, medication, dos
 update public.prescriptions set dosage = '2 cp' where id in ('30000000-0000-0000-0000-00000000aaa1', '30000000-0000-0000-0000-00000000bbb1');
 insert into public.day_extraction_usage (user_id, day, calls) values
   ('00000000-0000-0000-0000-00000000aaa1', current_date, 3), ('00000000-0000-0000-0000-00000000bbb1', current_date, 5);
+insert into public.treatment_explanation_usage (user_id, day, calls) values
+  ('00000000-0000-0000-0000-00000000aaa1', current_date, 2), ('00000000-0000-0000-0000-00000000bbb1', current_date, 7);
 insert into public.medication_intakes (prescription_id, patient_id, scheduled_at) values
   ('30000000-0000-0000-0000-00000000aaa1', '00000000-0000-0000-0000-00000000aaa1', now()),
   ('30000000-0000-0000-0000-00000000bbb1', '00000000-0000-0000-0000-00000000bbb1', now());
@@ -138,6 +140,8 @@ select is((select usage_count from public.drug_glossary where id = '20000000-000
   'le compteur global n''est pas décrémenté (mesure de popularité, pas un inventaire)');
 select is((select count(*)::int from public.day_extraction_usage where user_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'day_extraction_usage');
 select is((select count(*)::int from public.day_extraction_usage where user_id = '00000000-0000-0000-0000-00000000bbb1'), 1, 'day_extraction_usage : celui de B intact');
+select is((select count(*)::int from public.treatment_explanation_usage where user_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'treatment_explanation_usage');
+select is((select count(*)::int from public.treatment_explanation_usage where user_id = '00000000-0000-0000-0000-00000000bbb1'), 1, 'treatment_explanation_usage : celui de B intact');
 select is((select count(*)::int from public.medication_intakes where patient_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'medication_intakes');
 select is((select count(*)::int from public.mood_logs where patient_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'mood_logs');
 select is((select count(*)::int from public.symptom_logs where patient_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'symptom_logs');

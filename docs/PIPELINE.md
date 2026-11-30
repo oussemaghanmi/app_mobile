@@ -47,6 +47,7 @@ Secrets **Supabase**, pas GitHub, pour CrohnBot :
 npx supabase secrets set ANTHROPIC_API_KEY=sk-ant-... --project-ref <ref>
 npx supabase secrets set CROHNBOT_MODEL=claude-haiku-5-5 --project-ref <ref>   # optionnel
 npx supabase secrets set DAY_EXTRACTION_MODEL=claude-haiku-5-5 --project-ref <ref>   # optionnel : « Dites votre journée » (#196)
+npx supabase secrets set EXPLAIN_TREATMENT_MODEL=claude-haiku-5-5 --project-ref <ref>   # optionnel : « Mon traitement expliqué » (#200)
 ```
 
 Secret **Supabase** pour les alertes push (`send-alert`, #116), une fois le projet Firebase créé (#110) : le fichier JSON
