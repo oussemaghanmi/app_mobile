@@ -787,6 +787,7 @@
     "proposeSent": "Proposal sent. It is waiting for the person to accept.",
     "errors": {
       "tooManyActive": "20 active zones at most. Disable one before enabling another."
-    }
+    },
+    "proposeLabel": "Propose a zone to {{name}}"
   }
 }

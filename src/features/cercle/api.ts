@@ -8,6 +8,7 @@ export async function listCircle(): Promise<CircleLink[]> {
   return rows.map((r) => ({
     circleId: r.circle_id,
     iAmPatient: r.i_am_patient,
+    otherId: r.other_id,
     firstName: r.other_first_name,
     lastName: r.other_last_name,
     status: r.status === 'revoked' ? 'revoked' : 'accepted',

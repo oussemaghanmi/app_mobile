@@ -171,6 +171,11 @@ export default function Settings() {
           {t('settings.circleLink')}
         </Link>
       )}
+      {isPatient && (
+        <Link to="/patient/zones" className="card flex min-h-11 items-center justify-between font-medium">
+          {t('settings.zonesLink')}
+        </Link>
+      )}
       {isPatient && <CheckinSettingsSection patientId={profile.id} />}
       {isPatient && <ZoneMonitoringSection patientId={profile.id} />}
       {isPatient && <ReliabilitySection />}

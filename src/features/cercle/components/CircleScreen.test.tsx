@@ -19,6 +19,7 @@ vi.mock('../api', () => ({
 const link = (o: Partial<CircleLink>): CircleLink => ({
   circleId: 'c1',
   iAmPatient: true,
+  otherId: 'u1',
   firstName: 'Sami',
   lastName: 'Ben Ali',
   status: 'accepted',
@@ -86,6 +87,17 @@ describe('<CircleScreen />', () => {
     const dialog = screen.getByRole('alertdialog');
     await userEvent.click(within(dialog).getByRole('button', { name: 'Quitter' }));
     expect(api.leaveCircle).toHaveBeenCalledWith('c2');
+  });
+
+  it('propose une zone à une personne que je suis (lien vers l’écran de proposition)', async () => {
+    vi.mocked(api.listCircle).mockResolvedValue([
+      link({ circleId: 'c2', iAmPatient: false, otherId: 'u9', firstName: 'Leila', lastName: 'T' }),
+    ]);
+    show();
+    expect(await screen.findByRole('link', { name: 'Proposer une zone à Leila T' })).toHaveAttribute(
+      'href',
+      '/patient/zones/propose/u9',
+    );
   });
 
   it('annuler une invitation en attente demande confirmation', async () => {

@@ -787,6 +787,7 @@
     "proposeSent": "Proposition envoyée. Elle attend l'acceptation de la personne.",
     "errors": {
       "tooManyActive": "20 zones actives au plus. Désactivez-en une avant d'en activer une autre."
-    }
+    },
+    "proposeLabel": "Proposer une zone à {{name}}"
   }
 }
