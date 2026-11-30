@@ -24,6 +24,8 @@ import ExperimentsScreen from '@/features/miniexperiences/components/Experiments
 import ExperimentDetail from '@/features/miniexperiences/components/ExperimentDetail';
 import MeasurementsScreen from '@/features/mesures/components/MeasurementsScreen';
 import AddDeviceWizard from '@/features/appareils/components/AddDeviceWizard';
+import TreatmentsScreen from '@/features/traitement/components/TreatmentsScreen';
+import TreatmentDetail from '@/features/traitement/components/TreatmentDetail';
 
 const now = new Date();
 const iso = (hours: number) => new Date(now.getTime() + hours * 3_600_000).toISOString();
@@ -311,6 +313,69 @@ vi.mock('@/features/settings/api', () => ({
   deleteMyAccount: vi.fn(),
 }));
 
+vi.mock('@/features/traitement/hooks', () => {
+  const treatment = (over: Record<string, unknown>) => ({
+    key: 'rx1',
+    prescriptionId: 'rx1',
+    version: null,
+    medication: 'Évaluamol',
+    dosage: '2 comprimés',
+    timesOfDay: ['08:00:00', '20:00:00'],
+    startDate: '2026-11-01',
+    endDate: null,
+    kind: 'current',
+    validFrom: null,
+    ...over,
+  });
+  const lists = {
+    current: [treatment({})],
+    past: [
+      treatment({
+        key: 'rx1.v1',
+        version: 1,
+        kind: 'older',
+        dosage: '1 comprimé',
+        validFrom: '2026-10-01T09:00:00Z',
+      }),
+    ],
+  };
+  return {
+    useTreatments: () => ({ data: lists, loading: false, error: null, reload: () => {} }),
+    useNoticeAvailability: () => ({
+      data: { rx1: true, 'rx1.v1': false },
+      loading: false,
+      error: null,
+      reload: () => {},
+    }),
+  };
+});
+vi.mock('@/features/traitement/api', () => ({
+  askExplanation: () =>
+    Promise.resolve({
+      kind: 'answer',
+      points: [
+        {
+          passage_id: 'a',
+          section: 'Comment prendre',
+          quote: "Avalez le comprimé de 25 mg avec un verre d'eau",
+          explanation: 'Prenez Évaluamol avec un verre d’eau.',
+        },
+      ],
+      displayName: 'Évaluamol',
+      oldDate: null,
+      notice: {
+        title: 'Évaluamol — notice',
+        version: 2,
+        documentDate: '2024-01-01',
+        isExact: false,
+        source: 'Démonstration',
+        sourceUrl: null,
+        validatedBy: 'Pharmacien·ne de démonstration',
+        validatedAt: '2024-01-05T10:00:00Z',
+      },
+      remaining: 5,
+    }),
+}));
 vi.mock('@/features/professional/hooks', () => ({
   usePatientRecord: () => ({
     patient: ok({ id: 'p1', first_name: 'Amina', last_name: 'B' }),
@@ -504,6 +569,23 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
     );
     await userEvent.click(await screen.findByRole('button', { name: 'Pourquoi je vois ça ?' }));
     expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Mes traitements (en cours et anciens, fonction éteinte)', async () => {
+    localStorage.removeItem('croncare.explain.p1.enabled');
+    const { container } = inRouter(<TreatmentsScreen />);
+    await screen.findByRole('region', { name: 'Anciens traitements' });
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Détail d’un traitement (réponse avec citation, explication dépliée)', async () => {
+    localStorage.setItem('croncare.explain.p1.enabled', '1');
+    const { container } = inRouter(<TreatmentDetail />, '/patient/treatments/:id', '/patient/treatments/rx1');
+    await userEvent.click(await screen.findByRole('button', { name: 'À quoi sert ce médicament ?' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Pourquoi je vois ça ?' }));
+    expect(screen.getByRole('region', { name: 'Pourquoi je vois ça ?' })).toBeInTheDocument();
+    expect(await seriousViolations(container)).toEqual([]);
+    localStorage.removeItem('croncare.explain.p1.enabled');
   });
 
   it('Mes mesures de santé (tension choisie, erreurs de saisie affichées)', async () => {

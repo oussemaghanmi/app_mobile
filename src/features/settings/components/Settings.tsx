@@ -5,6 +5,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { AlertPushSection } from '@/features/alertes/components/AlertPushSection';
 import { CheckinSettingsSection } from '@/features/verification/components/CheckinSettingsSection';
 import { HabitChangeToggle } from '@/features/suivi/components/HabitChangeToggle';
+import { ExplainToggle } from '@/features/traitement/components/ExplainToggle';
 import { ReliabilitySection } from '@/features/fiabilite/components/ReliabilitySection';
 import { FollowUpSetting } from '@/features/rappels/components/FollowUpSetting';
 import { ZoneMonitoringSection } from '@/features/surveillance/components/ZoneMonitoringSection';
@@ -181,6 +182,7 @@ export default function Settings() {
       )}
       {isPatient && <CheckinSettingsSection patientId={profile.id} />}
       {isPatient && <HabitChangeToggle patientId={profile.id} />}
+      {isPatient && <ExplainToggle patientId={profile.id} />}
       {isPatient && <ZoneMonitoringSection patientId={profile.id} />}
       {isPatient && <ReliabilitySection />}
 
