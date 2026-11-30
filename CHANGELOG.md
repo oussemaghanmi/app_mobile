@@ -9,6 +9,8 @@ Première version utilisable (procédure de publication : `docs/MISE-EN-PRODUCTI
 ### Patient
 - Écrans **Ma maladie** (cycle féminin, arrêt du tabac), **Conseils** (carte tabac prioritaire),
   **Alimentation** (recettes, repères, carte des magasins), **Communauté**, **Journal privé**, **Calendrier**.
+- **Base documentaire des notices** (« Mon traitement expliqué », base seulement) : versions conservées, passages
+  immuables, correspondance médicament explicite, recherche plein texte ; documents de démonstration inventés (#199).
 - **Note du médecin « si une prise est oubliée »** par prescription (base) : écrite par le médecin affecté seulement,
   lue par le patient et ses soignants, jamais par le cercle ; exportée (#202).
 - **Mon suivi** : douleur, selles, humeur et observance des 30 derniers jours, en graphiques accessibles (#111).
