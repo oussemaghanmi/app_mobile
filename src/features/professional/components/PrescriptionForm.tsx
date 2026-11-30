@@ -2,7 +2,9 @@ import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/ui/Icon';
 import { todayInTunis } from '@/lib/dates';
+import { proposeMedication } from '../api';
 import type { PrescriptionInput } from '../types';
+import { MedicationCombobox } from './MedicationCombobox';
 
 const today = () => todayInTunis();
 /** Longueur maximale de la note (contrainte de la base, migration 0027). */
@@ -40,7 +42,19 @@ export function PrescriptionForm({ initial, onSubmit, onCancel }: Props) {
     if (value.end_date && value.end_date < value.start_date) return setStatus('dates');
     setStatus('busy');
     try {
-      await onSubmit(value);
+      // Nom libre : proposé à l'équipe comme candidat (visible de ce seul médecin). Refus ou panne : la prescription
+      // s'enregistre quand même avec le nom écrit, sans lien (le médecin n'est jamais bloqué).
+      let glossary_id = value.glossary_id ?? null;
+      // Modification sans changer le nom : rien à proposer (lier une ancienne ordonnance créerait une version inutile).
+      const renamed = !initial || value.medication.trim() !== initial.medication.trim();
+      if (glossary_id === null && renamed) {
+        try {
+          glossary_id = await proposeMedication(value.medication);
+        } catch {
+          glossary_id = null;
+        }
+      }
+      await onSubmit({ ...value, glossary_id });
     } catch {
       setStatus('error');
     }
@@ -48,16 +62,12 @@ export function PrescriptionForm({ initial, onSubmit, onCancel }: Props) {
 
   return (
     <form onSubmit={submit} className="mt-3 flex flex-col gap-2 rounded-xl bg-cream p-3">
-      <label className="text-sm">
-        {t('pro.rx.medication')}
-        <input
-          required
-          maxLength={120}
-          className="input mt-1 min-h-11"
-          value={value.medication}
-          onChange={(e) => set('medication', e.target.value)}
-        />
-      </label>
+      <MedicationCombobox
+        label={t('pro.rx.medication')}
+        value={value.medication}
+        glossaryId={value.glossary_id ?? null}
+        onChange={(name, glossary_id) => setValue((s) => ({ ...s, medication: name, glossary_id }))}
+      />
       <label className="text-sm">
         {t('pro.rx.dosage')}
         <input
