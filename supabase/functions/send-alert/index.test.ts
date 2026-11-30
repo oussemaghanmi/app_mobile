@@ -202,6 +202,32 @@ t('buildMessage : bloc propre à chaque plateforme, contenu minimal', () => {
   assert.equal(ios.android, undefined);
   assert.deepEqual(android.data, { type: 'safety_event', event_id: E_OPEN, kind: 'sos' });
 });
+t(
+  'buildMessage iOS (#146) : « sensible au temps » pour les alertes urgentes, jamais pour un retour en zone ; rien pour Android',
+  () => {
+    const level = (kind: string, platform: 'android' | 'ios') => {
+      const m = buildMessage({ ...target('t', platform), kind }, E_OPEN) as {
+        apns?: { payload?: { aps?: Record<string, unknown> } };
+      };
+      return m.apns?.payload?.aps?.['interruption-level'];
+    };
+    for (const kind of ['sos', 'zone_exit', 'checkin_missed'])
+      assert.equal(level(kind, 'ios'), 'time-sensitive', kind);
+    assert.equal(level('zone_return', 'ios'), undefined);
+    assert.equal(level('inconnu', 'ios'), undefined);
+    for (const kind of ['sos', 'zone_exit']) assert.equal(level(kind, 'android'), undefined);
+    // jamais le niveau « critique » : il exige une autorisation d'Apple (non accordée à ce jour)
+    assert.ok(!JSON.stringify(buildMessage(target('i', 'ios'), E_OPEN)).includes('critical'));
+  },
+);
+t('buildMessage iOS (#146) : priorité immédiate conservée, aucun contenu ajouté dans le bloc iOS', () => {
+  const ios = buildMessage(target('i', 'ios'), E_OPEN) as {
+    apns: { headers: Record<string, string>; payload: { aps: Record<string, unknown> } };
+  };
+  assert.equal(ios.apns.headers['apns-priority'], '10');
+  assert.equal(ios.apns.headers['apns-push-type'], 'alert');
+  assert.deepEqual(Object.keys(ios.apns.payload.aps), ['interruption-level']);
+});
 t('textes : 4 langues, prénom seulement, repli neutre', () => {
   assert.equal(alertText('fr', 'sos', 'Amina').body, 'Alerte SOS de Amina.');
   assert.equal(alertText('en', 'zone_exit', 'Amina').body, 'Zone exit alert for Amina.');
