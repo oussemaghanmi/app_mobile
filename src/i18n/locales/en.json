@@ -665,6 +665,67 @@
       "unsupported": "This model is not supported yet: enter your measurements by hand or take a photo of the device screen.",
       "url": "This code contains an address ({{url}}). It is not opened automatically.",
       "unknown": "This code is not recognised."
+    },
+    "wizard": {
+      "title": "Add a device",
+      "subtitle": "Choose how your device gives its measurements",
+      "link": "Add a device",
+      "question": "How does your device give its measurements?",
+      "ways": {
+        "bluetooth": {
+          "title": "Device with Bluetooth",
+          "text": "It connects to the phone wirelessly."
+        },
+        "screen": {
+          "title": "Device with a screen only",
+          "text": "You photograph the screen and confirm the value."
+        },
+        "file": {
+          "title": "File exported from the device",
+          "text": "You import the device's export file."
+        },
+        "qr": {
+          "title": "I have a QR code",
+          "text": "A code given by your caregiver or printed on the packaging."
+        },
+        "manual": {
+          "title": "I enter it by hand",
+          "text": "You copy the value read on the device."
+        }
+      },
+      "soon": "Coming soon",
+      "soonTitle": "Not available yet",
+      "soonText": "This way is not available in the app yet. In the meantime, you can enter your measurements by hand.",
+      "useManual": "Enter by hand",
+      "back": "Back",
+      "webNote": "In the web version, you can enter your measurements by hand, use a code or, later, import a file. Bluetooth and screen photos need the app on your phone.",
+      "manualTitle": "Your device",
+      "nameLabel": "Device name",
+      "namePlaceholder": "E.g. Living-room blood pressure monitor",
+      "customToggle": "My device measures something else",
+      "customHelp": "Create a measurement type: a name and a unit. It will be offered when you enter a measurement.",
+      "customName": "Measurement type name",
+      "customUnit": "Unit",
+      "save": "Add the device",
+      "errors": {
+        "nameRequired": "Give the device a name.",
+        "nameTooLong": "The name is too long (80 characters at most).",
+        "typeNameRequired": "Give the measurement type a name.",
+        "typeNameTooLong": "The type name is too long (80 characters at most).",
+        "unitRequired": "Enter the unit.",
+        "unitTooLong": "The unit is too long (20 characters at most).",
+        "saveFailed": "The device could not be added. Try again."
+      },
+      "doneTitle": "Device added",
+      "doneText": "“{{name}}” is in your list of devices.",
+      "typeCreated": "Measurement type “{{name}}” created.",
+      "typeFailed": "The device was added, but the measurement type could not be created. You can create it again later.",
+      "enter": "Enter a measurement",
+      "helpToggle": "I don't know how to connect my device",
+      "helpTitle": "How to choose?",
+      "help1": "Look at your device: if it has the Bluetooth symbol or its leaflet mentions Bluetooth, choose “Device with Bluetooth”.",
+      "help2": "If it only has a screen showing numbers, choose “Device with a screen only”.",
+      "help3": "If in doubt, choose “I enter it by hand”: you copy the number shown. Your caregiver or pharmacist can also help you."
     }
   },
   "reliability": {
