@@ -106,3 +106,34 @@ export async function importRows(rows: ImportRow[]): Promise<number> {
   }
   return rows.length;
 }
+
+/** Sources d'import (jamais « manual ») : les mesures saisies à la main ne se suppriment pas par ces fonctions. */
+export const IMPORTED_SOURCES = [
+  'health_connect',
+  'health_kit',
+  'ble',
+  'screen_scan',
+  'file_import',
+  'cloud_vendor',
+];
+
+/** Nombre de mesures importées par source (celles de la personne : RLS), sources à zéro comprises. */
+export async function countImported(): Promise<Record<string, number>> {
+  const counts = await Promise.all(
+    IMPORTED_SOURCES.map(async (source): Promise<[string, number]> => {
+      const res = await supabase
+        .from('health_measurements')
+        .select('id', { count: 'exact', head: true })
+        .eq('source', source);
+      if (res.error) throw new Error(res.error.message);
+      return [source, res.count ?? 0];
+    }),
+  );
+  return Object.fromEntries(counts);
+}
+
+/** Supprime DÉFINITIVEMENT les mesures importées d'une source. Refuse « manual » : une saisie à la main n'est jamais supprimée ici. */
+export async function deleteImported(source: string): Promise<void> {
+  if (!IMPORTED_SOURCES.includes(source)) throw new Error(`source non importée : ${source}`);
+  unwrap(await supabase.from('health_measurements').delete().eq('source', source));
+}

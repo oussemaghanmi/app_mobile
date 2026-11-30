@@ -2,7 +2,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const calls: Array<[string, unknown[]]> = [];
-let result: { data: unknown; error: { message: string } | null } = { data: null, error: null };
+let result: { data: unknown; error: { message: string } | null; count?: number } = {
+  data: null,
+  error: null,
+};
 const chain: Record<string, unknown> = {};
 for (const m of ['select', 'insert', 'delete', 'eq', 'gte', 'order', 'limit'])
   chain[m] = (...a: unknown[]) => {
@@ -22,6 +25,8 @@ vi.mock('@/lib/supabase', () => ({
 import {
   SERIES_LIMIT,
   addMeasurement,
+  countImported,
+  deleteImported,
   deleteMeasurement,
   listMeasurements,
   listMeasurementsSince,
@@ -172,5 +177,44 @@ describe('mesures/api', () => {
   it('graphiques : une erreur de la base remonte', async () => {
     result = { data: null, error: { message: 'boom' } };
     await expect(listMeasurementsSince(30)).rejects.toThrow();
+  });
+
+  it('mesures importées : un décompte par source d’import, jamais « manual »', async () => {
+    result = { data: null, error: null, count: 4 };
+    const counts = await countImported();
+    expect(Object.keys(counts).sort()).toEqual([
+      'ble',
+      'cloud_vendor',
+      'file_import',
+      'health_connect',
+      'health_kit',
+      'screen_scan',
+    ]);
+    expect(Object.values(counts).every((n) => n === 4)).toBe(true);
+    const sources = calls.filter((c) => c[0] === 'eq').map((c) => c[1][1]);
+    expect(sources).not.toContain('manual');
+    expect(
+      calls.filter((c) => c[0] === 'select').every((c) => (c[1][1] as { head: boolean }).head === true),
+    ).toBe(true);
+  });
+
+  it('mesures importées : une erreur de la base remonte', async () => {
+    result = { data: null, error: { message: 'boom' } };
+    await expect(countImported()).rejects.toThrow('boom');
+  });
+
+  it('suppression des mesures importées : filtre sur la source donnée', async () => {
+    await deleteImported('health_connect');
+    expect(calls.map((c) => c[0])).toEqual(['from', 'delete', 'eq']);
+    expect(calls[0]).toEqual(['from', ['health_measurements']]);
+    expect(calls[2]).toEqual(['eq', ['source', 'health_connect']]);
+  });
+
+  it('une saisie à la main n’est JAMAIS supprimée par cette fonction (source manuelle ou inconnue refusée)', async () => {
+    for (const source of ['manual', '', 'autre']) {
+      calls.length = 0;
+      await expect(deleteImported(source)).rejects.toThrow();
+      expect(calls).toEqual([]);
+    }
   });
 });

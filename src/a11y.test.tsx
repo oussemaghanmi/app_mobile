@@ -24,6 +24,7 @@ import ExperimentsScreen from '@/features/miniexperiences/components/Experiments
 import ExperimentDetail from '@/features/miniexperiences/components/ExperimentDetail';
 import MeasurementsScreen from '@/features/mesures/components/MeasurementsScreen';
 import AddDeviceWizard from '@/features/appareils/components/AddDeviceWizard';
+import DevicesScreen from '@/features/appareils/components/DevicesScreen';
 
 const now = new Date();
 const iso = (hours: number) => new Date(now.getTime() + hours * 3_600_000).toISOString();
@@ -332,6 +333,20 @@ vi.mock('@/features/settings/api', () => ({
   deleteMyAccount: vi.fn(),
 }));
 
+vi.mock('@/features/appareils/hooks', () => ({
+  useImportedCounts: () => ({
+    data: { health_connect: 12, health_kit: 0, ble: 0, screen_scan: 0, file_import: 0, cloud_vendor: 0 },
+    loading: false,
+    error: null,
+    reload: () => {},
+  }),
+  useDevices: () => ({
+    data: [{ id: 'd1', displayName: 'Tensiomètre du salon', connection: 'manual', lastSyncAt: null }],
+    loading: false,
+    error: null,
+    reload: () => {},
+  }),
+}));
 vi.mock('@/features/professional/hooks', () => ({
   usePatientRecord: () => ({
     patient: ok({ id: 'p1', first_name: 'Amina', last_name: 'B' }),
@@ -559,6 +574,16 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
     expect(screen.getByLabelText(/Que faire si le patient oublie une prise/)).toHaveValue(
       'Appeler le cabinet.',
     );
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Mes appareils (web : message, mesures importées, confirmation de suppression ouverte)', async () => {
+    const { container } = inRouter(<DevicesScreen supported={false} platform="web" />);
+    await screen.findByRole('region', { name: 'Mesures importées' });
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Supprimer les mesures importées : Health Connect' }),
+    );
+    expect(await screen.findByRole('alertdialog')).toBeInTheDocument();
     expect(await seriousViolations(container)).toEqual([]);
   });
 });

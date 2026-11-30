@@ -34,6 +34,7 @@ const CrohnBotScreen = lazy(() => import('@/features/crohnbot/components/CrohnBo
 const Settings = lazy(() => import('@/features/settings/components/Settings'));
 const ExperimentsScreen = lazy(() => import('@/features/miniexperiences/components/ExperimentsScreen'));
 const ExperimentDetail = lazy(() => import('@/features/miniexperiences/components/ExperimentDetail'));
+const DevicesScreen = lazy(() => import('@/features/appareils/components/DevicesScreen'));
 const MeasurementsScreen = lazy(() => import('@/features/mesures/components/MeasurementsScreen'));
 const CircleScreen = lazy(() => import('@/features/cercle/components/CircleScreen'));
 const ZonesScreen = lazy(() => import('@/features/zones/components/ZonesScreen'));
@@ -107,6 +108,7 @@ export default function App() {
             <Route path="measurements" element={<MeasurementsScreen />} />
             <Route path="sos" element={<SosScreen />} />
             <Route path="checkin" element={<CheckinScreen />} />
+            <Route path="devices" element={<DevicesScreen />} />
             <Route path="devices/new" element={<AddDeviceWizard />} />
             <Route path="devices/scan" element={<ScanDeviceScreen />} />
             <Route path="assistant" element={<CrohnBotScreen />} />

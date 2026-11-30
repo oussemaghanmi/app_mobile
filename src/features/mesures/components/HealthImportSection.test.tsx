@@ -75,4 +75,30 @@ describe('HealthImportSection (#124)', () => {
     await userEvent.click(await screen.findByRole('button', { name: "Configurer l'import" }));
     expect(await seriousViolations(container)).toEqual([]);
   });
+
+  it('autorisation retirée dans Health Connect : le dit, sans rien désactiver à la place de la personne', async () => {
+    localStorage.setItem(
+      'croncare.healthImport',
+      JSON.stringify({ enabled: true, types: ['heart_rate', 'blood_glucose'], lastSync: null }),
+    );
+    const a = adapter();
+    a.status.mockResolvedValue({ available: true, granted: ['heart_rate'] });
+    render(<HealthImportSection supported adapter={a} sync={vi.fn()} />);
+    expect(
+      await screen.findByText(/Certaines autorisations ont été retirées : Glycémie/),
+    ).toBeInTheDocument();
+    expect(readImportSettings().enabled).toBe(true);
+  });
+
+  it('toutes les autorisations accordées : pas d’avertissement', async () => {
+    localStorage.setItem(
+      'croncare.healthImport',
+      JSON.stringify({ enabled: true, types: ['heart_rate'], lastSync: null }),
+    );
+    const a = adapter();
+    a.status.mockResolvedValue({ available: true, granted: ['heart_rate'] });
+    render(<HealthImportSection supported adapter={a} sync={vi.fn()} />);
+    await screen.findByText(/Import actif/);
+    expect(screen.queryByText(/autorisations ont été retirées/)).toBeNull();
+  });
 });

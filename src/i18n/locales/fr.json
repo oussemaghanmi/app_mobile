@@ -95,7 +95,8 @@
     "exportError": "L'export a échoué. Vos données n'ont pas été téléchargées. Réessayez plus tard.",
     "deleteAccountHasHistory": "Votre compte contient des prescriptions ou des observations qui font partie du dossier de patients : il ne peut pas être supprimé ici. Contactez l’équipe CronCare.",
     "circleLink": "Mon cercle de soins",
-    "zonesLink": "Mes zones de sécurité"
+    "zonesLink": "Mes zones de sécurité",
+    "devicesLink": "Mes appareils et mes mesures importées"
   },
   "pro": {
     "patients": "Mes patients",
@@ -1050,6 +1051,32 @@
     "stopText": "Plus aucune mesure ne sera copiée. Les mesures déjà importées restent ; vous pouvez les supprimer dans « Mes mesures ». Health Connect va s'ouvrir pour retirer les autorisations.",
     "denied": "Aucune autorisation accordée : rien n'est importé. Vous pouvez les accorder dans Health Connect.",
     "unavailable": "Health Connect n'est pas disponible sur ce téléphone (Android 14 ou plus récent nécessaire).",
-    "report": "{{imported}} mesure(s) importée(s), {{ignored}} ignorée(s)."
+    "report": "{{imported}} mesure(s) importée(s), {{ignored}} ignorée(s).",
+    "partialDenied": "Certaines autorisations ont été retirées : {{types}}. Elles se modifient dans Health Connect."
+  },
+  "devicesScreen": {
+    "title": "Mes appareils",
+    "subtitle": "Sources de mesures et données importées",
+    "control": "Vous gardez le contrôle de vos données de santé : voir d'où viennent vos mesures, arrêter une connexion, supprimer ce qui a été importé.",
+    "sources": "Sources du téléphone",
+    "webOnly": "Disponible dans l'application Android. Sur le web, aucune source d'appareil n'est disponible.",
+    "unavailable": "L'import des mesures n'est pas encore disponible sur cet appareil.",
+    "imported": "Mesures importées",
+    "importedHelp": "Les mesures saisies à la main ne sont jamais supprimées depuis cet écran.",
+    "importedNone": "Aucune mesure importée.",
+    "importedCount": "{{source}} : {{count}} mesure(s)",
+    "wipe": "Supprimer",
+    "wipeLabel": "Supprimer les mesures importées : {{source}}",
+    "wipeTitle": "Supprimer les mesures importées ?",
+    "wipeText": "Toutes les mesures importées depuis « {{source}} » seront supprimées définitivement. Vos mesures saisies à la main ne sont pas touchées.",
+    "registered": "Appareils enregistrés",
+    "registeredNone": "Aucun appareil enregistré.",
+    "lastSync": "Dernière synchronisation : {{date}}",
+    "neverSynced": "Pas encore synchronisé",
+    "remove": "Retirer",
+    "removeLabel": "Retirer l'appareil {{name}}",
+    "removeTitle": "Retirer cet appareil ?",
+    "removeText": "L'appareil « {{name}} » sera retiré de la liste. Les mesures déjà enregistrées sont conservées.",
+    "add": "Ajouter un appareil"
   }
 }

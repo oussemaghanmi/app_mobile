@@ -101,6 +101,16 @@ export function HealthImportSection({
           <p role="status" className="text-sm text-sage-dark">
             {t('healthImport.active', { types: settings.types.map(typeName).join(', ') })}
           </p>
+          {status && status.available && settings.types.some((c) => !status.granted.includes(c)) && (
+            <p role="note" className="rounded-xl bg-terracotta/10 px-3 py-2 text-sm">
+              {t('healthImport.partialDenied', {
+                types: settings.types
+                  .filter((c) => !status.granted.includes(c))
+                  .map(typeName)
+                  .join(', '),
+              })}
+            </p>
+          )}
           {settings.lastSync && (
             <p className="text-sm text-ink/80">
               {t('healthImport.lastSync', { date: new Date(settings.lastSync).toLocaleString() })}

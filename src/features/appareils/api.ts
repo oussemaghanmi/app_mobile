@@ -54,3 +54,31 @@ export async function createCustomType(t: { label: string; unit: string }): Prom
     await supabase.from('measurement_types').insert({ label: t.label, units: [t.unit], value_count: 1 }),
   );
 }
+
+export interface RegisteredDevice {
+  id: string;
+  displayName: string;
+  connection: DeviceConnection;
+  lastSyncAt: string | null;
+}
+
+/** Appareils de la personne connectée (RLS), le plus récent d'abord. */
+export async function listDevices(): Promise<RegisteredDevice[]> {
+  const rows = unwrap(
+    await supabase
+      .from('health_devices')
+      .select('id, display_name, connection, last_sync_at')
+      .order('created_at', { ascending: false }),
+  );
+  return (rows ?? []).map((r) => ({
+    id: r.id,
+    displayName: r.display_name,
+    connection: r.connection as DeviceConnection,
+    lastSyncAt: r.last_sync_at,
+  }));
+}
+
+/** Retire un appareil de la liste. Les mesures déjà enregistrées sont conservées (la base détache simplement le lien). */
+export async function deleteDevice(id: string): Promise<void> {
+  unwrap(await supabase.from('health_devices').delete().eq('id', id));
+}
