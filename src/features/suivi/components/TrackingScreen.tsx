@@ -35,6 +35,11 @@ export default function TrackingScreen() {
         <span className="text-sm text-ink/70">{t('measures.linkHelp')}</span>
       </Link>
 
+      <Link to="/patient/experiments" className="card flex min-h-11 flex-col gap-0.5">
+        <span className="font-medium">{t('experiments.link')}</span>
+        <span className="text-sm text-ink/70">{t('experiments.linkHelp')}</span>
+      </Link>
+
       <AsyncView state={intakes}>
         {(list) => {
           const value = adherenceOf(list);

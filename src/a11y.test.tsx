@@ -20,6 +20,8 @@ import CircleScreen from '@/features/cercle/components/CircleScreen';
 import ZonesScreen from '@/features/zones/components/ZonesScreen';
 import PatientRecord from '@/features/professional/components/PatientRecord';
 import TrackingScreen from '@/features/suivi/components/TrackingScreen';
+import ExperimentsScreen from '@/features/miniexperiences/components/ExperimentsScreen';
+import ExperimentDetail from '@/features/miniexperiences/components/ExperimentDetail';
 import MeasurementsScreen from '@/features/mesures/components/MeasurementsScreen';
 
 const now = new Date();
@@ -162,6 +164,32 @@ vi.mock('@/features/communaute/api', () => ({
 
 vi.mock('@/features/crohnbot/api', () => ({ askCrohnBot: vi.fn() }));
 
+vi.mock('@/features/miniexperiences/api', () => {
+  const exp = {
+    id: 'e1',
+    habit: 'daily_walk',
+    outcome: 'pain',
+    startDate: '2026-11-20',
+    periodDays: 7,
+    washoutDays: 1,
+    schedule: ['A', 'B', 'B', 'A'],
+    status: 'active',
+  };
+  return {
+    listExperiments: () => Promise.resolve([exp]),
+    getExperiment: () => Promise.resolve(exp),
+    experimentResult: () =>
+      Promise.resolve({
+        nWith: 12,
+        nWithout: 11,
+        meanWith: 2.5,
+        meanWithout: 5.25,
+        probBetter: 0.991,
+        autocorrelation: 0.3,
+        verdict: 'likely_better',
+      }),
+  };
+});
 vi.mock('@/features/suivi/habitHooks', () => ({
   useHabitChanges: () => [
     {
@@ -440,6 +468,23 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
     // La langue active est annoncée aux lecteurs d'écran, pas seulement mise en gras.
     expect(screen.getByRole('button', { name: 'Français' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('Mes mini-expériences (liste, formulaire ouvert)', async () => {
+    const { container } = inRouter(<ExperimentsScreen />);
+    await screen.findByRole('link', { name: /Marche quotidienne/ });
+    await userEvent.click(screen.getByRole('button', { name: 'Nouvelle mini-expérience' }));
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Détail d’une mini-expérience (résultat, explication dépliée)', async () => {
+    const { container } = inRouter(
+      <ExperimentDetail />,
+      '/patient/experiments/:id',
+      '/patient/experiments/e1',
+    );
+    await userEvent.click(await screen.findByRole('button', { name: 'Pourquoi je vois ça ?' }));
+    expect(await seriousViolations(container)).toEqual([]);
   });
 
   it('Mes mesures de santé (tension choisie, erreurs de saisie affichées)', async () => {
