@@ -1,4 +1,4 @@
--- Glossaire validé des noms de médicaments (0029, #210) : lecture limitée aux lignes validées (et aux candidats de leur
+-- Glossaire validé des noms de médicaments (0030, #210) : lecture limitée aux lignes validées (et aux candidats de leur
 -- auteur), aucune écriture par un utilisateur, lignes validées non modifiables sur place, compte de l'auteur supprimable.
 -- Tous les noms de médicaments ci-dessous sont INVENTÉS (démonstration).
 begin;

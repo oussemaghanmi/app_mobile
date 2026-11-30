@@ -1,6 +1,6 @@
 // Import du glossaire des noms de médicaments (#210, ADR-0023) : validation d'un fichier JSON préparé et validé par
 // une personne de l'équipe, puis génération du SQL à lancer par l'administration (SQL Editor). Aucune clé, aucun accès
-// réseau : ce script ne se connecte à rien. Les règles reprennent les contraintes de 0029_glossaire_medicaments.sql.
+// réseau : ce script ne se connecte à rien. Les règles reprennent les contraintes de 0030_glossaire_medicaments.sql.
 
 const FIELDS = [
   'latin_name',

@@ -13,7 +13,7 @@ validé par une personne, lu en base.
 
 ## Décision
 **Option C, avec B comme repli.**
-1. Table `drug_glossary` (migration 0029) : nom latin tel qu'écrit sur la boîte, ingrédient actif, nom français,
+1. Table `drug_glossary` (migration 0030) : nom latin tel qu'écrit sur la boîte, ingrédient actif, nom français,
    **forme arabe facultative** avec son type (`transliteration` ou `recognized_use`, renseigné **seulement si la source le
    dit**), **source obligatoire**, statut (`candidate`, `validated`, `superseded`, `rejected`), validateur (**texte** : il
    n'existe pas de rôle « pharmacien » dans le RBAC) et date.

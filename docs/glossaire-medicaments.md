@@ -1,7 +1,7 @@
 # Glossaire des noms de médicaments : procédure de remplissage et de validation
 
 Décision : [ADR-0023](adr/0023-glossaire-valide-des-noms-de-medicaments.md). Table : `public.drug_glossary`
-(migration `0029_glossaire_medicaments.sql`). **Le modèle ne traduit jamais un nom** ; le nom affiché vient d'une ligne
+(migration `0030_glossaire_medicaments.sql`). **Le modèle ne traduit jamais un nom** ; le nom affiché vient d'une ligne
 **validée** de ce glossaire. **Aucun vrai nom n'est écrit par un agent** : les noms viennent de sources écrites et sont
 validés par une personne.
 

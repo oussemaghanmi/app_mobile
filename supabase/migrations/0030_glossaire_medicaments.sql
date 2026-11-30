@@ -1,5 +1,5 @@
 -- =============================================================
--- 0029 — Glossaire validé des noms de médicaments (#210, plan #192, ADR-0023)
+-- 0030 — Glossaire validé des noms de médicaments (#210, plan #192, ADR-0023)
 -- Pourquoi : une explication en arabe qui écrirait un nom de médicament inconnu de la personne, ou faux, serait
 -- dangereuse. Les noms sont préparés une fois, VALIDÉS par une personne (pharmacien ou médecin de l'équipe), lus en
 -- base. Aucune recherche web à l'exécution. Le modèle ne traduit jamais un nom.
