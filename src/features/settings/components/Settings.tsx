@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { AlertPushSection } from '@/features/alertes/components/AlertPushSection';
 import { CheckinSettingsSection } from '@/features/verification/components/CheckinSettingsSection';
+import { ReliabilitySection } from '@/features/fiabilite/components/ReliabilitySection';
+import { ZoneMonitoringSection } from '@/features/surveillance/components/ZoneMonitoringSection';
 import * as api from '../api';
 import {
   checkPermission,
@@ -25,6 +27,7 @@ export default function Settings() {
   const [exportFailed, setExportFailed] = useState(false);
   const [permission, setPermission] = useState<ReminderPermission>('prompt');
   const [confirmAction, setConfirmAction] = useState<'journal' | 'account' | null>(null);
+  const [actionError, setActionError] = useState<'history' | 'generic' | null>(null);
   useEffect(() => {
     checkPermission().then(setPermission, () => setPermission('unsupported'));
   }, []);
@@ -84,11 +87,18 @@ export default function Settings() {
   };
 
   const handleConfirmAction = async () => {
-    if (confirmAction === 'journal') {
-      await api.deleteJournals(profile.id);
-      setMsg(t('settings.journalDeleted'));
-    } else if (confirmAction === 'account') {
-      if (await api.deleteMyAccount()) await signOut();
+    setActionError(null);
+    try {
+      if (confirmAction === 'journal') {
+        await api.deleteJournals(profile.id);
+        setMsg(t('settings.journalDeleted'));
+      } else if (confirmAction === 'account') {
+        const result = await api.deleteMyAccount();
+        if (result === 'deleted') await signOut();
+        else setActionError(result === 'caregiver_has_history' ? 'history' : 'generic');
+      }
+    } catch {
+      setActionError('generic');
     }
     setConfirmAction(null);
   };
@@ -162,6 +172,8 @@ export default function Settings() {
         </Link>
       )}
       {isPatient && <CheckinSettingsSection patientId={profile.id} />}
+      {isPatient && <ZoneMonitoringSection patientId={profile.id} />}
+      {isPatient && <ReliabilitySection />}
 
       {isPatient && (
         <section className="card flex flex-col gap-2">
@@ -180,6 +192,11 @@ export default function Settings() {
           <button className="btn-danger" onClick={deleteAccount}>
             {t('settings.deleteAccount')}
           </button>
+          {actionError && (
+            <p role="alert" className="text-sm text-terracotta-dark">
+              {actionError === 'history' ? t('settings.deleteAccountHasHistory') : t('common.error')}
+            </p>
+          )}
         </section>
       )}
 

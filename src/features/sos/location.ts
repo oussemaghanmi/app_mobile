@@ -1,6 +1,6 @@
 // Position pendant une alerte (#139) : interface commune, implémentée ici par la géolocalisation standard de la vue
-// web, pendant que l'application est ouverte (aucune position en arrière-plan). L'implémentation native (service
-// d'avant-plan Android, région iOS) viendra derrière la même interface (#119, #147).
+// web, pendant que l'application est ouverte (aucune position en arrière-plan). Sur Android installé, le service
+// d'avant-plan natif prend le relais derrière la même interface (nativeLocation.ts) ; iOS : #147.
 
 export interface Position {
   lat: number;
@@ -9,6 +9,13 @@ export interface Position {
 }
 
 export type LocationError = 'denied' | 'unavailable';
+
+/** Arrondi à 6 décimales (~10 cm) et précision entière : rien de plus fin que nécessaire n'est envoyé. */
+export const roundPosition = (lat: number, lng: number, accuracy: number | null): Position => ({
+  lat: Math.round(lat * 1e6) / 1e6,
+  lng: Math.round(lng * 1e6) / 1e6,
+  accuracy: accuracy !== null && Number.isFinite(accuracy) ? Math.round(accuracy) : null,
+});
 
 export interface LocationProvider {
   /** Démarre le suivi ; renvoie une fonction d'arrêt. */
@@ -22,12 +29,7 @@ export const webLocationProvider: LocationProvider = {
       return () => {};
     }
     const id = navigator.geolocation.watchPosition(
-      (p) =>
-        onPosition({
-          lat: Math.round(p.coords.latitude * 1e6) / 1e6,
-          lng: Math.round(p.coords.longitude * 1e6) / 1e6,
-          accuracy: Number.isFinite(p.coords.accuracy) ? Math.round(p.coords.accuracy) : null,
-        }),
+      (p) => onPosition(roundPosition(p.coords.latitude, p.coords.longitude, p.coords.accuracy)),
       (e) => onError(e.code === e.PERMISSION_DENIED ? 'denied' : 'unavailable'),
       { enableHighAccuracy: true, maximumAge: 10_000, timeout: 30_000 },
     );

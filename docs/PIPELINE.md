@@ -13,14 +13,14 @@ flowchart LR
   Develop -- "push" --> APK["android.yml<br/>APK debug → artefact croncare-debug-apk"]
   Develop -- "PR Release v0.X.0" --> Main["main"]
   Main -- "push" --> APK2["android.yml"]
-  Main -- "push (environment: production)" --> Deploy["deploy-supabase.yml<br/>link · db push · functions deploy crohnbot"]
+  Main -- "push (environment: production)" --> Deploy["deploy-supabase.yml<br/>link · db push · functions deploy (crohnbot, send-alert, process-checkins, zone-event)"]
   Main -- "tag v0.X.0" --> Release["GitHub Release + APK"]
 ```
 
 | Workflow | Déclencheur | Jobs | Bloquant pour la PR |
 |---|---|---|---|
 | `ci.yml` | `pull_request`, push sur `develop` / `main` | `quality`, `database`, `edge-functions`, `secrets-scan` | **Oui** (avec la protection de branche) |
-| `android.yml` | push sur `develop` / `main`, tag `v*`, manuel | `apk` → artefact `croncare-debug-apk` ; sur tag, `release` joint l'APK à la GitHub Release | Non |
+| `android.yml` | push sur `develop` / `main`, PR qui touchent `android/`, tag `v*`, manuel | `apk` → artefact `croncare-debug-apk` ; sur tag, `release` joint l'APK à la GitHub Release | Non |
 | `ios.yml` | push sur `develop` / `main`, PR touchant `ios/`, `src/`, `package.json`, manuel | `simulateur` (macOS) : compilation iOS sans signature + captures fr/ar → artefact `captures-ios` | Non (à rendre obligatoire une fois stable) |
 | `deploy-supabase.yml` | push sur `main`, manuel | `deploy` (environment `production`) | Non |
 | `dependabot.yml` | hebdomadaire | PR npm + GitHub Actions vers `develop` | — |

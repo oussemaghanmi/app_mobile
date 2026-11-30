@@ -214,7 +214,7 @@ Notations : **soi** = `patient_id = auth.uid()` (ou `id`/`author_id`/`user_id = 
 | | médecin / infirmier | soi + patients affectés | ✗ | soi (sans `role`) | ✗ |
 | `care_assignments` | tous | lignes où l'on est patient ou soignant | ✗ (admin) | ✗ | ✗ |
 | `prescriptions` | patient | soi | ✗ | ✗ | ✗ |
-| | médecin | affecté | `my_role()='doctor'` ∧ affecté ∧ `prescribed_by=auth.uid()` | `my_role()='doctor'` ∧ affecté | ✗ (on désactive : `active=false`) |
+| | médecin | affecté | `my_role()='doctor'` ∧ affecté ∧ `prescribed_by=auth.uid()` | `my_role()='doctor'` ∧ affecté ; colonnes `medication, dosage, times_of_day, start_date, end_date, active` (0011) et `missed_dose_note` (0027, consigne « si prise oubliée », 500 caractères, affichée telle quelle) | ✗ (on désactive : `active=false`) |
 | | infirmier | affecté | ✗ | ✗ | ✗ |
 | `medication_intakes` | patient | soi | via `generate_intakes()` (security definer, 0002) | soi (cocher « Pris ») | ✗ |
 | | médecin / infirmier | affecté | ✗ | ✗ | ✗ |
@@ -259,6 +259,7 @@ Notations : **soi** = `patient_id = auth.uid()` (ou `id`/`author_id`/`user_id = 
 | `device_tokens` (0022) | tous | les siens | ✗ (via `register_device_token()`) | ✗ | les siens |
 | `checkin_settings` (0023) | patient | soi | soi | activation, heure, délai (15/30/60), plage de silence | soi |
 | `pending_checkins` (0023) | patient | soi | ✗ (via `start_checkin()`) | ✗ (via `answer_checkin()`) | ✗ |
+| `monitoring_keys` (0026) | patient | la sienne (empreinte seulement) | ✗ (via `create_monitoring_key()`) | ✗ | la sienne |
 
 **Cercle de soins (ADR-0015)** : un proche est une **relation**, pas un rôle. Le patient crée un code à usage unique
 (`create_circle_invitation()`, 10 caractères, 72 heures, 10 en attente au plus) qu'il transmet lui-même ; le proche
@@ -271,6 +272,11 @@ sert aux zones et alertes (#115, #116) ; `circle_overview()` donne le prénom et
 et ne garde une position que pendant un événement ouvert, si le patient a consenti. **Destinataires**
 (`can_receive_alerts(p_patient)`) : membres acceptés du cercle « reçoit les alertes » et soignants affectés si
 `safety_settings.alert_caregivers`. Testé dans `zones_securite.test.sql`.
+
+**Clé de surveillance (ADR-0021)** : application fermée, le téléphone signale une sortie ou un retour de zone à
+l'Edge Function `zone-event` avec une clé propre au patient (`create_monitoring_key()`, empreinte seule en base), qui
+ne permet que `zone_transition()` sur une zone **active** du patient (20 événements de zone par heure au plus) ; elle
+ne lit rien. Testé dans `cles_surveillance.test.sql` et `zone-event/index.test.ts`.
 
 **Inscription d'appareil par QR (#137, ADR-0017)** : le soignant affecté appelle `create_device_enrollment(patient,
 nom, moyen)` et affiche le jeton (32 caractères, 24 heures, usage unique) dans un QR `CRONCARE-ENROLL:1:<jeton>` sans
@@ -315,7 +321,7 @@ Garde-fous complémentaires :
 - Ces règles sont **testées** par pgTAP : [`supabase/tests/rls_rbac.test.sql`](../supabase/tests/rls_rbac.test.sql).
 - Le front (`features/auth/permissions.ts`, `RequireRole`) ne fait qu'**adapter l'interface**.
 
-### Export des données personnelles (`export_my_data()`, migrations 0013, 0015, 0016, 0018, 0019, 0020, 0022 et 0023)
+### Export des données personnelles (`export_my_data()`, migrations 0013, 0015, 0016, 0018, 0019, 0020, 0022, 0023, 0024 et 0026)
 Le patient exporte **toutes** ses données par un seul appel `rpc('export_my_data')`, qui renvoie un objet JSON :
 une clé par table, chaque valeur étant le tableau de ses lignes (`[]` si aucune, jamais `null`).
 
@@ -335,6 +341,7 @@ une clé par table, chaque valeur étant le tableau de ses lignes (`[]` si aucun
 | `device_enrollments` | `patient_id = auth.uid()`, sans l'empreinte du jeton |
 | `device_tokens` | `user_id = auth.uid()` |
 | `checkin_settings`, `pending_checkins` | `patient_id = auth.uid()` |
+| `monitoring_keys` | `patient_id = auth.uid()`, sans `key_hash` |
 
 - `security invoker` : le RLS reste la barrière ; le filtre explicite exclut les contenus lisibles par tous
   (communauté) et, pour un soignant, les données de ses patients affectés (il n'obtient que son profil).

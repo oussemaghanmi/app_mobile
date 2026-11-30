@@ -9,6 +9,8 @@ Première version utilisable (procédure de publication : `docs/MISE-EN-PRODUCTI
 ### Patient
 - Écrans **Ma maladie** (cycle féminin, arrêt du tabac), **Conseils** (carte tabac prioritaire),
   **Alimentation** (recettes, repères, carte des magasins), **Communauté**, **Journal privé**, **Calendrier**.
+- **Note du médecin « si une prise est oubliée »** par prescription (base) : écrite par le médecin affecté seulement,
+  lue par le patient et ses soignants, jamais par le cercle ; exportée (#202).
 - **Mon suivi** : douleur, selles, humeur et observance des 30 derniers jours, en graphiques accessibles (#111).
 - **Médicaments** : génération des prises, suivi de l'observance, **rappels** par notifications locales Android ;
   nom du médicament jamais tronqué (#100) ; heures sur 24 h dans les quatre langues, pour ne pas confondre 8 h et
@@ -38,9 +40,18 @@ Première version utilisable (procédure de publication : `docs/MISE-EN-PRODUCTI
 - **Zones de sécurité, événements d'alerte et position en direct** côté base : position partagée seulement pendant
   un incident, avec consentement, effacée à sa fermeture ; 20 zones actives au plus (#115).
 - **SOS** : déclenchement en deux étapes, appel du 190, alerte du cercle, partage de position à la demande pendant que
-  l'application est ouverte, envoi différé hors connexion (#139).
+  l'application est ouverte, envoi différé hors connexion (#139). Sur Android, un service d'avant-plan garde le partage
+  actif écran verrouillé, avec une notification permanente, sans position en arrière-plan (#139). Hors connexion, une
+  notification locale signale l'alerte en attente, puis son envoi (#139).
 - **Notifications push** des alertes (fonction `send-alert`, Android) : prénom et type d'alerte seulement, jamais de
   position ni de donnée de santé ; jeton retiré à la déconnexion (#116). Envoi réel après le projet Firebase (#110).
+- **Surveillance des zones sur Android** : zones actives confiées au système, sortie et retour signalés application
+  fermée (WorkManager attend le réseau et réessaie), alarme locale à la sortie, zones réenregistrées après un
+  redémarrage ; écran d'information avant la position « Toujours autoriser » ; arrêt confirmé et à la déconnexion (#119).
+- **Clé de surveillance des zones** (base et Edge Function `zone-event`) : le téléphone pourra signaler une sortie ou
+  un retour de zone application fermée, sans session, avec une clé qui ne permet rien d'autre (ADR-0021, #119).
+- **Fiabilité des rappels** (Android) : diagnostic dans les paramètres (notifications, alarmes exactes, économie de
+  batterie) avec un bouton vers le bon réglage du téléphone, sans permission restreinte (#141).
 - **« Allez-vous bien ? »** : vérification quotidienne à l'heure choisie, ouverte par le serveur, escalade vers le
   cercle sans réponse même téléphone éteint, notification à deux boutons, réglages (#120).
 - **Appareils** : prêt d'un appareil de la clinique par code QR à usage unique, lecture des QR d'emballage (identifiant

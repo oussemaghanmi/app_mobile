@@ -23,5 +23,7 @@ nouveau qui le remplace (statut « Remplacé par ADR-XXXX »).
 | [0016](0016-verification-allez-vous-bien.md) | « Allez-vous bien ? » : vérification programmée, immobilité en option (provisoire) | Accepté (provisoire) |
 | [0017](0017-appareils-connectes.md) | Appareils : saisie et caméra, puis Health Connect et HealthKit, puis Bluetooth standard (provisoire) | Accepté (provisoire) |
 | [0018](0018-alerte-des-proches-sans-sms.md) | Alerte des proches par notification seulement, pas de SMS ni de n8n (provisoire) | Accepté (provisoire) |
-| [0019](0019-intelligence-artificielle.md) | Intelligence artificielle : socle explicable sans envoi de données, puis génératif après avis (provisoire) | Accepté (provisoire) |
+| [0019](0019-intelligence-artificielle.md) | Intelligence artificielle : socle explicable sans envoi de données, puis génératif après avis (provisoire) | Accepté (provisoire), partiellement remplacé par 0022 |
 | [0020](0020-detection-sur-le-telephone-alerte-par-internet.md) | Sécurité du patient : détection sur le téléphone, alerte par Internet, position effacée à la fin de l'incident | Accepté |
+| [0021](0021-cle-de-surveillance-des-zones.md) | Clé de surveillance : signaler une sortie de zone application fermée | Accepté |
+| [0022](0022-reprise-de-fonctions-ia-lot-8.md) | Lot 8 : voix, « Mon traitement expliqué », rappels de suivi (reprise partielle de 0019, provisoire) | Accepté (provisoire) |

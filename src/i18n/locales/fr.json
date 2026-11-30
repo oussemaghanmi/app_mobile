@@ -93,6 +93,7 @@
     "aboutText": "CronCare accompagne les patients atteints de la maladie de Crohn en Tunisie. Projet de fin d'études.",
     "logout": "Se déconnecter",
     "exportError": "L'export a échoué. Vos données n'ont pas été téléchargées. Réessayez plus tard.",
+    "deleteAccountHasHistory": "Votre compte contient des prescriptions ou des observations qui font partie du dossier de patients : il ne peut pas être supprimé ici. Contactez l’équipe CronCare.",
     "circleLink": "Mon cercle de soins"
   },
   "pro": {
@@ -558,7 +559,14 @@
     "stop": "Arrêter l'alerte",
     "stopped": "Alerte arrêtée. Votre position n'est plus partagée.",
     "queued": "Pas de connexion : l'alerte sera envoyée dès le retour du réseau. Appelez le 190 si besoin.",
-    "error": "L'alerte n'a pas pu être envoyée. Réessayez ou appelez le 190."
+    "error": "L'alerte n'a pas pu être envoyée. Réessayez ou appelez le 190.",
+    "notifTitle": "Alerte SOS en cours",
+    "notifBody": "Votre position est partagée avec vos proches. Ouvrez l'application pour arrêter l'alerte.",
+    "channelName": "Partage de position (SOS)",
+    "queuedNotifTitle": "Alerte SOS en attente",
+    "queuedNotifBody": "Pas de connexion : l'alerte partira dès le retour du réseau, si l'écran SOS reste ouvert. En cas de danger, appelez le 190.",
+    "sentNotifTitle": "Alerte SOS envoyée",
+    "sentNotifBody": "Le réseau est revenu : vos proches ont été prévenus."
   },
   "alerts": {
     "channelName": "Alertes de sécurité",
@@ -628,6 +636,62 @@
       "unsupported": "Ce modèle n'est pas encore pris en charge : saisissez vos mesures à la main ou photographiez l'écran de l'appareil.",
       "url": "Ce code contient une adresse ({{url}}). Elle n'est pas ouverte automatiquement.",
       "unknown": "Ce code n'est pas reconnu."
+    }
+  },
+  "reliability": {
+    "title": "Fiabilité des rappels",
+    "text": "Pour que vos rappels et la vérification « Allez-vous bien ? » arrivent à l'heure, quelques réglages du téléphone sont nécessaires.",
+    "ok": "réglé",
+    "blocking": "à corriger",
+    "advised": "conseillé",
+    "error": "Impossible de lire ou d'ouvrir les réglages du téléphone. Ouvrez les paramètres de l'application vous-même.",
+    "limit": "Certains téléphones arrêtent les applications en arrière-plan malgré ces réglages. Si un rappel arrive en retard, signalez-le à l'équipe.",
+    "notifications": {
+      "title": "Notifications",
+      "ok": "Les notifications de CronCare sont autorisées.",
+      "problem": "Les notifications sont bloquées : aucun rappel ni aucune vérification ne s'affichera.",
+      "fix": "Autoriser les notifications"
+    },
+    "exactAlarms": {
+      "title": "Alarmes à l'heure exacte",
+      "ok": "Les rappels peuvent sonner à l'heure exacte.",
+      "problem": "Les alarmes exactes sont refusées : les rappels peuvent arriver en retard.",
+      "fix": "Autoriser les alarmes exactes"
+    },
+    "battery": {
+      "title": "Économie de batterie",
+      "ok": "CronCare n'est pas limitée par l'économie de batterie.",
+      "problem": "L'économie de batterie peut retarder ou bloquer les rappels sur certains téléphones. Vous pouvez choisir « Ne pas optimiser » pour CronCare.",
+      "fix": "Ouvrir les réglages de batterie"
+    }
+  },
+  "zoneMonitor": {
+    "title": "Surveillance de mes zones",
+    "text": "Quand votre téléphone sort d'une de vos zones actives (par exemple votre domicile), vos proches qui reçoivent vos alertes sont prévenus, même si l'application est fermée.",
+    "enable": "Activer la surveillance",
+    "accept": "J'ai compris, activer",
+    "info": {
+      "what": "Envoyé : seulement « sortie » ou « retour » pour la zone, sans votre position.",
+      "who": "Prévenus : vos proches qui reçoivent vos alertes, et vos soignants si vous l'avez choisi.",
+      "always": "Le téléphone demandera la position « Toujours autoriser » : les zones du système en ont besoin, même application fermée.",
+      "limits": "La détection peut prendre quelques minutes. Il faut Internet pour prévenir vos proches : sans réseau, l'alerte part au retour de la connexion.",
+      "stop": "Vous pouvez arrêter à tout moment ici ; la déconnexion arrête aussi la surveillance."
+    },
+    "active": "Surveillance active : {{count}} zone(s) surveillée(s).",
+    "stop": "Arrêter la surveillance",
+    "stopTitle": "Arrêter la surveillance ?",
+    "stopText": "Vos proches ne seront plus prévenus quand vous sortez d'une zone.",
+    "limit": "Cette fonction ne remplace pas un service d'urgence. En cas de danger, appelez le 190.",
+    "exitTitle": "Sortie de zone détectée",
+    "exitBody": "Vos proches vont être prévenus. En cas de danger, appelez le 190.",
+    "channelName": "Sorties de zone",
+    "result": {
+      "foreground_denied": "Position refusée : la surveillance ne peut pas fonctionner. Vous pouvez l'autoriser dans les paramètres du téléphone.",
+      "background_denied": "« Toujours autoriser » n'a pas été choisi : la surveillance ne fonctionnerait pas application fermée. Elle reste désactivée.",
+      "no_zones": "Aucune zone active : ajoutez ou acceptez d'abord une zone de sécurité.",
+      "unavailable": "La surveillance n'a pas pu démarrer : vérifiez que la localisation du téléphone est activée.",
+      "stopped": "Surveillance arrêtée.",
+      "error": "Une erreur est survenue. Réessayez plus tard."
     }
   },
   "circle": {

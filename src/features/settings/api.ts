@@ -28,8 +28,15 @@ export async function deleteJournals(profileId: string): Promise<void> {
   unwrap(await supabase.from('symptom_logs').delete().eq('patient_id', profileId));
 }
 
-/** Renvoie `true` si la suppression du compte a réussi. */
-export async function deleteMyAccount(): Promise<boolean> {
+export type DeleteAccountResult = 'deleted' | 'caregiver_has_history' | 'failed';
+
+/**
+ * Supprime le compte. `caregiver_has_history` : la base refuse (migration 0017, ADR-0012) parce que les
+ * prescriptions ou observations d'un ancien soignant font partie du dossier de patients ; `failed` : toute
+ * autre erreur (réseau, session expirée).
+ */
+export async function deleteMyAccount(): Promise<DeleteAccountResult> {
   const { error } = await supabase.rpc('delete_my_account');
-  return !error;
+  if (!error) return 'deleted';
+  return error.message.includes('caregiver_has_history') ? 'caregiver_has_history' : 'failed';
 }

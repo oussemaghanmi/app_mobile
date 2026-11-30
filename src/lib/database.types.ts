@@ -694,6 +694,35 @@ export type Database = {
           },
         ];
       };
+      monitoring_keys: {
+        Row: {
+          created_at: string;
+          key_hash: string;
+          last_used_at: string | null;
+          patient_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          key_hash: string;
+          last_used_at?: string | null;
+          patient_id: string;
+        };
+        Update: {
+          created_at?: string;
+          key_hash?: string;
+          last_used_at?: string | null;
+          patient_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'monitoring_keys_patient_id_fkey';
+            columns: ['patient_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       mood_logs: {
         Row: {
           day: string;
@@ -863,6 +892,7 @@ export type Database = {
           end_date: string | null;
           id: string;
           medication: string;
+          missed_dose_note: string | null;
           patient_id: string;
           prescribed_by: string;
           start_date: string;
@@ -876,6 +906,7 @@ export type Database = {
           end_date?: string | null;
           id?: string;
           medication: string;
+          missed_dose_note?: string | null;
           patient_id: string;
           prescribed_by: string;
           start_date?: string;
@@ -888,6 +919,7 @@ export type Database = {
           end_date?: string | null;
           id?: string;
           medication?: string;
+          missed_dose_note?: string | null;
           patient_id?: string;
           prescribed_by?: string;
           start_date?: string;
@@ -1443,6 +1475,7 @@ export type Database = {
         Args: { p_connection?: string; p_display_name: string; p_patient: string };
         Returns: string;
       };
+      create_monitoring_key: { Args: Record<PropertyKey, never>; Returns: string };
       create_n1_experiment: {
         Args: {
           p_blocks?: number;
@@ -1503,6 +1536,10 @@ export type Database = {
       start_checkin: {
         Args: Record<PropertyKey, never>;
         Returns: Database['public']['Tables']['pending_checkins']['Row'];
+      };
+      zone_transition: {
+        Args: { p_key: string; p_kind: string; p_zone: string };
+        Returns: { event_id: string; is_new: boolean }[];
       };
     };
     Enums: {

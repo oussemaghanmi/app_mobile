@@ -21,6 +21,8 @@ REDIRECT_URL="tn.croncare.app://reset-password"
 ALL_STEPS=(secrets crohnbot redirect protection deploy)
 
 DRY_RUN=0
+# Edge Functions déployées (même liste que .github/workflows/deploy-supabase.yml).
+EDGE_FUNCTIONS="crohnbot send-alert process-checkins zone-event"
 STEPS=()
 for arg in "$@"; do
   case "$arg" in
@@ -165,21 +167,24 @@ JSON
 }
 
 step_deploy() {
-  say "5. Déploiement de la base et de CrohnBot (sinon automatique au premier push sur main)"
-  confirm "Appliquer les migrations et déployer l'Edge Function maintenant ?" || { echo "  ignoré"; return; }
+  say "5. Déploiement de la base et des Edge Functions (sinon automatique au premier push sur main)"
+  confirm "Appliquer les migrations et déployer les Edge Functions maintenant ?" || { echo "  ignoré"; return; }
   [ -z "$ACCESS_TOKEN" ] && ask_secret ACCESS_TOKEN "SUPABASE_ACCESS_TOKEN (Account → Access Tokens)"
   local db_password
   ask_secret db_password "SUPABASE_DB_PASSWORD (mot de passe de la base)"
   if [ "$DRY_RUN" -eq 1 ]; then
-    echo "  [dry-run] npx supabase link / db push / functions deploy crohnbot --project-ref $PROJECT_REF"
+    echo "  [dry-run] npx supabase link / db push / functions deploy $EDGE_FUNCTIONS --project-ref $PROJECT_REF"
     return
   fi
   export SUPABASE_ACCESS_TOKEN="$ACCESS_TOKEN" SUPABASE_DB_PASSWORD="$db_password"
   npx --yes supabase link --project-ref "$PROJECT_REF"
   npx --yes supabase db push
-  npx --yes supabase functions deploy crohnbot --project-ref "$PROJECT_REF"
+  local fn
+  for fn in $EDGE_FUNCTIONS; do
+    npx --yes supabase functions deploy "$fn" --project-ref "$PROJECT_REF"
+  done
   unset SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD
-  echo "  OK : base à jour et CrohnBot déployé."
+  echo "  OK : base à jour et Edge Functions déployées ($EDGE_FUNCTIONS)."
 }
 
 for step in "${STEPS[@]}"; do "step_$step"; done
