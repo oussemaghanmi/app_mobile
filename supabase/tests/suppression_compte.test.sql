@@ -2,7 +2,7 @@
 -- (cascades depuis auth.users) et uniquement les siennes.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(48);
+select plan(50);
 
 create schema if not exists tests;
 create or replace function tests.create_user(p_id uuid, p_role public.app_role, p_name text)
@@ -36,7 +36,7 @@ insert into public.care_assignments (patient_id, professional_id) values
   ('00000000-0000-0000-0000-00000000aaa1', '00000000-0000-0000-0000-00000000ddd1'),
   ('00000000-0000-0000-0000-00000000aaa1', '00000000-0000-0000-0000-00000000eee1'),
   ('00000000-0000-0000-0000-00000000bbb1', '00000000-0000-0000-0000-00000000ddd1');
--- nom de médicament INVENTÉ (démonstration), lié au glossaire chez A (0032, #211)
+-- nom de médicament INVENTÉ (démonstration), lié au glossaire chez A (0033, #211)
 insert into public.drug_glossary (id, latin_name, source, status, validated_by, validated_at) values
   ('20000000-0000-0000-0000-00000000aaa1', 'MedA', 'Démonstration', 'validated', 'Démonstration', now());
 insert into public.prescriptions (id, patient_id, prescribed_by, medication, dosage, times_of_day, glossary_id) values
