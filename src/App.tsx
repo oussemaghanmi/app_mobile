@@ -35,6 +35,7 @@ const Settings = lazy(() => import('@/features/settings/components/Settings'));
 const ExperimentsScreen = lazy(() => import('@/features/miniexperiences/components/ExperimentsScreen'));
 const ExperimentDetail = lazy(() => import('@/features/miniexperiences/components/ExperimentDetail'));
 const DevicesScreen = lazy(() => import('@/features/appareils/components/DevicesScreen'));
+const VoiceScreen = lazy(() => import('@/features/voix/components/VoiceScreen'));
 const MeasurementsScreen = lazy(() => import('@/features/mesures/components/MeasurementsScreen'));
 const TreatmentsScreen = lazy(() => import('@/features/traitement/components/TreatmentsScreen'));
 const TreatmentDetail = lazy(() => import('@/features/traitement/components/TreatmentDetail'));
@@ -103,6 +104,7 @@ export default function App() {
             <Route path="tips" element={<TipsScreen />} />
             <Route path="community" element={<CommunityScreen />} />
             <Route path="journal" element={<JournalScreen />} />
+            <Route path="voice" element={<VoiceScreen />} />
             <Route path="calendar" element={<CalendarScreen />} />
             <Route path="tracking" element={<TrackingScreen />} />
             <Route path="experiments" element={<ExperimentsScreen />} />

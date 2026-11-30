@@ -25,6 +25,7 @@ import ExperimentDetail from '@/features/miniexperiences/components/ExperimentDe
 import MeasurementsScreen from '@/features/mesures/components/MeasurementsScreen';
 import AddDeviceWizard from '@/features/appareils/components/AddDeviceWizard';
 import DevicesScreen from '@/features/appareils/components/DevicesScreen';
+import VoiceScreen from '@/features/voix/components/VoiceScreen';
 import TreatmentsScreen from '@/features/traitement/components/TreatmentsScreen';
 import TreatmentDetail from '@/features/traitement/components/TreatmentDetail';
 
@@ -412,6 +413,27 @@ vi.mock('@/features/traitement/api', () => ({
       remaining: 5,
     }),
 }));
+vi.mock('@/features/voix/hooks', () => ({
+  useTodayIntakes: () => ({
+    data: [{ id: 'i-matin', medication: 'Exemplium', time: '08:00' }],
+    loading: false,
+    error: null,
+    reload: () => {},
+  }),
+}));
+vi.mock('@/features/voix/api', () => ({
+  executeOp: vi.fn(() => Promise.resolve()),
+  extractDay: vi.fn(() =>
+    Promise.resolve({
+      kind: 'proposal',
+      remaining: 5,
+      fields: {
+        pain: { value: 5, evidence: 'douleur 5' },
+        intakes: [{ intake_id: 'i-matin', status: 'taken', evidence: 'celui du matin' }],
+      },
+    }),
+  ),
+}));
 vi.mock('@/features/professional/hooks', () => ({
   usePatientRecord: () => ({
     patient: ok({ id: 'p1', first_name: 'Amina', last_name: 'B' }),
@@ -687,5 +709,26 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
     await userEvent.keyboard('{ArrowDown}');
     expect(box).toHaveAttribute('aria-expanded', 'true');
     expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Dites votre journée (consentement)', async () => {
+    localStorage.removeItem('croncare.voice.p1.enabled');
+    const { container } = inRouter(<VoiceScreen />);
+    await screen.findByRole('region', { name: 'Avant de commencer' });
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Dites votre journée (proposition à vérifier, explication dépliée)', async () => {
+    localStorage.setItem('croncare.voice.p1.enabled', '1');
+    const { container } = inRouter(<VoiceScreen />);
+    await userEvent.type(
+      await screen.findByLabelText('Votre journée en une phrase'),
+      'douleur 5, pris celui du matin',
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Proposer une saisie' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Pourquoi je vois ça ?' }));
+    expect(screen.getByRole('region', { name: 'Pourquoi je vois ça ?' })).toBeInTheDocument();
+    expect(await seriousViolations(container)).toEqual([]);
+    localStorage.removeItem('croncare.voice.p1.enabled');
   });
 });
