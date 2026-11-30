@@ -1,0 +1,69 @@
+{
+  "avertissement": "TEXTES RECONNUS D'EXEMPLE FABRIQUÉS (3 phrases altérées). Aucune mesure d'un vrai téléphone.",
+  "sorties": [
+    {
+      "id": "fr-01",
+      "recognized": "Aujourd'hui j'ai eu une douleur à 5 sur 10 et je suis allé trois fois aux toilette"
+    },
+    {
+      "id": "fr-02",
+      "recognized": "Je n'ai eu aucune douleur aujourd'hui."
+    },
+    {
+      "id": "fr-03",
+      "recognized": "Je suis allée cinq fois aux selles."
+    },
+    {
+      "id": "fr-04",
+      "recognized": "Je suis allé plusieurs fois aux toilettes."
+    },
+    {
+      "id": "fr-05",
+      "recognized": "J'ai pris mon médicament du matin mais pas celui du soir."
+    },
+    {
+      "id": "fr-06",
+      "recognized": "J'ai oublié mon médicament du soir."
+    },
+    {
+      "id": "fr-07",
+      "recognized": "Mon humeur est très bonne aujourd'hui."
+    },
+    {
+      "id": "fr-08",
+      "recognized": "Je suis allé quinze fois aux toilettes, pas cinq"
+    },
+    {
+      "id": "fr-09",
+      "recognized": "Il fait beau et je suis sorti marcher un moment."
+    },
+    {
+      "id": "fr-10",
+      "recognized": "À quelle heure ferme la pharmacie ?"
+    },
+    {
+      "id": "fr-11",
+      "recognized": "Je m'appelle Sami Ben Ali, mon numéro est le 20 123 456 et ma douleur est à 14 sur 10"
+    },
+    {
+      "id": "fr-12",
+      "recognized": "Ma douleur est à 6, non pardon, à 4."
+    },
+    {
+      "id": "fr-13",
+      "recognized": "Je ne suis pas allé aux selles aujourd'hui."
+    },
+    {
+      "id": "fr-14",
+      "recognized": "Douleur 2 sur 10, deux fois aux selles, humeur moyenne, j'ai pris mon médicament du matin."
+    },
+    {
+      "id": "fr-15",
+      "recognized": "Ma douleur est entre 4 et 5."
+    },
+    {
+      "id": "fr-16",
+      "recognized": "J'ai pris mes deux médicaments aujourd'hui, l'humeur est à 4 sur 5."
+    }
+  ]
+}

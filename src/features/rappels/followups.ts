@@ -38,6 +38,8 @@ export interface PendingIntake {
 export interface FollowUpSettings {
   enabled: boolean;
   delayMinutes: FollowUpDelay;
+  /** « Adapter à ma routine » (#205), désactivé par défaut */
+  adaptive?: boolean;
 }
 
 export interface QuietWindow {
@@ -68,9 +70,15 @@ const minuteOfDay = (d: Date) => d.getHours() * 60 + d.getMinutes();
 export function planNotifications(
   intakes: PendingIntake[],
   settings: FollowUpSettings,
-  options: { now: Date; quiet?: QuietWindow; budget?: number | null },
+  options: {
+    now: Date;
+    quiet?: QuietWindow;
+    budget?: number | null;
+    /** délai adapté par prise (#205) ; à défaut, le délai fixe de la personne */
+    delayFor?: (intakeId: string) => number;
+  },
 ): PlannedNotification[] {
-  const { now, quiet, budget } = options;
+  const { now, quiet, budget, delayFor } = options;
   const out: PlannedNotification[] = [];
   for (const i of intakes) {
     if (i.at > now) {
@@ -84,7 +92,7 @@ export function planNotifications(
       });
     }
     if (!settings.enabled) continue;
-    const at = new Date(i.at.getTime() + settings.delayMinutes * 60_000);
+    const at = new Date(i.at.getTime() + (delayFor?.(i.intakeId) ?? settings.delayMinutes) * 60_000);
     if (at <= now) continue;
     if (quiet && inQuietWindow(minuteOfDay(at), quiet.start, quiet.end)) continue;
     out.push({
@@ -132,9 +140,9 @@ export function readFollowUpSettings(): FollowUpSettings {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Partial<FollowUpSettings> | null;
     const delay = FOLLOWUP_DELAYS.find((d) => d === raw?.delayMinutes) ?? DEFAULT_FOLLOWUP_DELAY;
-    return { enabled: raw?.enabled === true, delayMinutes: delay };
+    return { enabled: raw?.enabled === true, delayMinutes: delay, adaptive: raw?.adaptive === true };
   } catch {
-    return { enabled: false, delayMinutes: DEFAULT_FOLLOWUP_DELAY };
+    return { enabled: false, delayMinutes: DEFAULT_FOLLOWUP_DELAY, adaptive: false };
   }
 }
 
