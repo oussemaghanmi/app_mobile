@@ -18,6 +18,8 @@
 	<!-- Lecture du code QR d'un appareil (#137) : aucune image n'est envoyée ni conservée. -->
 	<key>NSHealthShareUsageDescription</key>
 	<string>CronCare lit seulement les mesures que vous choisissez (fréquence cardiaque, tension, glycémie…) pour les montrer à vous et à vos soignants ; rien n'est écrit dans Santé.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Si vous activez la surveillance de vos zones, CronCare prévient vos proches quand votre téléphone sort d'une de vos zones, même application fermée ; votre position n'est pas envoyée.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>CronCare utilise la caméra pour lire le code QR d'un appareil de mesure ; aucune image n'est conservée.</string>
 	<key>CFBundleDisplayName</key>

@@ -51,3 +51,12 @@ en français et en arabe et publie les captures (artefact **`captures-ios`** de 
 - Essai : Santé → ajouter une fréquence cardiaque et une tension à la main, puis Paramètres de CronCare → « Importer
   depuis Apple Santé ». Refuser l'accès doit afficher l'aide (« vérifiez Réglages → Santé → Accès aux données »).
 
+## Surveillance des zones (#147)
+- Extension locale `native/croncare-zones` (CocoaPods, enregistrée par `npx cap sync ios`), même interface
+  `ZoneMonitor` que sur Android ; `ZoneRegionMonitor.shared.activate()` est appelé dans `AppDelegate` pour recevoir les
+  sorties de zone quand iOS relance l'application en arrière-plan.
+- Aucun mode d'arrière-plan « position » n'est déclaré : la surveillance des régions n'en a pas besoin. Autorisation
+  « Toujours » demandée après l'écran d'information ; description `NSLocationAlwaysAndWhenInUseUsageDescription`.
+- Essai : Paramètres → « Surveillance de mes zones », puis sortir d'une zone (Xcode → *Debug → Simulate Location* ou
+  un vrai déplacement) application fermée ; vérifier la ligne `zone_exit` dans `safety_events`. Délai à mesurer.
+

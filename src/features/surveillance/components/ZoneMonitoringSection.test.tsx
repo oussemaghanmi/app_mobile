@@ -26,7 +26,7 @@ describe('ZoneMonitoringSection (#119)', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Activer la surveillance' }));
     expect(start).not.toHaveBeenCalled();
     expect(screen.getByText(/sans votre position/)).toBeInTheDocument();
-    expect(screen.getByText(/Toujours autoriser/)).toBeInTheDocument();
+    expect(screen.getByText(/« Toujours »/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: "J'ai compris, activer" }));
     expect(start).toHaveBeenCalledWith(
       'p1',

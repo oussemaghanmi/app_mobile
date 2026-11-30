@@ -15,6 +15,7 @@ def capacitor_pods
   pod 'CapacitorLocalNotifications', :path => '../../node_modules/@capacitor/local-notifications'
   pod 'CapacitorPushNotifications', :path => '../../node_modules/@capacitor/push-notifications'
   pod 'CroncareHealth', :path => '../../native/croncare-health'
+  pod 'CroncareZones', :path => '../../native/croncare-zones'
 end
 
 target 'App' do
