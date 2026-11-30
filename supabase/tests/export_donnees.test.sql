@@ -1,7 +1,7 @@
 -- Tests de public.export_my_data() (migration 0013) : export complet des données de la personne connectée.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(47);
+select plan(49);
 
 create schema if not exists tests;
 create or replace function tests.create_user(p_id uuid, p_role public.app_role, p_name text)
@@ -47,6 +47,9 @@ update public.prescriptions set dosage = '2 cp' where id in ('10000000-0000-0000
 -- un appel du compteur de « Dites votre journée » chez A et chez B
 insert into public.day_extraction_usage (user_id, day, calls) values
   ('00000000-0000-0000-0000-0000000000a1', current_date, 3), ('00000000-0000-0000-0000-0000000000b1', current_date, 5);
+-- un compteur de « Mon traitement expliqué » chez A et chez B
+insert into public.treatment_explanation_usage (user_id, day, calls) values
+  ('00000000-0000-0000-0000-0000000000a1', current_date, 2), ('00000000-0000-0000-0000-0000000000b1', current_date, 7);
 insert into public.medication_intakes (prescription_id, patient_id, scheduled_at) values
   ('10000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000a1', now()),
   ('10000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000b1', now());
@@ -140,8 +143,8 @@ select is(
         'community_comments', 'community_posts', 'community_profiles', 'day_extraction_usage', 'device_enrollments', 'device_tokens', 'health_devices', 'health_measurements',
         'live_locations', 'measurement_types', 'medication_intakes', 'monitoring_keys', 'mood_logs', 'n1_experiments', 'nursing_notes',
         'pending_checkins', 'prescription_versions', 'prescriptions', 'private_journal', 'profiles', 'reports', 'safe_zones', 'safety_event_acks',
-        'safety_events', 'safety_settings', 'symptom_logs']::text[],
-  'les 32 clés exactes');
+        'safety_events', 'safety_settings', 'symptom_logs', 'treatment_explanation_usage']::text[],
+  'les 33 clés exactes');
 
 select is((select jsonb_array_length(j->'profiles') from export_a), 1, 'profiles : sa ligne');
 select is((select j->'profiles'->0->>'id' from export_a), '00000000-0000-0000-0000-0000000000a1', 'profiles : la bonne personne');
@@ -152,6 +155,8 @@ select is((select jsonb_array_length(j->'prescription_versions') from export_a),
 select is((select j->'prescription_versions'->0->>'dosage' from export_a), '1 cp', 'prescription_versions : l''ancien dosage');
 select is((select jsonb_array_length(j->'day_extraction_usage') from export_a), 1, 'day_extraction_usage : le sien seulement');
 select is((select j->'day_extraction_usage'->0->>'calls' from export_a), '3', 'day_extraction_usage : son nombre d''appels');
+select is((select jsonb_array_length(j->'treatment_explanation_usage') from export_a), 1, 'treatment_explanation_usage : le sien seulement');
+select is((select j->'treatment_explanation_usage'->0->>'calls' from export_a), '2', 'treatment_explanation_usage : son nombre d''appels');
 select is((select jsonb_array_length(j->'medication_intakes') from export_a), 1, 'medication_intakes');
 select is((select jsonb_array_length(j->'mood_logs') from export_a), 1, 'mood_logs');
 select is((select j->'symptom_logs'->0->>'notes' from export_a), 'symptome-A', 'symptom_logs');
