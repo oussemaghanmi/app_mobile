@@ -69,7 +69,7 @@ Avec des seuils 0,9 et 0,1, le banc a trouvé **18 % de fausses conclusions** su
 | | |
 |---|---|
 | Où | Base documentaire : migration `0028_notices_medicaments.sql` (#199) ; explication : *à compléter (#200)* |
-| Corpus | *à décider (#198)* — aucune base publique tunisienne de notices trouvée. Aujourd'hui : **documents de démonstration inventés** seulement (`supabase/demo-notices/`) |
+| Corpus | **Notices fournies et validées par l'équipe soignante** (ADR-0025, décision #198) ; base française exclue pour l'instant. Aujourd'hui : **documents de démonstration inventés** seulement (`supabase/demo-notices/`), en attendant la liste et les textes de l'équipe |
 | Données utilisées | Documents de **référence** (notices), non personnels ; pour l'explication (#200) : question, nom du médicament, extraits du document |
 | Données envoyées hors de la base | Base documentaire : **aucune**. Explication : *à compléter (#200)* |
 | Noms de médicaments | **jamais traduits par le modèle** : ils viennent du glossaire validé par une personne (`docs/glossaire-medicaments.md`, ADR-0023, #210) ; nom latin toujours, forme arabe seulement si elle est validée |
