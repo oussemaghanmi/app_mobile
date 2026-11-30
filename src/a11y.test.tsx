@@ -16,6 +16,7 @@ import CheckinScreen from '@/features/verification/components/CheckinScreen';
 import ScanDeviceScreen from '@/features/appareils/components/ScanDeviceScreen';
 import Settings from '@/features/settings/components/Settings';
 import CircleScreen from '@/features/cercle/components/CircleScreen';
+import ZonesScreen from '@/features/zones/components/ZonesScreen';
 import PatientRecord from '@/features/professional/components/PatientRecord';
 import TrackingScreen from '@/features/suivi/components/TrackingScreen';
 
@@ -167,6 +168,34 @@ vi.mock('@/features/suivi/hooks', () => ({
   }),
 }));
 
+vi.mock('@/features/zones/api', () => ({
+  listZones: () =>
+    Promise.resolve([
+      {
+        id: 'z1',
+        patientId: 'p1',
+        name: 'Domicile',
+        radiusM: 200,
+        status: 'active',
+        createdBy: 'p1',
+        createdAt: '2026-11-30T10:00:00Z',
+      },
+      {
+        id: 'z2',
+        patientId: 'p1',
+        name: 'Parc',
+        radiusM: 300,
+        status: 'proposed',
+        createdBy: 's1',
+        createdAt: '2026-11-30T11:00:00Z',
+      },
+    ]),
+  listCirclePeople: () => Promise.resolve({ s1: 'Sami B' }),
+}));
+vi.mock('@/features/surveillance/monitor', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/features/surveillance/monitor')>()),
+  refreshMonitoredZones: () => Promise.resolve(),
+}));
 vi.mock('@/features/cercle/api', () => ({
   listCircle: () =>
     Promise.resolve([
@@ -318,6 +347,12 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
   it('Ajouter un appareil', async () => {
     const { container } = inRouter(<ScanDeviceScreen />);
     await screen.findByRole('heading', { level: 1 });
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Zones de sécurité', async () => {
+    const { container } = inRouter(<ZonesScreen />);
+    await screen.findByText('Domicile');
     expect(await seriousViolations(container)).toEqual([]);
   });
 

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { AsyncView } from '@/components/AsyncView';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -161,6 +162,13 @@ export default function CircleScreen() {
                   {followed.map((l) => (
                     <li key={l.circleId} className="flex items-center justify-between gap-2">
                       <p className="min-w-0 truncate font-medium">{name(l)}</p>
+                      <Link
+                        to={`/patient/zones/propose/${l.otherId}`}
+                        aria-label={t('zones.proposeLabel', { name: name(l) })}
+                        className="flex min-h-11 items-center rounded-full border border-sage px-3 text-sm text-sage-dark"
+                      >
+                        {t('zones.proposeTitle')}
+                      </Link>
                       <button
                         className={rowBtn}
                         aria-label={t('circle.leaveLabel', { name: name(l) })}

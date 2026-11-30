@@ -3,6 +3,8 @@ export interface CircleLink {
   circleId: string;
   /** true : cette personne est dans MON cercle ; false : je suis dans SON cercle. */
   iAmPatient: boolean;
+  /** Identifiant de l'autre personne du lien (pour lui proposer une zone, #118). */
+  otherId: string;
   firstName: string;
   lastName: string;
   status: 'accepted' | 'revoked';

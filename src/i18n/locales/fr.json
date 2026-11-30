@@ -94,7 +94,8 @@
     "logout": "Se déconnecter",
     "exportError": "L'export a échoué. Vos données n'ont pas été téléchargées. Réessayez plus tard.",
     "deleteAccountHasHistory": "Votre compte contient des prescriptions ou des observations qui font partie du dossier de patients : il ne peut pas être supprimé ici. Contactez l’équipe CronCare.",
-    "circleLink": "Mon cercle de soins"
+    "circleLink": "Mon cercle de soins",
+    "zonesLink": "Mes zones de sécurité"
   },
   "pro": {
     "patients": "Mes patients",
@@ -754,5 +755,57 @@
       "ownCircle": "Vous ne pouvez pas rejoindre votre propre cercle.",
       "tooMany": "Trop d'invitations en attente (10 au plus). Annulez-en une avant d'en créer une autre."
     }
+  },
+  "zones": {
+    "title": "Mes zones de sécurité",
+    "subtitle": "Des lieux qui préviennent vos proches si vous en sortez",
+    "intro": "Une zone est un lieu (domicile, travail…). Si vous en sortez, vos proches désignés pour les alertes sont prévenus. Votre position n'est partagée que pendant une alerte, jamais en continu. Cette fonction aide vos proches ; elle ne remplace pas un service d'urgence.",
+    "proposals": "Propositions à examiner",
+    "mine": "Mes zones",
+    "empty": "Aucune zone pour le moment.",
+    "statusActive": "Active",
+    "statusDisabled": "Désactivée",
+    "statusProposed": "Proposée",
+    "radiusValue": "Rayon : {{meters}} m",
+    "add": "Ajouter une zone",
+    "name": "Nom de la zone",
+    "namePlaceholder": "Ex. Domicile",
+    "radius": "Rayon (en mètres)",
+    "radiusHelp": "Entre {{min}} et {{max}} m. En dessous de {{min}} m, la sortie n'est pas détectée de façon fiable.",
+    "radiusError": "Le rayon doit être compris entre {{min}} et {{max}} m.",
+    "useHere": "Utiliser ma position actuelle",
+    "locating": "Recherche de votre position…",
+    "positionOk": "Position trouvée. Elle ne sera pas affichée.",
+    "positionDenied": "La position est refusée. Autorisez-la dans les réglages du téléphone pour définir une zone ici.",
+    "positionUnavailable": "Position introuvable. Réessayez à l'extérieur ou avec la localisation activée.",
+    "needPosition": "Utilisez d'abord votre position actuelle.",
+    "save": "Créer la zone",
+    "created": "Zone créée.",
+    "enable": "Activer",
+    "disable": "Désactiver",
+    "delete": "Supprimer",
+    "enableLabel": "Activer la zone {{name}}",
+    "disableLabel": "Désactiver la zone {{name}}",
+    "deleteLabel": "Supprimer la zone {{name}}",
+    "deleteTitle": "Supprimer la zone « {{name}} » ?",
+    "deleteText": "La zone sera supprimée définitivement.",
+    "accept": "Accepter",
+    "refuse": "Refuser",
+    "acceptLabel": "Accepter la zone {{name}}",
+    "refuseLabel": "Refuser la zone {{name}}",
+    "refuseTitle": "Refuser la zone « {{name}} » ?",
+    "refuseText": "La proposition sera supprimée.",
+    "proposedBy": "Proposée par {{name}}",
+    "proposedByUnknown": "Proposée par un proche ou un soignant",
+    "acceptHelp": "En acceptant, vous prévenez vos proches désignés si vous sortez de cette zone. Votre position n'est partagée que pendant une alerte.",
+    "proposeTitle": "Proposer une zone",
+    "proposeFor": "Pour {{name}}",
+    "proposeHelp": "La zone sera créée là où vous êtes maintenant. La personne devra l'accepter avant qu'elle devienne active.",
+    "proposeSend": "Envoyer la proposition",
+    "proposeSent": "Proposition envoyée. Elle attend l'acceptation de la personne.",
+    "errors": {
+      "tooManyActive": "20 zones actives au plus. Désactivez-en une avant d'en activer une autre."
+    },
+    "proposeLabel": "Proposer une zone à {{name}}"
   }
 }

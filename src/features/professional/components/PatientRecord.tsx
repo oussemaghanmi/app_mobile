@@ -16,6 +16,7 @@ import { PrescriptionsSection } from './PrescriptionsSection';
 import { NursingNotesSection } from './NursingNotesSection';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { LendDeviceSection } from '@/features/appareils/components/LendDeviceSection';
+import { ProposeZoneSection } from '@/features/zones/components/ProposeZoneSection';
 
 /**
  * Fiche patient (médecin / infirmier affecté) : identité, humeur 30 jours, symptômes, observance,
@@ -163,6 +164,7 @@ export default function PatientRecord() {
       </section>
 
       <LendDeviceSection patientId={id} />
+      <ProposeZoneSection patientId={id} />
 
       <ConfirmDialog
         open={deleteAppointmentId !== null}
