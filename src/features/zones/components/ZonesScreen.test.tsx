@@ -39,6 +39,7 @@ beforeEach(() => {
   vi.mocked(api.listZones).mockResolvedValue([]);
   vi.mocked(api.listCirclePeople).mockResolvedValue({ s1: 'Sami Ben Ali' });
   vi.mocked(api.setZoneStatus).mockResolvedValue('ok');
+  vi.mocked(refreshMonitoredZones).mockResolvedValue(undefined);
 });
 
 describe('<ZonesScreen />', () => {
