@@ -4,6 +4,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { AlertPushSection } from '@/features/alertes/components/AlertPushSection';
 import { CheckinSettingsSection } from '@/features/verification/components/CheckinSettingsSection';
 import { ReliabilitySection } from '@/features/fiabilite/components/ReliabilitySection';
+import { FollowUpSetting } from '@/features/rappels/components/FollowUpSetting';
 import { ZoneMonitoringSection } from '@/features/surveillance/components/ZoneMonitoringSection';
 import * as api from '../api';
 import {
@@ -162,6 +163,7 @@ export default function Settings() {
           </label>
         ))}
         {isPatient && reminderNote && <p className="text-sm text-ink/70">{t(reminderNote)}</p>}
+        {isPatient && profile.notif_meds && permission !== 'unsupported' && <FollowUpSetting />}
       </section>
 
       <AlertPushSection />
