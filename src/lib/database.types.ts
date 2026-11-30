@@ -892,6 +892,7 @@ export type Database = {
           end_date: string | null;
           id: string;
           medication: string;
+          missed_dose_note: string | null;
           patient_id: string;
           prescription_id: string;
           replaced_at: string;
@@ -907,6 +908,7 @@ export type Database = {
           end_date?: string | null;
           id?: string;
           medication: string;
+          missed_dose_note?: string | null;
           patient_id: string;
           prescription_id: string;
           replaced_at?: string;
@@ -922,6 +924,7 @@ export type Database = {
           end_date?: string | null;
           id?: string;
           medication?: string;
+          missed_dose_note?: string | null;
           patient_id?: string;
           prescription_id?: string;
           replaced_at?: string;
@@ -962,6 +965,7 @@ export type Database = {
           end_date: string | null;
           id: string;
           medication: string;
+          missed_dose_note: string | null;
           patient_id: string;
           prescribed_by: string;
           start_date: string;
@@ -975,6 +979,7 @@ export type Database = {
           end_date?: string | null;
           id?: string;
           medication: string;
+          missed_dose_note?: string | null;
           patient_id: string;
           prescribed_by: string;
           start_date?: string;
@@ -987,6 +992,7 @@ export type Database = {
           end_date?: string | null;
           id?: string;
           medication?: string;
+          missed_dose_note?: string | null;
           patient_id?: string;
           prescribed_by?: string;
           start_date?: string;

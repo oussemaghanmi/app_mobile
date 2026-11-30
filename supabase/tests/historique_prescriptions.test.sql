@@ -2,7 +2,7 @@
 -- soignants affectés, jamais par le cercle de proches, jamais modifiables par un utilisateur.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(22);
+select plan(24);
 
 insert into auth.users (id, email, aud, role) values
   ('00000000-0000-0000-0000-00000000000a', 'a@t.l', 'authenticated', 'authenticated'),
@@ -98,6 +98,19 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000
 set local role authenticated;
 select is((select count(*)::int from public.prescription_versions), 0, 'un proche du cercle ne lit aucune version');
 reset role;
+
+-- ---------- La note « si prise oubliée » (0027) est archivée aussi ----------
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000d1","role":"authenticated"}', true);
+set local role authenticated;
+update public.prescriptions set missed_dose_note = 'Consigne A' where id = '10000000-0000-0000-0000-000000000001';
+update public.prescriptions set missed_dose_note = 'Consigne B' where id = '10000000-0000-0000-0000-000000000001';
+reset role;
+select is(
+  (select array_agg(coalesce(missed_dose_note, '∅') order by version) from public.prescription_versions where version >= 3),
+  array['∅', 'Consigne A'], 'un changement de la seule note archive l''ancienne note (versions 3 et 4)');
+select is(
+  (select missed_dose_note from public.prescriptions where id = '10000000-0000-0000-0000-000000000001'),
+  'Consigne B', 'la prescription porte la note actuelle');
 
 -- ---------- Aucune écriture directe ----------
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000d1","role":"authenticated"}', true);

@@ -1,6 +1,6 @@
 # Intelligence artificielle et science des données : fiches des fonctions
 
-Règles communes (ADR-0019) : jamais le journal privé ; aucune interprétation médicale, aucun conseil de traitement ;
+Règles communes (ADR-0019, partiellement remplacé par l'ADR-0022 pour le lot 8) : jamais le journal privé ; aucune interprétation médicale, aucun conseil de traitement ;
 consentement et désactivation par fonction ; repli sans calcul quand les données manquent. Une fonction qui
 enverrait des données à un fournisseur de modèle attend la réponse aux questions de conformité (#69, ADR-0014).
 
@@ -43,3 +43,50 @@ Le plancher égal à la résolution de l'échelle a ramené ce nombre à **0**, 
 ### Historique du réglage
 Avec des seuils 0,9 et 0,1, le banc a trouvé **18 % de fausses conclusions** sur 300 expériences simulées sans effet
 (9 % avec 0,95 et 0,05) ; les seuils 0,975 et 0,025 donnent environ **5 %**, sans perdre l'effet net simulé.
+
+## Lot 8 (ADR-0022) : fiches à compléter
+
+> Fiches **vides** : chaque tâche remplit la sienne avec ce qu'elle a construit et **mesuré**, y compris des résultats
+> mauvais. Aucun chiffre n'est écrit ici avant d'avoir été mesuré.
+
+### « Dites votre journée » (voix → saisie proposée, #194 à #197)
+
+| | |
+|---|---|
+| Où | *à compléter (#196)* |
+| Données utilisées | *à compléter* — prévu : texte dicté ou tapé (identifiants retirés quand c'est possible), prises du jour transmises par l'application |
+| Données envoyées hors du téléphone | *à compléter* — prévu : le texte vers le fournisseur du modèle ; l'audio **jamais** au modèle ; reconnaissance vocale du système : **non vérifié** si l'audio quitte le téléphone (#195) |
+| Jamais utilisé | `private_journal`, audio, nom, prénom, téléphone, identifiants du compte |
+| Méthode | *à compléter (#196)* |
+| Garde-fous | *à compléter (#196)* — prévu : preuve = sous-chaîne de la phrase, plages, prises de la liste reçue, aucun texte libre en sortie |
+| Langues | arabe, français, anglais si les seuils sont atteints ; darija sans promesse |
+| Quota | *à compléter (#196)* |
+| Évaluation | *à compléter (#194, #196)* — seuils posés **avant** la mesure |
+| Limites | *à compléter* |
+
+### « Mon traitement expliqué » (#198 à #201)
+
+| | |
+|---|---|
+| Où | *à compléter (#199, #200)* |
+| Corpus | *à décider (#198)* — aucune base publique tunisienne de notices trouvée |
+| Données utilisées | *à compléter* — prévu : question, nom du médicament, extraits de documents du corpus |
+| Données envoyées hors de la base | *à compléter* |
+| Jamais utilisé | `private_journal`, identité, autres données de santé |
+| Méthode | *à compléter (#200)* — prévu : réponse qui ne reprend que des passages cités, citations vérifiées par le code, refus quand les documents ne répondent pas |
+| Quota | *à compléter (#200)* |
+| Évaluation | *à compléter* — prévu : citations exactes et refus justes, en arabe, français et anglais |
+| Limites | *à compléter* |
+
+### Rappels de suivi de prise (#202 à #205)
+
+| | |
+|---|---|
+| Où | *à compléter (#204, #205)* |
+| Premier temps (#204) | **pas de l'IA** : règle fixe, heure prescrite + délai choisi par la personne, sur le téléphone |
+| Second temps (#205) | *à compléter* — prévu : délai adapté à la routine, calculé sur le téléphone, borné, pilote mesuré |
+| Données envoyées hors du téléphone | **aucune** (prévu) |
+| Ce qui ne change jamais | l'heure prescrite ; aucune consigne de rattrapage ; la note du médecin (#202, #203) affichée telle quelle, jamais générée |
+| Évaluation | *à compléter (#205)* |
+| Limites | *à compléter* — limite de 64 notifications programmées sur iOS (réponse d'un ingénieur Apple sur les forums ; page de documentation **non trouvée**) |
+

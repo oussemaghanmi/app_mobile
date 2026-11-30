@@ -1,5 +1,5 @@
 -- =============================================================
--- 0027 — Historique des prescriptions (#208 ; décision #198, option E)
+-- 0028 — Historique des prescriptions (#208 ; décision #198, option E)
 -- Jusqu'ici, une modification par le médecin (médicament, dosage, horaires, dates, arrêt ou reprise) ÉCRASAIT
 -- l'ancienne valeur : après un changement de dosage, l'ordonnance d'origine n'existait plus nulle part.
 --   - prescription_versions : copie, AVANT chaque modification, des anciennes valeurs de la prescription. Écrite par
@@ -9,6 +9,7 @@
 --     création de la prescription).
 --   - changed_by : auteur de la modification ; mis à null (sans bloquer ni effacer l'historique) si son compte
 --     disparaît.
+-- Colonnes archivées : médicament, dosage, horaires, dates, état et la note « si prise oubliée » (0027, #202).
 -- Les modifications faites AVANT cette migration ne peuvent pas être reconstituées.
 -- Toute colonne métier ajoutée plus tard à prescriptions doit être ajoutée ici (table, déclencheur, export).
 -- export_my_data() est remplacée (31 clés).
@@ -25,6 +26,7 @@ create table public.prescription_versions (
   start_date      date not null,
   end_date        date,
   active          boolean not null,
+  missed_dose_note text,
   valid_from      timestamptz not null,
   replaced_at     timestamptz not null default now(),
   changed_by      uuid references public.profiles(id) on delete set null,
@@ -50,10 +52,10 @@ begin
     from public.prescription_versions where prescription_id = old.id;
   insert into public.prescription_versions
     (prescription_id, patient_id, version, medication, dosage, times_of_day, start_date, end_date, active,
-     valid_from, changed_by)
+     missed_dose_note, valid_from, changed_by)
   values
     (old.id, old.patient_id, v_next, old.medication, old.dosage, old.times_of_day, old.start_date, old.end_date,
-     old.active, v_from, auth.uid());
+     old.active, old.missed_dose_note, v_from, auth.uid());
   return new;
 end $$;
 revoke all on function public.prescriptions_archive_version() from public, anon, authenticated;
@@ -66,7 +68,8 @@ create trigger prescriptions_archive_version
         or old.times_of_day is distinct from new.times_of_day
         or old.start_date is distinct from new.start_date
         or old.end_date is distinct from new.end_date
-        or old.active is distinct from new.active)
+        or old.active is distinct from new.active
+        or old.missed_dose_note is distinct from new.missed_dose_note)
   execute function public.prescriptions_archive_version();
 
 -- ---------- Export : 31 clés ----------
