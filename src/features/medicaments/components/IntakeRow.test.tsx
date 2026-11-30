@@ -2,6 +2,7 @@
 // et le bouton « Pris » garde son libellé accessible. jsdom ne mesure pas le rendu : le test fige
 // l'absence de troncature (classe truncate) et la présence du nom complet.
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { IntakeRow } from './IntakeRow';
 import type { Intake } from '../types';
 
@@ -75,5 +76,55 @@ describe('<IntakeRow /> — heure (#154)', () => {
     );
     expect(screen.getByText(/20.00/)).toBeInTheDocument();
     expect(screen.queryByText(/08.00/)).not.toBeInTheDocument();
+  });
+});
+
+describe('<IntakeRow /> — note du médecin « si prise oubliée » (#203)', () => {
+  const withNote = (status: Intake['status'], note: string | null | undefined): Intake => ({
+    ...intake(status),
+    prescriptions: { medication: 'Exemplium', dosage: '1 comprimé', missed_dose_note: note },
+  });
+  const row = (i: Intake) =>
+    render(
+      <ul>
+        <IntakeRow intake={i} locale="fr" onTake={vi.fn()} />
+      </ul>,
+    );
+
+  it('affiche la note du médecin TELLE QUELLE, dépliée à la demande', async () => {
+    row(withNote('pending', 'Ne pas doubler.\nAppeler le cabinet.'));
+    const button = screen.getByRole('button', { name: 'Voir la note de mon médecin pour Exemplium' });
+    expect(button).toHaveTextContent("Si j'ai oublié cette prise");
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText(/Ne pas doubler/)).not.toBeInTheDocument();
+    await userEvent.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    const region = screen.getByRole('region', { name: 'Note de votre médecin' });
+    const note = screen.getByText(/Ne pas doubler\./);
+    expect(note.textContent).toBe('Ne pas doubler.\nAppeler le cabinet.');
+    expect(note).toHaveAttribute('dir', 'auto');
+    expect(region).toContainElement(note);
+  });
+
+  it('sans note : aucune consigne par défaut, le patient est renvoyé vers son médecin', async () => {
+    row(withNote('pending', null));
+    await userEvent.click(screen.getByRole('button', { name: 'Voir la note de mon médecin pour Exemplium' }));
+    expect(
+      screen.getByText(
+        "Votre médecin n'a pas laissé de consigne pour ce médicament. Demandez-lui avant de décider quoi que ce soit.",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it('une prise déjà prise n’affiche pas le bouton', () => {
+    row(withNote('taken', 'Consigne'));
+    expect(screen.queryByRole('button', { name: /note de mon médecin/ })).not.toBeInTheDocument();
+  });
+
+  it('la note n’est jamais reformulée : aucun texte médical n’est ajouté autour', async () => {
+    row(withNote('pending', 'Consigne X'));
+    await userEvent.click(screen.getByRole('button', { name: /note de mon médecin/ }));
+    const region = screen.getByRole('region', { name: 'Note de votre médecin' });
+    expect(region.textContent).toBe('Consigne X');
   });
 });
