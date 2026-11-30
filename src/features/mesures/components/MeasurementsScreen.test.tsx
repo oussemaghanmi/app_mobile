@@ -45,6 +45,14 @@ describe('<MeasurementsScreen />', () => {
     expect(screen.getByText(/ne remplace pas l'avis de votre médecin/)).toBeInTheDocument();
   });
 
+  it('propose d’ajouter un appareil (assistant)', async () => {
+    show();
+    expect(await screen.findByRole('link', { name: 'Ajouter un appareil' })).toHaveAttribute(
+      'href',
+      '/patient/devices/new',
+    );
+  });
+
   it('liste : type, valeur avec son unité TELLE QUE SAISIE, source ; tension en « 120/80 » ; type personnalisé par son libellé', async () => {
     vi.mocked(api.listMeasurements).mockResolvedValue([
       m({}),
