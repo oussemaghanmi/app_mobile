@@ -448,3 +448,8 @@ verify_jwt = true
 enabled = true
 # « Dites votre journée » (#196) : JWT vérifié par la passerelle puis par la fonction (auth.getUser).
 verify_jwt = true
+
+[functions.explain-treatment]
+enabled = true
+# « Mon traitement expliqué » (#200) : JWT vérifié par la passerelle puis par la fonction (auth.getUser).
+verify_jwt = true

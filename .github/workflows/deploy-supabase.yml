@@ -35,9 +35,9 @@ jobs:
       - run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
       - name: Migrations
         run: supabase db push
-      - name: Edge Functions (crohnbot, send-alert, process-checkins, zone-event, extract-day)
+      - name: Edge Functions (crohnbot, send-alert, process-checkins, zone-event, extract-day, explain-treatment)
         run: |
-          for fn in crohnbot send-alert process-checkins zone-event extract-day; do
+          for fn in crohnbot send-alert process-checkins zone-event extract-day explain-treatment; do
             if [ -d "supabase/functions/$fn" ]; then
               supabase functions deploy "$fn" --project-ref "$SUPABASE_PROJECT_REF"
             else

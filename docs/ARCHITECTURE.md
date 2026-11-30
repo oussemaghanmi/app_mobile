@@ -44,6 +44,7 @@ flowchart LR
 | PostgreSQL + RLS | Données + **contrôle d'accès** (rôle lu dans `profiles.role`, affectations dans `care_assignments`) | — |
 | Edge Function `crohnbot` | Vérifie le JWT, applique le quota, appelle l'API Anthropic | `ANTHROPIC_API_KEY` |
 | Edge Function `extract-day` | « Dites votre journée » (#196) : vérifie le JWT, applique son propre quota (20 par jour), retire les identifiants, demande une **proposition** de saisie au modèle et ne garde que ce que la phrase prouve ; n'enregistre rien | `ANTHROPIC_API_KEY` (partagée), `DAY_EXTRACTION_MODEL` (optionnel) |
+| Edge Function `explain-treatment` | « Mon traitement expliqué » (#200) : vérifie le JWT, retrouve la prescription de la personne (ou sa version) et la notice de l'époque, applique son propre quota (20 par jour), ne demande au modèle que des points **cités** dans les passages fournis et vérifie tout par code ; alerte, dose, oubli et arrêt : réponse fixe sans modèle ; n'enregistre rien | `ANTHROPIC_API_KEY` (partagée), `EXPLAIN_TREATMENT_MODEL` (optionnel) |
 
 ## 2. Modèle de données
 
