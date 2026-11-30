@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const calls: Array<[string, unknown[]]> = [];
 let result: { data: unknown; error: { message: string } | null } = { data: null, error: null };
 const chain: Record<string, unknown> = {};
-for (const m of ['select', 'insert', 'delete', 'eq', 'order', 'limit'])
+for (const m of ['select', 'insert', 'delete', 'eq', 'gte', 'order', 'limit'])
   chain[m] = (...a: unknown[]) => {
     calls.push([m, a]);
     return chain;
@@ -19,7 +19,14 @@ vi.mock('@/lib/supabase', () => ({
   },
 }));
 
-import { addMeasurement, deleteMeasurement, listMeasurements, listTypes } from './api';
+import {
+  SERIES_LIMIT,
+  addMeasurement,
+  deleteMeasurement,
+  listMeasurements,
+  listMeasurementsSince,
+  listTypes,
+} from './api';
 
 beforeEach(() => {
   calls.length = 0;
@@ -116,5 +123,54 @@ describe('mesures/api', () => {
     await deleteMeasurement('m1');
     expect(calls).toContainEqual(['delete', []]);
     expect(calls).toContainEqual(['eq', ['id', 'm1']]);
+  });
+
+  it('graphiques : mesures des 30 derniers jours de la personne, sans filtre de patient (le RLS limite aux siennes)', async () => {
+    result = {
+      data: [
+        {
+          id: 'm1',
+          kind: 'heart_rate',
+          value_1: '72',
+          value_2: null,
+          unit: 'bpm',
+          measured_at: '2026-11-29T10:00:00Z',
+          source: 'ble',
+        },
+      ],
+      error: null,
+    };
+    const before = Date.now();
+    const rows = await listMeasurementsSince(30);
+    expect(rows).toEqual([
+      {
+        id: 'm1',
+        kind: 'heart_rate',
+        value1: 72,
+        value2: null,
+        unit: 'bpm',
+        measuredAt: '2026-11-29T10:00:00Z',
+        source: 'ble',
+      },
+    ]);
+    expect(calls.map((c) => c[0])).toEqual(['from', 'select', 'gte', 'order', 'limit']);
+    expect(calls[0]).toEqual(['from', ['health_measurements']]);
+    const since = new Date(calls[2][1][1] as string).getTime();
+    expect(calls[2][1][0]).toBe('measured_at');
+    expect(Math.abs(since - (before - 30 * 86400_000))).toBeLessThan(5000);
+    expect(calls[3]).toEqual(['order', ['measured_at', { ascending: false }]]);
+    expect(calls[4]).toEqual(['limit', [SERIES_LIMIT]]);
+  });
+
+  it('graphiques d’un patient affecté : filtre explicite sur le patient', async () => {
+    result = { data: [], error: null };
+    await listMeasurementsSince(30, 'patient-1');
+    expect(calls.map((c) => c[0])).toEqual(['from', 'select', 'gte', 'eq', 'order', 'limit']);
+    expect(calls[3]).toEqual(['eq', ['patient_id', 'patient-1']]);
+  });
+
+  it('graphiques : une erreur de la base remonte', async () => {
+    result = { data: null, error: { message: 'boom' } };
+    await expect(listMeasurementsSince(30)).rejects.toThrow();
   });
 });

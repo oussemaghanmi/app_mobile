@@ -6,20 +6,10 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { MedicalNotice } from '@/components/ui/MedicalNotice';
 import { intlLocale } from '@/lib/format';
 import * as api from '../api';
-import { typeLabelKey } from '../entry';
+import { KNOWN_SOURCES, typeLabelKey } from '../entry';
 import { useMeasurements, useTypes } from '../hooks';
 import type { Measurement, MeasurementType } from '../types';
 import { MeasurementForm } from './MeasurementForm';
-
-const KNOWN_SOURCES = [
-  'manual',
-  'health_connect',
-  'health_kit',
-  'ble',
-  'screen_scan',
-  'file_import',
-  'cloud_vendor',
-];
 
 /**
  * Mes mesures de santé (#122) : saisie manuelle et liste. Les valeurs sont affichées avec l'unité saisie, sans conversion

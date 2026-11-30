@@ -213,6 +213,27 @@ vi.mock('@/features/suivi/habitHooks', () => ({
   ],
 }));
 vi.mock('@/features/mesures/api', () => ({
+  listMeasurementsSince: () =>
+    Promise.resolve([
+      {
+        id: 'h1',
+        kind: 'heart_rate',
+        value1: 72,
+        value2: null,
+        unit: 'bpm',
+        measuredAt: new Date(Date.now() - 86400_000).toISOString(),
+        source: 'manual',
+      },
+      {
+        id: 'h2',
+        kind: 'blood_pressure',
+        value1: 120,
+        value2: 80,
+        unit: 'mmHg',
+        measuredAt: new Date(Date.now() - 2 * 86400_000).toISOString(),
+        source: 'ble',
+      },
+    ]),
   listTypes: () =>
     Promise.resolve([
       { code: 'heart_rate', valueCount: 1, units: ['bpm'], label: null, custom: false },
