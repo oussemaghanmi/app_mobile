@@ -134,6 +134,8 @@ const toRow = (input: PrescriptionInput) => ({
   end_date: input.end_date || null,
   // La base refuse une note vide : pas de consigne = null. Le texte est envoyé tel quel (jamais reformulé).
   missed_dose_note: input.missed_dose_note.trim() || null,
+  // Lien du glossaire : seulement s'il est fourni ; la base aligne le nom et retire le lien si le nom change (0032).
+  ...(input.glossary_id !== undefined ? { glossary_id: input.glossary_id } : {}),
 });
 
 /** RLS : seul un médecin affecté peut prescrire, en son nom (`prescribed_by = auth.uid()`). */
@@ -161,4 +163,36 @@ export async function createNursingNote(patientId: string, nurseId: string, cont
       .from('nursing_notes')
       .insert({ patient_id: patientId, nurse_id: nurseId, content: content.trim() }),
   );
+}
+
+/** Une suggestion de nom de médicament (#211) : jamais de posologie ni de conseil, seulement des noms. */
+export interface MedicationSuggestion {
+  id: string;
+  latinName: string;
+  activeIngredient: string | null;
+  validated: boolean;
+}
+
+/**
+ * Noms qui commencent par `prefix`, les plus utilisés d'abord (le tri est fait par la base : d'abord ceux que ce médecin
+ * a le plus prescrits, puis l'usage global). Réservé aux médecins (la base refuse les autres).
+ */
+export async function suggestMedications(prefix: string, max = 8): Promise<MedicationSuggestion[]> {
+  const rows = unwrap(await supabase.rpc('suggest_medications', { p_prefix: prefix, p_max: max })) ?? [];
+  return rows.map((r) => ({
+    id: r.id,
+    latinName: r.latin_name,
+    activeIngredient: r.active_ingredient,
+    validated: r.validated,
+  }));
+}
+
+/**
+ * Enregistre un nom absent de la liste comme CANDIDAT visible de ce seul médecin, à valider ensuite par l'équipe ; renvoie
+ * l'identifiant de la ligne (un nom déjà validé ou déjà proposé par lui renvoie sa ligne). Refuse un nom invalide.
+ */
+export async function proposeMedication(name: string): Promise<string> {
+  const id = unwrap(await supabase.rpc('propose_medication', { p_name: name }));
+  if (!id) throw new Error('propose_medication : aucun identifiant renvoyé');
+  return id;
 }

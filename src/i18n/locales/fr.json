@@ -139,7 +139,12 @@
       "missedNote": "Que faire si le patient oublie une prise ? (note visible par le patient)",
       "missedNoteHelp": "Facultatif. Le patient la lit telle quelle : l'application ne la modifie, ne la traduit ni ne la résume. Sans note, le patient est invité à vous demander.",
       "missedNoteCount": "{{used}} / {{max}} caractères",
-      "missedNoteShown": "Note si prise oubliée"
+      "missedNoteShown": "Note si prise oubliée",
+      "suggestCount": "Suggestions disponibles : {{count}}",
+      "suggestNone": "Aucune suggestion : vous pouvez écrire le nom librement.",
+      "suggestUnvalidated": "Non validé",
+      "suggestWillPropose": "Ce nom sera proposé à l'équipe pour validation.",
+      "suggestListLabel": "Suggestions de médicaments"
     },
     "notes": {
       "empty": "Aucune observation pour le moment.",

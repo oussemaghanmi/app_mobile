@@ -386,6 +386,13 @@ vi.mock('@/features/professional/api', () => ({
   createPrescription: vi.fn(),
   updatePrescription: vi.fn(),
   createNursingNote: vi.fn(),
+  proposeMedication: vi.fn(() => Promise.resolve('cand-1')),
+  suggestMedications: vi.fn(() =>
+    Promise.resolve([
+      { id: 'g1', latinName: 'Exemplium', activeIngredient: 'exempline', validated: true },
+      { id: 'g2', latinName: 'Exemplar', activeIngredient: null, validated: false },
+    ]),
+  ),
 }));
 
 const inRouter = (ui: ReactNode, path = '/', route = '/'): RenderResult =>
@@ -559,6 +566,19 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
     expect(screen.getByLabelText(/Que faire si le patient oublie une prise/)).toHaveValue(
       'Appeler le cabinet.',
     );
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Fiche patient (médecin) : champ « Médicament » avec la liste de suggestions ouverte', async () => {
+    session.role = 'doctor';
+    const { container } = inRouter(<PatientRecord />, '/doctor/patients/:id', '/doctor/patients/p1');
+    await screen.findByRole('heading', { level: 1 });
+    await userEvent.click(screen.getByRole('button', { name: 'Modifier' }));
+    const box = screen.getByRole('combobox', { name: 'Médicament' });
+    await userEvent.type(box, 'ex');
+    await screen.findByRole('option', { name: /Exemplium/ }, { timeout: 3000 });
+    await userEvent.keyboard('{ArrowDown}');
+    expect(box).toHaveAttribute('aria-expanded', 'true');
     expect(await seriousViolations(container)).toEqual([]);
   });
 });

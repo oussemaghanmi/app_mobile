@@ -139,7 +139,12 @@
       "missedNote": "What to do if the patient forgets a dose? (note visible to the patient)",
       "missedNoteHelp": "Optional. The patient reads it as written: the app does not edit, translate or summarize it. With no note, the patient is invited to ask you.",
       "missedNoteCount": "{{used}} / {{max}} characters",
-      "missedNoteShown": "Note if a dose is forgotten"
+      "missedNoteShown": "Note if a dose is forgotten",
+      "suggestCount": "Suggestions available: {{count}}",
+      "suggestNone": "No suggestion: you can write the name freely.",
+      "suggestUnvalidated": "Not validated",
+      "suggestWillPropose": "This name will be proposed to the team for validation.",
+      "suggestListLabel": "Medicine suggestions"
     },
     "notes": {
       "empty": "No observations yet.",
