@@ -132,6 +132,14 @@ Deno.serve(async (req) => {
     });
     doc = (data?.[0] as Record<string, unknown> | undefined) ?? null;
     if (doc) {
+      // Qui a validé ce document et quand : affiché avec la réponse (document_for ne le renvoie pas).
+      const meta = await supabase
+        .from('drug_documents')
+        .select('validated_by, validated_at')
+        .eq('id', doc.document_id as string)
+        .limit(1);
+      const m = meta.data?.[0] as { validated_by?: string | null; validated_at?: string | null } | undefined;
+      doc = { ...doc, validated_by: m?.validated_by ?? null, validated_at: m?.validated_at ?? null };
       const res = await supabase
         .from('drug_document_passages')
         .select('id, seq, section, body')
@@ -224,6 +232,8 @@ Deno.serve(async (req) => {
         is_exact: doc.is_exact,
         source: doc.source,
         source_url: doc.source_url ?? null,
+        validated_by: doc.validated_by ?? null,
+        validated_at: doc.validated_at ?? null,
       },
       remaining,
     });
