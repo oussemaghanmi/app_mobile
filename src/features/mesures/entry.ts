@@ -87,3 +87,14 @@ export function toLocalInput(d: Date): string {
   const p = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
 }
+
+/** Sources de mesure connues de l'interface (clés `measures.sources.*`) ; une autre source s'affiche telle quelle. */
+export const KNOWN_SOURCES = [
+  'manual',
+  'health_connect',
+  'health_kit',
+  'ble',
+  'screen_scan',
+  'file_import',
+  'cloud_vendor',
+];

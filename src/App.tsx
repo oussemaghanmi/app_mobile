@@ -4,6 +4,7 @@ import { useRecoveryDeepLink } from '@/features/auth/useRecoveryDeepLink';
 import { usePushBootstrap } from '@/features/alertes/usePushBootstrap';
 import { useZoneMonitorBootstrap } from '@/features/surveillance/useZoneMonitorBootstrap';
 import { useFollowUpActions } from '@/features/rappels/hooks';
+import { useHealthImportBootstrap } from '@/features/mesures/useHealthImportBootstrap';
 import { useCheckinActions } from '@/features/verification/useCheckinActions';
 import { useTranslation } from 'react-i18next';
 import { RequireRole } from '@/features/auth/components/RequireRole';
@@ -80,6 +81,8 @@ export default function App() {
   useCheckinActions();
   // Réponse au suivi « Avez-vous pris… ? » depuis la notification (#204).
   useFollowUpActions();
+  // Import Health Connect à l'ouverture, si la personne l'a activé (#124).
+  useHealthImportBootstrap();
   return (
     <Suspense fallback={<ScreenFallback />}>
       <Routes>

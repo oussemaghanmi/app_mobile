@@ -4,6 +4,7 @@
 import { supabase } from '@/lib/supabase';
 import { unwrap } from '@/lib/errors';
 import type { Measurement, MeasurementType, NewMeasurement } from './types';
+import type { HealthSource, ImportRow } from './healthImport';
 
 export async function listTypes(): Promise<MeasurementType[]> {
   const rows = unwrap(
@@ -21,23 +22,51 @@ export async function listTypes(): Promise<MeasurementType[]> {
   }));
 }
 
+type Row = {
+  id: string;
+  kind: string;
+  value_1: number | string;
+  value_2: number | string | null;
+  unit: string;
+  measured_at: string;
+  source: string;
+};
+const toMeasurement = (r: Row): Measurement => ({
+  id: r.id,
+  kind: r.kind,
+  value1: Number(r.value_1),
+  value2: r.value_2 === null ? null : Number(r.value_2),
+  unit: r.unit,
+  measuredAt: r.measured_at,
+  source: r.source,
+});
+const COLUMNS = 'id, kind, value_1, value_2, unit, measured_at, source';
+
 export async function listMeasurements(limit = 50): Promise<Measurement[]> {
   const rows = unwrap(
     await supabase
       .from('health_measurements')
-      .select('id, kind, value_1, value_2, unit, measured_at, source')
+      .select(COLUMNS)
       .order('measured_at', { ascending: false })
       .limit(limit),
   );
-  return (rows ?? []).map((r) => ({
-    id: r.id,
-    kind: r.kind,
-    value1: Number(r.value_1),
-    value2: r.value_2 === null ? null : Number(r.value_2),
-    unit: r.unit,
-    measuredAt: r.measured_at,
-    source: r.source,
-  }));
+  return (rows ?? []).map(toMeasurement);
+}
+
+/** Taille maximale d'une réponse : au-delà, les plus anciennes mesures de la période sont laissées de côté. */
+export const SERIES_LIMIT = 1000;
+
+/**
+ * Mesures des `days` derniers jours pour les graphiques (#123). Sans `patientId` : celles de la personne connectée (le
+ * RLS limite déjà aux siennes). Avec `patientId` : celles d'un patient AFFECTÉ, lecture seule (policy hm_select) ; le
+ * filtre explicite évite de mélanger d'autres patients si le RLS change.
+ */
+export async function listMeasurementsSince(days: number, patientId?: string): Promise<Measurement[]> {
+  const since = new Date(Date.now() - days * 86400_000).toISOString();
+  let query = supabase.from('health_measurements').select(COLUMNS).gte('measured_at', since);
+  if (patientId) query = query.eq('patient_id', patientId);
+  const rows = unwrap(await query.order('measured_at', { ascending: false }).limit(SERIES_LIMIT));
+  return (rows ?? []).map(toMeasurement);
 }
 
 export async function addMeasurement(m: NewMeasurement): Promise<void> {
@@ -55,4 +84,25 @@ export async function addMeasurement(m: NewMeasurement): Promise<void> {
 
 export async function deleteMeasurement(id: string): Promise<void> {
   unwrap(await supabase.from('health_measurements').delete().eq('id', id));
+}
+
+/** Références déjà enregistrées pour une source depuis une date (dédoublonnage de l'import, #124). */
+export async function existingRefs(source: HealthSource, since: Date): Promise<Set<string>> {
+  const rows = unwrap(
+    await supabase
+      .from('health_measurements')
+      .select('source_ref')
+      .eq('source', source)
+      .gte('measured_at', since.toISOString())
+      .not('source_ref', 'is', null),
+  );
+  return new Set((rows ?? []).map((r) => r.source_ref as string));
+}
+
+/** Enregistre les mesures importées (déjà converties et dédoublonnées) ; le patient est posé par la base. */
+export async function importRows(rows: ImportRow[]): Promise<number> {
+  for (let i = 0; i < rows.length; i += 200) {
+    unwrap(await supabase.from('health_measurements').insert(rows.slice(i, i + 200)));
+  }
+  return rows.length;
 }

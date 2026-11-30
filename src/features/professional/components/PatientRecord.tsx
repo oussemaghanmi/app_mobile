@@ -17,6 +17,7 @@ import { NursingNotesSection } from './NursingNotesSection';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { LendDeviceSection } from '@/features/appareils/components/LendDeviceSection';
 import { ProposeZoneSection } from '@/features/zones/components/ProposeZoneSection';
+import { MeasurementChartsSection } from '@/features/mesures/components/MeasurementCharts';
 
 /**
  * Fiche patient (médecin / infirmier affecté) : identité, humeur 30 jours, symptômes, observance,
@@ -76,6 +77,8 @@ export default function PatientRecord() {
       <section className="card">
         <AsyncView state={record.moods}>{(moods) => <MoodChart moods={moods} />}</AsyncView>
       </section>
+
+      <MeasurementChartsSection patientId={id} />
 
       <section className="card" aria-labelledby="symptoms-title">
         <h2 id="symptoms-title" className="text-lg">

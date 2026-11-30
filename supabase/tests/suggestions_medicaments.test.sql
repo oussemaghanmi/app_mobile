@@ -1,4 +1,4 @@
--- Suggestions de médicaments pour le médecin (0032, #211) : préfixe sans casse ni accents, tri (usage du médecin, usage
+-- Suggestions de médicaments pour le médecin (0033, #211) : préfixe sans casse ni accents, tri (usage du médecin, usage
 -- global, alphabétique), candidats visibles de leur seul auteur, lien explicite prescription → glossaire, limites.
 -- Tous les noms de médicaments ci-dessous sont INVENTÉS (démonstration).
 begin;
