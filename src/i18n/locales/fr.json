@@ -507,7 +507,17 @@
     "followUpSetting": "Me redemander si je n'ai pas coché ma prise",
     "followUpDelay": "Me redemander après",
     "followUpMinutes": "{{count}} minutes",
-    "followUpNote": "Une seconde notification demande « Avez-vous pris… ? » si la prise n'est pas cochée ; l'heure prescrite ne change pas. Réglage gardé sur ce téléphone seulement."
+    "followUpNote": "Une seconde notification demande « Avez-vous pris… ? » si la prise n'est pas cochée ; l'heure prescrite ne change pas. Réglage gardé sur ce téléphone seulement.",
+    "adaptiveSetting": "Adapter à ma routine",
+    "adaptiveLabel": "calcul automatique",
+    "adaptiveUses": "Utilisé : seulement les heures auxquelles vous cochez vos prises, sur ce téléphone. Rien d'autre, et rien n'est envoyé.",
+    "adaptiveChanges": "Ce que ça change : seulement le délai du second rappel. L'heure prescrite ne change jamais.",
+    "adaptiveLimit": "L'application apprend quand vous avez l'habitude de cocher, pas quand vous prenez le médicament. Essai : l'effet sur les prises n'est pas démontré.",
+    "adaptiveWhy": "Pourquoi ce délai ?",
+    "adaptiveNoData": "Pas encore de prises cochées ces 28 derniers jours : le délai choisi s'applique.",
+    "adaptiveSlot": "vous cochez en général {{median}} min après l'heure ({{count}} prises retenues) ; second rappel après {{delay}} min.",
+    "adaptiveColdStart": "pas encore assez de prises cochées ({{count}}) ; délai choisi : {{delay}} min.",
+    "adaptiveStats": "Ces 28 derniers jours : {{sent}} second(s) rappel(s) envoyé(s), dont {{checked}} suivi(s) d'un cochage dans les 30 minutes."
   },
   "bot": {
     "title": "CrohnBot",
