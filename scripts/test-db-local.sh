@@ -15,7 +15,8 @@ as_pg() { if [ "$(id -u)" = 0 ]; then runuser -u postgres -- "$@"; else "$@"; fi
 cleanup() { as_pg "$PGBIN/pg_ctl" -D "$WORK/data" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$WORK"; }
 trap cleanup EXIT
 
-as_pg "$PGBIN/initdb" -D "$WORK/data" -A trust -U postgres >/dev/null
+# UTF8 comme Supabase : en SQL_ASCII, les fonctions de texte (translate, lower) traitent les accents octet par octet.
+as_pg "$PGBIN/initdb" -D "$WORK/data" -A trust -U postgres -E UTF8 --locale=C.UTF-8 >/dev/null
 as_pg "$PGBIN/pg_ctl" -D "$WORK/data" -o "-p $PORT -k $WORK -c listen_addresses=''" -l "$WORK/pg.log" -w start >/dev/null
 
 export PGHOST="$WORK" PGPORT="$PORT" PGUSER=postgres PGDATABASE=postgres
