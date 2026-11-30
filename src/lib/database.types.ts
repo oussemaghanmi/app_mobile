@@ -557,6 +557,7 @@ export type Database = {
           source: string;
           source_url: string | null;
           status: string;
+          usage_count: number;
           validated_at: string | null;
           validated_by: string | null;
         };
@@ -574,6 +575,7 @@ export type Database = {
           source: string;
           source_url?: string | null;
           status?: string;
+          usage_count?: number;
           validated_at?: string | null;
           validated_by?: string | null;
         };
@@ -591,6 +593,7 @@ export type Database = {
           source?: string;
           source_url?: string | null;
           status?: string;
+          usage_count?: number;
           validated_at?: string | null;
           validated_by?: string | null;
         };
@@ -1057,6 +1060,7 @@ export type Database = {
           changed_by: string | null;
           dosage: string;
           end_date: string | null;
+          glossary_id: string | null;
           id: string;
           medication: string;
           missed_dose_note: string | null;
@@ -1073,6 +1077,7 @@ export type Database = {
           changed_by?: string | null;
           dosage: string;
           end_date?: string | null;
+          glossary_id?: string | null;
           id?: string;
           medication: string;
           missed_dose_note?: string | null;
@@ -1089,6 +1094,7 @@ export type Database = {
           changed_by?: string | null;
           dosage?: string;
           end_date?: string | null;
+          glossary_id?: string | null;
           id?: string;
           medication?: string;
           missed_dose_note?: string | null;
@@ -1106,6 +1112,13 @@ export type Database = {
             columns: ['changed_by'];
             isOneToOne: false;
             referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'prescription_versions_glossary_id_fkey';
+            columns: ['glossary_id'];
+            isOneToOne: false;
+            referencedRelation: 'drug_glossary';
             referencedColumns: ['id'];
           },
           {
@@ -1130,6 +1143,7 @@ export type Database = {
           created_at: string;
           dosage: string;
           end_date: string | null;
+          glossary_id: string | null;
           id: string;
           medication: string;
           missed_dose_note: string | null;
@@ -1144,6 +1158,7 @@ export type Database = {
           created_at?: string;
           dosage: string;
           end_date?: string | null;
+          glossary_id?: string | null;
           id?: string;
           medication: string;
           missed_dose_note?: string | null;
@@ -1157,6 +1172,7 @@ export type Database = {
           created_at?: string;
           dosage?: string;
           end_date?: string | null;
+          glossary_id?: string | null;
           id?: string;
           medication?: string;
           missed_dose_note?: string | null;
@@ -1166,6 +1182,13 @@ export type Database = {
           times_of_day?: string[];
         };
         Relationships: [
+          {
+            foreignKeyName: 'prescriptions_glossary_id_fkey';
+            columns: ['glossary_id'];
+            isOneToOne: false;
+            referencedRelation: 'drug_glossary';
+            referencedColumns: ['id'];
+          },
           {
             foreignKeyName: 'prescriptions_patient_id_fkey';
             columns: ['patient_id'];
@@ -1799,6 +1822,8 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: { checkin_id: string; event_id: string; patient_id: string }[];
       };
+      propose_medication: { Args: { p_name: string }; Returns: string };
+      purge_stale_drug_candidates: { Args: { p_age?: unknown }; Returns: number };
       record_alert_dispatch: { Args: { p_event: string; p_recipients: number }; Returns: undefined };
       redeem_device_enrollment: { Args: { p_token: string }; Returns: string };
       register_device_token: { Args: { p_platform: string; p_token: string }; Returns: undefined };
@@ -1809,6 +1834,18 @@ export type Database = {
       start_checkin: {
         Args: Record<PropertyKey, never>;
         Returns: Database['public']['Tables']['pending_checkins']['Row'];
+      };
+      suggest_medications: {
+        Args: { p_max?: number; p_prefix: string };
+        Returns: {
+          active_ingredient: string;
+          french_name: string;
+          global_usage: number;
+          id: string;
+          latin_name: string;
+          my_usage: number;
+          validated: boolean;
+        }[];
       };
       zone_transition: {
         Args: { p_key: string; p_kind: string; p_zone: string };
