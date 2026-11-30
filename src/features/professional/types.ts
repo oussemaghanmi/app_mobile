@@ -45,4 +45,6 @@ export interface PrescriptionInput {
   end_date: string;
   /** Consigne du médecin si le patient oublie une prise (facultative, 500 caractères) ; vide = aucune. */
   missed_dose_note: string;
+  /** Ligne du glossaire choisie dans les suggestions (#211, #212) ; null = nom libre. Absent = ne pas toucher au lien. */
+  glossary_id?: string | null;
 }

@@ -35,6 +35,8 @@ const Settings = lazy(() => import('@/features/settings/components/Settings'));
 const ExperimentsScreen = lazy(() => import('@/features/miniexperiences/components/ExperimentsScreen'));
 const ExperimentDetail = lazy(() => import('@/features/miniexperiences/components/ExperimentDetail'));
 const MeasurementsScreen = lazy(() => import('@/features/mesures/components/MeasurementsScreen'));
+const TreatmentsScreen = lazy(() => import('@/features/traitement/components/TreatmentsScreen'));
+const TreatmentDetail = lazy(() => import('@/features/traitement/components/TreatmentDetail'));
 const CircleScreen = lazy(() => import('@/features/cercle/components/CircleScreen'));
 const ZonesScreen = lazy(() => import('@/features/zones/components/ZonesScreen'));
 const ZoneProposalScreen = lazy(() => import('@/features/zones/components/ZoneProposalScreen'));
@@ -105,6 +107,8 @@ export default function App() {
             <Route path="experiments" element={<ExperimentsScreen />} />
             <Route path="experiments/:id" element={<ExperimentDetail />} />
             <Route path="measurements" element={<MeasurementsScreen />} />
+            <Route path="treatments" element={<TreatmentsScreen />} />
+            <Route path="treatments/:id" element={<TreatmentDetail />} />
             <Route path="sos" element={<SosScreen />} />
             <Route path="checkin" element={<CheckinScreen />} />
             <Route path="devices/new" element={<AddDeviceWizard />} />
