@@ -36,6 +36,9 @@ Première version utilisable (procédure de publication : `docs/MISE-EN-PRODUCTI
 ### Soignants
 - **Fiche patient** pour le médecin et l'infirmier, limitée aux patients affectés.
 - **Prescriptions** créées et modifiées par le médecin ; **observations infirmières**.
+- **Suggestions de médicaments** pour le médecin (base seulement, écran #212) : noms du glossaire validé qui commencent
+  par les lettres tapées, les plus prescrits par ce médecin puis par tous d'abord ; un nom nouveau devient un candidat
+  visible de son seul auteur jusqu'à validation ; lien explicite prescription → glossaire (#211, ADR-0024).
 - Administration des rôles et des affectations, et modération de la communauté (contenus signalés :
   lister, remettre en ligne, supprimer), par fonctions réservées à `service_role` (`docs/ADMIN.md`).
 - Départ d'un soignant qui a écrit dans des dossiers : l'administration lui retire ses accès, le dossier des

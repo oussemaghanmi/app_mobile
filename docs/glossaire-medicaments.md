@@ -54,13 +54,16 @@ update public.drug_glossary set replaced_by = '<id de la nouvelle ligne>' where 
 Pour retirer un nom : `update public.drug_glossary set status = 'rejected' where id = '<id>';`.
 
 ## Valider ou rejeter un candidat d'un médecin
-Les candidats arrivent avec la fonction de #211. Pour en valider un (contenu relu) :
+Un médecin crée un candidat en écrivant un nom absent du glossaire (`propose_medication()`, #211, ADR-0024) ; il est
+visible de lui seul, 50 en attente au plus par médecin. Pour en valider un (contenu relu) :
 ```sql
 update public.drug_glossary
    set status = 'validated', validated_by = '<nom de la personne qui a validé>', validated_at = now()
  where id = '<id du candidat>' and status = 'candidate';
 ```
-Pour le rejeter : `... set status = 'rejected' ...`. Une faute de frappe se règle en rejetant le candidat.
+Pour le rejeter : `... set status = 'rejected' ...`. Une faute de frappe se règle en rejetant le candidat (les
+prescriptions qui le citent gardent leur lien). Candidats de plus de 180 jours qu'aucune prescription ne cite (valeur à
+valider) : `select public.purge_stale_drug_candidates();` (service_role ou SQL Editor).
 
 ## Ce que voient les personnes
 Les lignes `validated` (toutes les personnes connectées) ; un médecin voit en plus **ses** candidats. Personne ne peut

@@ -215,7 +215,7 @@ Notations : **soi** = `patient_id = auth.uid()` (ou `id`/`author_id`/`user_id = 
 | | médecin / infirmier | soi + patients affectés | ✗ | soi (sans `role`) | ✗ |
 | `care_assignments` | tous | lignes où l'on est patient ou soignant | ✗ (admin) | ✗ | ✗ |
 | `prescriptions` | patient | soi | ✗ | ✗ | ✗ |
-| | médecin | affecté | `my_role()='doctor'` ∧ affecté ∧ `prescribed_by=auth.uid()` | `my_role()='doctor'` ∧ affecté ; colonnes `medication, dosage, times_of_day, start_date, end_date, active` (0011) et `missed_dose_note` (0027, consigne « si prise oubliée », 500 caractères, affichée telle quelle) | ✗ (on désactive : `active=false`) |
+| | médecin | affecté | `my_role()='doctor'` ∧ affecté ∧ `prescribed_by=auth.uid()` | `my_role()='doctor'` ∧ affecté ; colonnes `medication, dosage, times_of_day, start_date, end_date, active` (0011) et `missed_dose_note` (0027, consigne « si prise oubliée », 500 caractères, affichée telle quelle), `glossary_id` (0032, ligne validée ou son propre candidat ; nom aligné sur le glossaire) | ✗ (on désactive : `active=false`) |
 | | infirmier | affecté | ✗ | ✗ | ✗ |
 | `prescription_versions` (0029) | patient | les anciennes valeurs de ses prescriptions | ✗ (déclencheur seulement) | ✗ | ✗ (supprimée avec le compte) |
 | | médecin / infirmier | affecté | ✗ | ✗ | ✗ |
@@ -266,7 +266,13 @@ Notations : **soi** = `patient_id = auth.uid()` (ou `id`/`author_id`/`user_id = 
 | `monitoring_keys` (0026) | patient | la sienne (empreinte seulement) | ✗ (via `create_monitoring_key()`) | ✗ | la sienne |
 | `drug_documents`, `drug_document_passages` (0028) | connecté | documents publiés (validés ou remplacés), jamais les brouillons | ✗ (service_role, `ingest_drug_document()`) | ✗ (publiés immuables, sauf validé → remplacé) | ✗ |
 | `medication_aliases` (0028) | connecté | tout | ✗ (service_role, après validation soignante) | ✗ | ✗ |
-| `drug_glossary` (0030) | toute personne connectée | les lignes validées ; un médecin lit aussi ses candidats | ✗ (import et candidats par l'administration ou la fonction de #211) | ✗ (une ligne validée ne change pas sur place) | ✗ |
+| `drug_glossary` (0030) | toute personne connectée | les lignes validées ; un médecin lit aussi ses candidats | ✗ (import par l'administration ; candidats du médecin via `propose_medication()`, 0032) | ✗ (une ligne validée ne change pas sur place, sauf son compteur `usage_count`) | ✗ (candidats anciens non cités : `purge_stale_drug_candidates()`, service_role) |
+
+**Suggestions de médicaments (#211, ADR-0024)** : `suggest_medications(prefix, max)` (médecins seulement) propose les
+lignes validées du glossaire et les candidats du médecin dont le nom commence par les lettres tapées (sans casse ni
+accents). Tri : usage par ce médecin, puis `usage_count` global, puis ordre alphabétique. `propose_medication(name)`
+crée un candidat visible de son seul auteur (50 en attente au plus). Le lien `prescriptions.glossary_id` est explicite ;
+les anciennes prescriptions restent à `null`. Testé dans `suggestions_medicaments.test.sql`.
 
 **Cercle de soins (ADR-0015)** : un proche est une **relation**, pas un rôle. Le patient crée un code à usage unique
 (`create_circle_invitation()`, 10 caractères, 72 heures, 10 en attente au plus) qu'il transmet lui-même ; le proche
