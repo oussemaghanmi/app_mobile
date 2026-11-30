@@ -43,6 +43,7 @@ flowchart LR
 | Supabase Auth | Comptes, sessions, JWT (`sub` = id du profil) | — |
 | PostgreSQL + RLS | Données + **contrôle d'accès** (rôle lu dans `profiles.role`, affectations dans `care_assignments`) | — |
 | Edge Function `crohnbot` | Vérifie le JWT, applique le quota, appelle l'API Anthropic | `ANTHROPIC_API_KEY` |
+| Edge Function `extract-day` | « Dites votre journée » (#196) : vérifie le JWT, applique son propre quota (20 par jour), retire les identifiants, demande une **proposition** de saisie au modèle et ne garde que ce que la phrase prouve ; n'enregistre rien | `ANTHROPIC_API_KEY` (partagée), `DAY_EXTRACTION_MODEL` (optionnel) |
 
 ## 2. Modèle de données
 
@@ -214,7 +215,7 @@ Notations : **soi** = `patient_id = auth.uid()` (ou `id`/`author_id`/`user_id = 
 | | médecin / infirmier | soi + patients affectés | ✗ | soi (sans `role`) | ✗ |
 | `care_assignments` | tous | lignes où l'on est patient ou soignant | ✗ (admin) | ✗ | ✗ |
 | `prescriptions` | patient | soi | ✗ | ✗ | ✗ |
-| | médecin | affecté | `my_role()='doctor'` ∧ affecté ∧ `prescribed_by=auth.uid()` | `my_role()='doctor'` ∧ affecté ; colonnes `medication, dosage, times_of_day, start_date, end_date, active` (0011) et `missed_dose_note` (0027, consigne « si prise oubliée », 500 caractères, affichée telle quelle), `glossary_id` (0031, ligne validée ou son propre candidat ; nom aligné sur le glossaire) | ✗ (on désactive : `active=false`) |
+| | médecin | affecté | `my_role()='doctor'` ∧ affecté ∧ `prescribed_by=auth.uid()` | `my_role()='doctor'` ∧ affecté ; colonnes `medication, dosage, times_of_day, start_date, end_date, active` (0011) et `missed_dose_note` (0027, consigne « si prise oubliée », 500 caractères, affichée telle quelle), `glossary_id` (0032, ligne validée ou son propre candidat ; nom aligné sur le glossaire) | ✗ (on désactive : `active=false`) |
 | | infirmier | affecté | ✗ | ✗ | ✗ |
 | `prescription_versions` (0029) | patient | les anciennes valeurs de ses prescriptions | ✗ (déclencheur seulement) | ✗ | ✗ (supprimée avec le compte) |
 | | médecin / infirmier | affecté | ✗ | ✗ | ✗ |
@@ -265,7 +266,7 @@ Notations : **soi** = `patient_id = auth.uid()` (ou `id`/`author_id`/`user_id = 
 | `monitoring_keys` (0026) | patient | la sienne (empreinte seulement) | ✗ (via `create_monitoring_key()`) | ✗ | la sienne |
 | `drug_documents`, `drug_document_passages` (0028) | connecté | documents publiés (validés ou remplacés), jamais les brouillons | ✗ (service_role, `ingest_drug_document()`) | ✗ (publiés immuables, sauf validé → remplacé) | ✗ |
 | `medication_aliases` (0028) | connecté | tout | ✗ (service_role, après validation soignante) | ✗ | ✗ |
-| `drug_glossary` (0030) | toute personne connectée | les lignes validées ; un médecin lit aussi ses candidats | ✗ (import par l'administration ; candidats du médecin via `propose_medication()`, 0031) | ✗ (une ligne validée ne change pas sur place, sauf son compteur `usage_count`) | ✗ (candidats anciens non cités : `purge_stale_drug_candidates()`, service_role) |
+| `drug_glossary` (0030) | toute personne connectée | les lignes validées ; un médecin lit aussi ses candidats | ✗ (import par l'administration ; candidats du médecin via `propose_medication()`, 0032) | ✗ (une ligne validée ne change pas sur place, sauf son compteur `usage_count`) | ✗ (candidats anciens non cités : `purge_stale_drug_candidates()`, service_role) |
 
 **Suggestions de médicaments (#211, ADR-0024)** : `suggest_medications(prefix, max)` (médecins seulement) propose les
 lignes validées du glossaire et les candidats du médecin dont le nom commence par les lettres tapées (sans casse ni

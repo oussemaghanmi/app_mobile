@@ -665,6 +665,67 @@
       "unsupported": "Ce modèle n'est pas encore pris en charge : saisissez vos mesures à la main ou photographiez l'écran de l'appareil.",
       "url": "Ce code contient une adresse ({{url}}). Elle n'est pas ouverte automatiquement.",
       "unknown": "Ce code n'est pas reconnu."
+    },
+    "wizard": {
+      "title": "Ajouter un appareil",
+      "subtitle": "Choisissez comment votre appareil donne ses mesures",
+      "link": "Ajouter un appareil",
+      "question": "Comment votre appareil donne-t-il ses mesures ?",
+      "ways": {
+        "bluetooth": {
+          "title": "Appareil avec Bluetooth",
+          "text": "Il se connecte au téléphone sans fil."
+        },
+        "screen": {
+          "title": "Appareil avec écran seulement",
+          "text": "Vous photographiez l'écran et vous confirmez la valeur."
+        },
+        "file": {
+          "title": "Fichier exporté de l'appareil",
+          "text": "Vous importez le fichier d'export de l'appareil."
+        },
+        "qr": {
+          "title": "J'ai un code QR",
+          "text": "Un code donné par votre soignant ou sur l'emballage."
+        },
+        "manual": {
+          "title": "Je saisis à la main",
+          "text": "Vous recopiez la valeur lue sur l'appareil."
+        }
+      },
+      "soon": "Bientôt disponible",
+      "soonTitle": "Pas encore disponible",
+      "soonText": "Ce moyen n'est pas encore disponible dans l'application. En attendant, vous pouvez saisir vos mesures à la main.",
+      "useManual": "Saisir à la main",
+      "back": "Retour",
+      "webNote": "Dans la version web, vous pouvez saisir vos mesures à la main, utiliser un code ou, plus tard, importer un fichier. Le Bluetooth et la photo de l'écran demandent l'application sur le téléphone.",
+      "manualTitle": "Votre appareil",
+      "nameLabel": "Nom de l'appareil",
+      "namePlaceholder": "Ex. Tensiomètre du salon",
+      "customToggle": "Mon appareil mesure autre chose",
+      "customHelp": "Créez un type de mesure : un nom et une unité. Il sera proposé quand vous saisirez une mesure.",
+      "customName": "Nom du type de mesure",
+      "customUnit": "Unité",
+      "save": "Ajouter l'appareil",
+      "errors": {
+        "nameRequired": "Donnez un nom à l'appareil.",
+        "nameTooLong": "Le nom est trop long (80 caractères au plus).",
+        "typeNameRequired": "Donnez un nom au type de mesure.",
+        "typeNameTooLong": "Le nom du type est trop long (80 caractères au plus).",
+        "unitRequired": "Indiquez l'unité.",
+        "unitTooLong": "L'unité est trop longue (20 caractères au plus).",
+        "saveFailed": "L'appareil n'a pas pu être ajouté. Réessayez."
+      },
+      "doneTitle": "Appareil ajouté",
+      "doneText": "« {{name}} » est dans votre liste d'appareils.",
+      "typeCreated": "Type de mesure « {{name}} » créé.",
+      "typeFailed": "L'appareil est ajouté, mais le type de mesure n'a pas pu être créé. Vous pourrez le recréer plus tard.",
+      "enter": "Saisir une mesure",
+      "helpToggle": "Je ne sais pas comment connecter mon appareil",
+      "helpTitle": "Comment choisir ?",
+      "help1": "Regardez votre appareil : s'il porte le symbole Bluetooth ou s'il en parle dans sa notice, choisissez « Appareil avec Bluetooth ».",
+      "help2": "S'il a seulement un écran qui affiche les chiffres, choisissez « Appareil avec écran seulement ».",
+      "help3": "Dans le doute, choisissez « Je saisis à la main » : vous recopiez le chiffre affiché. Votre soignant ou votre pharmacien peut aussi vous aider."
     }
   },
   "reliability": {
@@ -868,5 +929,89 @@
     "deleteLabel": "Supprimer la mesure {{type}} du {{date}}",
     "deleteTitle": "Supprimer cette mesure ?",
     "deleteText": "Cette mesure sera supprimée définitivement."
+  },
+  "habit": {
+    "title": "Vos 5 derniers jours",
+    "intro": "Vos 5 derniers jours diffèrent de vos 28 jours précédents pour :",
+    "higher": "au-dessus de votre habitude",
+    "lower": "en dessous de votre habitude",
+    "line": "{{variable}} : {{direction}}",
+    "badge": "Calcul automatique",
+    "note": "C'est un simple calcul sur vos propres saisies, pas un avis médical. Si cela vous inquiète, parlez-en à votre médecin ou à votre infirmier.",
+    "why": "Pourquoi je vois ça ?",
+    "whyTitle": "Pourquoi je vois ça ?",
+    "whyData": "Données utilisées : vos saisies de douleur, de selles et d'humeur, et vos prises de médicaments. Le calcul se fait dans votre espace sécurisé : vos données ne sont envoyées à aucun service d'intelligence artificielle, et votre journal privé n'est jamais utilisé.",
+    "whyMethod": "Méthode : on compare la valeur médiane de vos 5 derniers jours à celle des 28 jours précédents, en tenant compte de votre variabilité habituelle. Un écart n'apparaît que s'il est assez net.",
+    "whyLimits": "Limites : cela ne dit rien des causes et ne remplace pas un avis médical. Il faut assez de saisies régulières pour que le calcul se fasse ; sinon rien ne s'affiche. Au plus un message par semaine.",
+    "detail": "{{variable}} : médiane de {{recent}} sur vos 5 derniers jours ({{recentDays}} jours renseignés), contre {{reference}} d'habitude ({{referenceDays}} jours renseignés)",
+    "toggleTitle": "Changement par rapport à votre habitude",
+    "toggleLabel": "Afficher « Changement par rapport à votre habitude »",
+    "toggleHelp": "Un calcul automatique sur vos saisies, affiché dans « Mon suivi », au plus une fois par semaine. Ce réglage est enregistré sur cet appareil."
+  },
+  "experiments": {
+    "title": "Mes mini-expériences",
+    "subtitle": "Testez une habitude de vie sur vous-même",
+    "link": "Mes mini-expériences",
+    "linkHelp": "Testez une habitude de vie sur vous-même",
+    "notMedical": "Il ne s'agit pas d'un avis médical ; parlez de tout changement à votre médecin.",
+    "intro": "Une mini-expérience compare des périodes où vous pratiquez une habitude de vie et des périodes où vous ne la pratiquez pas, en alternance, pour voir si votre douleur, vos selles ou votre humeur changent. Jamais de médicament, jamais de changement de traitement.",
+    "empty": "Aucune mini-expérience pour le moment.",
+    "new": "Nouvelle mini-expérience",
+    "habits": {
+      "sleep_routine": "Routine de sommeil",
+      "daily_walk": "Marche quotidienne",
+      "breathing": "Respiration",
+      "hydration": "Hydratation",
+      "smoking_stop": "Arrêt du tabac ou de la chicha"
+    },
+    "smokingNote": "Pour cette habitude, parlez-en d'abord à votre médecin ou à un service d'aide à l'arrêt.",
+    "habitLabel": "Habitude à tester",
+    "outcomeLabel": "Ce que vous voulez suivre",
+    "startLabel": "Date de début",
+    "periodLabel": "Durée de chaque période (en jours)",
+    "blocksLabel": "Nombre de séries (chaque série : une période avec et une sans)",
+    "summary": "{{periods}} périodes de {{days}} jours, soit {{total}} jours. L'ordre « avec » et « sans » est tiré au hasard. Le premier jour de chaque période n'est pas compté. Il faut saisir votre douleur, vos selles ou votre humeur chaque jour pour que le résultat soit possible.",
+    "create": "Créer la mini-expérience",
+    "created": "Mini-expérience créée.",
+    "statusActive": "En cours",
+    "statusCompleted": "Terminée",
+    "statusStopped": "Arrêtée",
+    "startsOn": "Commence le {{date}}",
+    "endsOn": "Se termine le {{date}}",
+    "with": "Avec l'habitude",
+    "without": "Sans l'habitude",
+    "calendar": "Calendrier",
+    "period": "Période {{n}} : du {{from}} au {{to}}",
+    "todayWith": "Aujourd'hui : avec l'habitude",
+    "todayWithout": "Aujourd'hui : sans l'habitude",
+    "todayWashout": "Jour de transition : il n'est pas compté dans le résultat.",
+    "todayBefore": "L'expérience commence le {{date}}.",
+    "todayAfter": "La période de l'expérience est terminée.",
+    "stop": "Arrêter l'expérience",
+    "stopTitle": "Arrêter cette mini-expérience ?",
+    "stopText": "Vos saisies restent. Le résultat ne sera plus mis à jour.",
+    "finish": "Terminer l'expérience",
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer cette mini-expérience ?",
+    "deleteText": "La mini-expérience sera supprimée définitivement. Vos saisies de douleur, de selles et d'humeur ne sont pas supprimées.",
+    "result": "Résultat",
+    "badge": "Calcul automatique",
+    "insufficient": "Pas assez de saisies pour conclure : il faut au moins 5 jours renseignés avec l'habitude et 5 sans. Vous en avez {{with}} avec et {{without}} sans.",
+    "little_difference": "Peu de différence entre les périodes avec et sans l'habitude.",
+    "likely_better": "Les périodes avec l'habitude ont probablement été meilleures.",
+    "likely_worse": "Les périodes avec l'habitude ont probablement été moins bonnes.",
+    "probability": "Probabilité estimée que les périodes avec l'habitude aient été meilleures : {{percent}} %. C'est une estimation statistique, donc incertaine.",
+    "means": "{{criterion}} : moyenne de {{with}} avec l'habitude ({{nWith}} jours), {{without}} sans ({{nWithout}} jours)",
+    "why": "Pourquoi je vois ça ?",
+    "whyTitle": "Pourquoi je vois ça ?",
+    "whyData": "Données utilisées : vos propres saisies (douleur, selles ou humeur) pendant les jours de l'expérience. Le calcul se fait dans votre espace sécurisé : vos données ne sont envoyées à aucun service d'intelligence artificielle, et votre journal privé n'est jamais utilisé.",
+    "whyMethod": "Méthode : l'ordre des périodes « avec » et « sans » est tiré au hasard ; le premier jour de chaque période n'est pas compté ; on compare les moyennes, et l'incertitude est augmentée parce que les symptômes d'un jour ressemblent à ceux de la veille. « Meilleur » veut dire plus bas pour la douleur et les selles, plus haut pour l'humeur.",
+    "whyLimits": "Limites : une expérience courte donne souvent « peu de différence » ; ce résultat ne dit rien d'autre que ce qui s'est passé pendant l'expérience ; il ne remplace pas un avis médical. Si vous êtes inquiet, parlez-en à votre médecin.",
+    "errors": {
+      "loadFailed": "Impossible de charger cette mini-expérience."
+    },
+    "startError": "Choisissez une date de début à partir d'aujourd'hui.",
+    "over": "plus de {{value}}",
+    "under": "moins de {{value}}"
   }
 }

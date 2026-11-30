@@ -1,5 +1,5 @@
 -- =============================================================
--- 0031 — Suggestions de médicaments pour le médecin (#211, plan #192, ADR-0024)
+-- 0032 — Suggestions de médicaments pour le médecin (#211, plan #192, ADR-0024)
 -- Le nom du médicament d'une prescription était un texte libre : « Imurel », « imurel » et « Imurell » faisaient trois
 -- médicaments, sans lien possible avec le glossaire (0030) ni avec les notices (0028).
 --   - prescriptions.glossary_id : lien EXPLICITE vers une ligne du glossaire (nullable). Le choisir aligne
