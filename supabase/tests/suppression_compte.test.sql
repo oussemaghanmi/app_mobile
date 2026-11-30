@@ -2,7 +2,7 @@
 -- (cascades depuis auth.users) et uniquement les siennes.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(44);
+select plan(46);
 
 create schema if not exists tests;
 create or replace function tests.create_user(p_id uuid, p_role public.app_role, p_name text)
@@ -43,6 +43,8 @@ insert into public.prescriptions (id, patient_id, prescribed_by, medication, dos
    '00000000-0000-0000-0000-00000000ddd1', 'MedB', '1 cp', '{08:00}');
 -- une modification chez A et chez B : une version archivée chacune (0027)
 update public.prescriptions set dosage = '2 cp' where id in ('30000000-0000-0000-0000-00000000aaa1', '30000000-0000-0000-0000-00000000bbb1');
+insert into public.day_extraction_usage (user_id, day, calls) values
+  ('00000000-0000-0000-0000-00000000aaa1', current_date, 3), ('00000000-0000-0000-0000-00000000bbb1', current_date, 5);
 insert into public.medication_intakes (prescription_id, patient_id, scheduled_at) values
   ('30000000-0000-0000-0000-00000000aaa1', '00000000-0000-0000-0000-00000000aaa1', now()),
   ('30000000-0000-0000-0000-00000000bbb1', '00000000-0000-0000-0000-00000000bbb1', now());
@@ -127,6 +129,8 @@ select is((select count(*)::int from public.care_assignments where patient_id = 
 select is((select count(*)::int from public.prescriptions where patient_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'prescriptions');
 select is((select count(*)::int from public.prescription_versions where patient_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'prescription_versions');
 select is((select count(*)::int from public.prescription_versions where patient_id = '00000000-0000-0000-0000-00000000bbb1'), 1, 'prescription_versions : celles de B intactes');
+select is((select count(*)::int from public.day_extraction_usage where user_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'day_extraction_usage');
+select is((select count(*)::int from public.day_extraction_usage where user_id = '00000000-0000-0000-0000-00000000bbb1'), 1, 'day_extraction_usage : celui de B intact');
 select is((select count(*)::int from public.medication_intakes where patient_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'medication_intakes');
 select is((select count(*)::int from public.mood_logs where patient_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'mood_logs');
 select is((select count(*)::int from public.symptom_logs where patient_id = '00000000-0000-0000-0000-00000000aaa1'), 0, 'symptom_logs');

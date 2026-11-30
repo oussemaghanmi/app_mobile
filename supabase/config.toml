@@ -443,3 +443,8 @@ enabled = true
 # Sortie ou retour de zone signalés par le téléphone, souvent application fermée (#119, ADR-0021) : la passerelle exige
 # un JWT (la clé anon suffit) ; l'autorisation réelle est la clé de surveillance, vérifiée par zone_transition.
 verify_jwt = true
+
+[functions.extract-day]
+enabled = true
+# « Dites votre journée » (#196) : JWT vérifié par la passerelle puis par la fonction (auth.getUser).
+verify_jwt = true
