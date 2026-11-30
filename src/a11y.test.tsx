@@ -162,6 +162,28 @@ vi.mock('@/features/communaute/api', () => ({
 
 vi.mock('@/features/crohnbot/api', () => ({ askCrohnBot: vi.fn() }));
 
+vi.mock('@/features/suivi/habitHooks', () => ({
+  useHabitChanges: () => [
+    {
+      variable: 'pain',
+      direction: 'higher',
+      score: 3,
+      recentMedian: 6,
+      referenceMedian: 3,
+      recentDays: 5,
+      referenceDays: 20,
+    },
+    {
+      variable: 'adherence',
+      direction: 'lower',
+      score: -3,
+      recentMedian: 0.5,
+      referenceMedian: 1,
+      recentDays: 5,
+      referenceDays: 20,
+    },
+  ],
+}));
 vi.mock('@/features/mesures/api', () => ({
   listTypes: () =>
     Promise.resolve([
@@ -429,9 +451,11 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
     expect(await seriousViolations(container)).toEqual([]);
   });
 
-  it('Mon suivi', async () => {
+  it('Mon suivi (avec la carte « Vos 5 derniers jours », explication dépliée)', async () => {
     const { container } = inRouter(<TrackingScreen />);
     await screen.findByRole('heading', { level: 1 });
+    await userEvent.click(screen.getByRole('button', { name: 'Pourquoi je vois ça ?' }));
+    expect(screen.getByRole('region', { name: 'Pourquoi je vois ça ?' })).toBeInTheDocument();
     expect(await seriousViolations(container)).toEqual([]);
   });
 

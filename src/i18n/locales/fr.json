@@ -868,5 +868,23 @@
     "deleteLabel": "Supprimer la mesure {{type}} du {{date}}",
     "deleteTitle": "Supprimer cette mesure ?",
     "deleteText": "Cette mesure sera supprimée définitivement."
+  },
+  "habit": {
+    "title": "Vos 5 derniers jours",
+    "intro": "Vos 5 derniers jours diffèrent de vos 28 jours précédents pour :",
+    "higher": "au-dessus de votre habitude",
+    "lower": "en dessous de votre habitude",
+    "line": "{{variable}} : {{direction}}",
+    "badge": "Calcul automatique",
+    "note": "C'est un simple calcul sur vos propres saisies, pas un avis médical. Si cela vous inquiète, parlez-en à votre médecin ou à votre infirmier.",
+    "why": "Pourquoi je vois ça ?",
+    "whyTitle": "Pourquoi je vois ça ?",
+    "whyData": "Données utilisées : vos saisies de douleur, de selles et d'humeur, et vos prises de médicaments. Le calcul se fait dans votre espace sécurisé : vos données ne sont envoyées à aucun service d'intelligence artificielle, et votre journal privé n'est jamais utilisé.",
+    "whyMethod": "Méthode : on compare la valeur médiane de vos 5 derniers jours à celle des 28 jours précédents, en tenant compte de votre variabilité habituelle. Un écart n'apparaît que s'il est assez net.",
+    "whyLimits": "Limites : cela ne dit rien des causes et ne remplace pas un avis médical. Il faut assez de saisies régulières pour que le calcul se fasse ; sinon rien ne s'affiche. Au plus un message par semaine.",
+    "detail": "{{variable}} : médiane de {{recent}} sur vos 5 derniers jours ({{recentDays}} jours renseignés), contre {{reference}} d'habitude ({{referenceDays}} jours renseignés)",
+    "toggleTitle": "Changement par rapport à votre habitude",
+    "toggleLabel": "Afficher « Changement par rapport à votre habitude »",
+    "toggleHelp": "Un calcul automatique sur vos saisies, affiché dans « Mon suivi », au plus une fois par semaine. Ce réglage est enregistré sur cet appareil."
   }
 }
