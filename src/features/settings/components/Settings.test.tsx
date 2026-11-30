@@ -58,6 +58,18 @@ describe('<Settings /> — rôle', () => {
     expect(screen.getByRole('button', { name: 'Supprimer le compte' })).toBeInTheDocument();
   });
 
+  it('patient : lien vers « Mes appareils » ; médecin : pas de lien', async () => {
+    const { unmount } = render(<Settings />, { wrapper: MemoryRouter });
+    expect(
+      await screen.findByRole('link', { name: 'Mes appareils et mes mesures importées' }),
+    ).toHaveAttribute('href', '/patient/devices');
+    unmount();
+    auth.role = 'doctor';
+    render(<Settings />, { wrapper: MemoryRouter });
+    await screen.findByRole('heading', { level: 1 });
+    expect(screen.queryByRole('link', { name: 'Mes appareils et mes mesures importées' })).toBeNull();
+  });
+
   it('médecin : la section Confidentialité est absente', async () => {
     auth.role = 'doctor';
     render(<Settings />, { wrapper: MemoryRouter });

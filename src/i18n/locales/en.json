@@ -95,7 +95,8 @@
     "exportError": "The export failed. Your data was not downloaded. Please try again later.",
     "deleteAccountHasHistory": "Your account contains prescriptions or notes that are part of patients' records, so it cannot be deleted here. Please contact the CronCare team.",
     "circleLink": "My care circle",
-    "zonesLink": "My safety zones"
+    "zonesLink": "My safety zones",
+    "devicesLink": "My devices and imported measurements"
   },
   "pro": {
     "patients": "My patients",
@@ -1063,7 +1064,8 @@
       "stopText": "No more measurements will be copied. Measurements already imported stay; you can delete them in \"My measurements\". Settings will open: remove access in Health → Data Access.",
       "denied": "No type chosen: nothing is imported.",
       "empty": "No data read: if you have measurements in Health, check in Settings → Health → Data Access that CronCare is allowed (Apple does not tell the app when access is denied)."
-    }
+    },
+    "partialDenied": "Some permissions were withdrawn: {{types}}. They can be changed in Health Connect."
   },
   "treatments": {
     "title": "My treatments",
@@ -1133,5 +1135,30 @@
     "toggleHelp": "When on, your question, the name of the medicine and the text of the leaflet are sent to an artificial intelligence service to answer. Off by default. Your treatments stay visible either way.",
     "link": "My treatments explained",
     "linkHelp": "Leaflets and past treatments"
+  },
+  "devicesScreen": {
+    "title": "My devices",
+    "subtitle": "Measurement sources and imported data",
+    "control": "You stay in control of your health data: see where your measurements come from, stop a connection, delete what was imported.",
+    "sources": "Phone sources",
+    "webOnly": "Available in the Android or iPhone app. On the web, no device source is available.",
+    "unavailable": "Importing measurements is not yet available on this device.",
+    "imported": "Imported measurements",
+    "importedHelp": "Measurements you entered by hand are never deleted from this screen.",
+    "importedNone": "No imported measurement.",
+    "importedCount": "{{source}}: {{count}} measurement(s)",
+    "wipe": "Delete",
+    "wipeLabel": "Delete imported measurements: {{source}}",
+    "wipeTitle": "Delete imported measurements?",
+    "wipeText": "All measurements imported from “{{source}}” will be permanently deleted. Your hand-entered measurements are not affected.",
+    "registered": "Registered devices",
+    "registeredNone": "No registered device.",
+    "lastSync": "Last synchronisation: {{date}}",
+    "neverSynced": "Not synchronised yet",
+    "remove": "Remove",
+    "removeLabel": "Remove device {{name}}",
+    "removeTitle": "Remove this device?",
+    "removeText": "The device “{{name}}” will be removed from the list. Measurements already recorded are kept.",
+    "add": "Add a device"
   }
 }

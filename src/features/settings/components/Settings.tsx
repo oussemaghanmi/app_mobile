@@ -8,7 +8,6 @@ import { HabitChangeToggle } from '@/features/suivi/components/HabitChangeToggle
 import { ExplainToggle } from '@/features/traitement/components/ExplainToggle';
 import { ReliabilitySection } from '@/features/fiabilite/components/ReliabilitySection';
 import { FollowUpSetting } from '@/features/rappels/components/FollowUpSetting';
-import { HealthImportSection } from '@/features/mesures/components/HealthImportSection';
 import { ZoneMonitoringSection } from '@/features/surveillance/components/ZoneMonitoringSection';
 import * as api from '../api';
 import {
@@ -185,7 +184,11 @@ export default function Settings() {
       {isPatient && <HabitChangeToggle patientId={profile.id} />}
       {isPatient && <ExplainToggle patientId={profile.id} />}
       {isPatient && <ZoneMonitoringSection patientId={profile.id} />}
-      {isPatient && <HealthImportSection />}
+      {isPatient && (
+        <Link to="/patient/devices" className="card flex min-h-11 items-center justify-between font-medium">
+          {t('settings.devicesLink')}
+        </Link>
+      )}
       {isPatient && <ReliabilitySection />}
 
       {isPatient && (
