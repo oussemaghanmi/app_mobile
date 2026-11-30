@@ -7,6 +7,7 @@ import { CheckinSettingsSection } from '@/features/verification/components/Check
 import { HabitChangeToggle } from '@/features/suivi/components/HabitChangeToggle';
 import { ReliabilitySection } from '@/features/fiabilite/components/ReliabilitySection';
 import { FollowUpSetting } from '@/features/rappels/components/FollowUpSetting';
+import { HealthImportSection } from '@/features/mesures/components/HealthImportSection';
 import { ZoneMonitoringSection } from '@/features/surveillance/components/ZoneMonitoringSection';
 import * as api from '../api';
 import {
@@ -182,6 +183,7 @@ export default function Settings() {
       {isPatient && <CheckinSettingsSection patientId={profile.id} />}
       {isPatient && <HabitChangeToggle patientId={profile.id} />}
       {isPatient && <ZoneMonitoringSection patientId={profile.id} />}
+      {isPatient && <HealthImportSection />}
       {isPatient && <ReliabilitySection />}
 
       {isPatient && (

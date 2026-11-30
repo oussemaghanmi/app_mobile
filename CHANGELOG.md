@@ -9,6 +9,9 @@ Première version utilisable (procédure de publication : `docs/MISE-EN-PRODUCTI
 ### Patient
 - Écrans **Ma maladie** (cycle féminin, arrêt du tabac), **Conseils** (carte tabac prioritaire),
   **Alimentation** (recettes, repères, carte des magasins), **Communauté**, **Journal privé**, **Calendrier**.
+- **Import depuis Health Connect** (Android 14 et plus) : fréquence cardiaque, tension, glycémie, saturation, température,
+  poids, seulement les types choisis, après un écran d'information ; à l'ouverture et sur demande, jamais en
+  arrière-plan ; sans doublon ; arrêt et retrait des autorisations à tout moment (#124).
 - **« Adapter à ma routine »** (essai, désactivé par défaut) : le délai du second rappel suit l'heure habituelle de
   cochage, calculée sur le téléphone, bornée ; « Pourquoi ce délai ? » et compteurs locaux (#205).
 - **Rappel de suivi « Avez-vous pris… ? »** si une prise n'est pas cochée après le délai choisi (30 à 120 minutes),

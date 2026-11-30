@@ -65,6 +65,21 @@ Position simulée dans l'émulateur : **⋯ (Extended controls) → Location**, 
 3. Sur un **vrai** téléphone de chaque marque disponible : remplir le tableau de `docs/FIABILITE-ANDROID.md` (nuit,
    redémarrage, économiseur de batterie).
 
+## D. Import depuis Health Connect (#124)
+Prérequis : **Android 14 ou plus** (Health Connect intégré au système ; plus ancien : l'application dit « indisponible »).
+Dans l'émulateur, Health Connect accepte des données saisies à la main : *Paramètres → Sécurité et confidentialité →
+Confidentialité → Health Connect → Données* (chemin variable selon la version : à noter dans le rapport).
+1. Ajouter dans Health Connect une fréquence cardiaque, une tension et une glycémie (ou les laisser écrire par une
+   application de montre ou de tensiomètre).
+2. Paramètres de CronCare → « Importer depuis Health Connect » → **Configurer l'import** : l'écran d'information
+   apparaît **avant** toute autorisation ; décocher un type.
+3. **J'ai compris, autoriser la lecture** : seuls les types cochés sont demandés. Attendu : « n mesure(s) importée(s) ».
+4. « Mes mesures de santé » : les mesures apparaissent avec leur unité ; la tension avec ses deux valeurs.
+5. **Synchroniser maintenant** une seconde fois : aucune mesure en double.
+6. **Arrêter l'import** (confirmation) : Health Connect s'ouvre pour retirer les autorisations ; plus rien n'est importé
+   ensuite, les mesures déjà importées restent.
+7. Refuser toutes les autorisations : message clair, rien n'est activé.
+
 ## Rapport
 Pour chaque étape : ✅ / ❌, le délai observé quand il y en a un, l'appareil (modèle ou image d'émulateur, version
 d'Android). Pour chaque ❌ : texte prêt pour une issue « Bug » (Ce qui se passe / Ce qui devrait se passer / Pour

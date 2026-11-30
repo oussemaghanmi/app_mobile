@@ -952,5 +952,27 @@
     "startError": "Choose a start date from today onwards.",
     "over": "more than {{value}}",
     "under": "less than {{value}}"
+  },
+  "healthImport": {
+    "title": "Import from Health Connect",
+    "text": "Measurements recorded by your watches and devices (through their apps) in Health Connect can be copied into CronCare.",
+    "enable": "Set up import",
+    "accept": "I understand, allow reading",
+    "chooseTypes": "Measurements to import",
+    "info": {
+      "what": "Read: only the types you tick, read-only; CronCare writes nothing to Health Connect.",
+      "who": "Seen by: you and your assigned caregivers; never your loved ones.",
+      "when": "When: when the app opens and on request, never in the background; the first time, the last 30 days.",
+      "stop": "You can stop at any time; permissions are removed in Health Connect."
+    },
+    "active": "Import on: {{types}}.",
+    "lastSync": "Last sync: {{date}}.",
+    "syncNow": "Sync now",
+    "stop": "Stop importing",
+    "stopTitle": "Stop importing?",
+    "stopText": "No more measurements will be copied. Measurements already imported stay; you can delete them in \"My measurements\". Health Connect will open so you can remove permissions.",
+    "denied": "No permission granted: nothing is imported. You can grant them in Health Connect.",
+    "unavailable": "Health Connect is not available on this phone (Android 14 or newer required).",
+    "report": "{{imported}} measurement(s) imported, {{ignored}} ignored."
   }
 }
