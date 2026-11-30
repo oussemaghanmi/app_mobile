@@ -29,3 +29,4 @@ nouveau qui le remplace (statut « Remplacé par ADR-XXXX »).
 | [0022](0022-reprise-de-fonctions-ia-lot-8.md) | Lot 8 : voix, « Mon traitement expliqué », rappels de suivi (reprise partielle de 0019, provisoire) | Accepté (provisoire) |
 | [0023](0023-glossaire-valide-des-noms-de-medicaments.md) | Glossaire validé des noms de médicaments : jamais de traduction ni de recherche web par l'application (provisoire) | Accepté (provisoire) |
 | [0024](0024-suggestions-de-medicaments-pour-le-medecin.md) | Suggestions de médicaments pour le médecin : préfixe, tri par usage, candidats privés (provisoire) | Accepté (provisoire) |
+| [0025](0025-source-des-notices.md) | « Mon traitement expliqué » : notices fournies et validées par l'équipe soignante (provisoire) | Accepté (provisoire) |

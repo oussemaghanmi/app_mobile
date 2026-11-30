@@ -817,5 +817,56 @@
       "tooManyActive": "20 منطقة خدّامة كحد أقصى. وقّف وحدة قبل ما تشعّل أخرى."
     },
     "proposeLabel": "اقترح منطقة على {{name}}"
+  },
+  "measures": {
+    "title": "القياسات الصحية متاعي",
+    "subtitle": "اكتب قياس قريتو على الجهاز متاعك",
+    "link": "القياسات الصحية متاعي",
+    "linkHelp": "دقّات القلب، الضغط، السكر…",
+    "note": "وري القيم هذي للطبيب متاعك. التطبيق ما يقولش كان عاديين ولا لا.",
+    "types": {
+      "heart_rate": "دقّات القلب",
+      "blood_pressure": "الضغط",
+      "blood_glucose": "السكر في الدم",
+      "oxygen_saturation": "الأكسجين في الدم",
+      "body_temperature": "الحرارة",
+      "body_weight": "الوزن"
+    },
+    "newTitle": "قياس جديد",
+    "typeLabel": "نوع القياس",
+    "value": "القيمة",
+    "systolic": "الانقباضي",
+    "diastolic": "الانبساطي",
+    "value1": "القيمة 1",
+    "value2": "القيمة 2",
+    "unit": "الوحدة",
+    "unitPlaceholder": "اختار الوحدة",
+    "measuredAt": "النهار والوقت",
+    "save": "سجّل",
+    "saved": "القياس تسجّل.",
+    "errors": {
+      "required": "الخانة هذي لازمة.",
+      "notNumber": "اكتب رقم (مثلا 72 ولا 5.6).",
+      "notPositive": "القيمة لازم تكون أكبر من الصفر.",
+      "unitRequired": "اختار الوحدة.",
+      "future": "النهار والوقت ما يجوزش يكونو في المستقبل.",
+      "dateInvalid": "نهار ولا وقت موش صحيح."
+    },
+    "recent": "القياسات الأخيرة",
+    "empty": "ما فما حتى قياس توّا.",
+    "source": "المصدر: {{source}}",
+    "sources": {
+      "manual": "كتبتو بيدك",
+      "health_connect": "Health Connect",
+      "health_kit": "Apple Health",
+      "ble": "بلوتوث",
+      "screen_scan": "قراية الشاشة",
+      "file_import": "فيشي مستورد",
+      "cloud_vendor": "حساب الشركة المصنّعة"
+    },
+    "delete": "امسح",
+    "deleteLabel": "امسح قياس {{type}} متاع {{date}}",
+    "deleteTitle": "تمسح القياس هذا؟",
+    "deleteText": "القياس هذا باش يتمسح نهائيا."
   }
 }
