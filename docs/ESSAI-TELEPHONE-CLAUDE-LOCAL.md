@@ -115,6 +115,8 @@ Pour tout arrêter à la fin : Ctrl+C dans le terminal, puis `npx supabase stop`
 ---
 
 ## Pour aller plus loin (plus tard)
+- **Fonctions Android natives** (surveillance des zones, SOS écran verrouillé, fiabilité des rappels) : elles ne
+  s'essaient que dans l'application installée, avec un projet Supabase en ligne : `docs/ESSAI-ANDROID.md`.
 - **Base en ligne** (accessible hors de votre réseau, et pour l'APK Android) : créer un projet sur supabase.com puis
   `bash scripts/mise-en-ligne.sh` (`docs/MISE-EN-PRODUCTION.md`, #42).
 - **Application installée sans Mac et sans expiration** : compte Apple Developer et TestFlight (#144).
