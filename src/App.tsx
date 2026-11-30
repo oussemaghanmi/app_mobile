@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { useRecoveryDeepLink } from '@/features/auth/useRecoveryDeepLink';
 import { usePushBootstrap } from '@/features/alertes/usePushBootstrap';
 import { useZoneMonitorBootstrap } from '@/features/surveillance/useZoneMonitorBootstrap';
+import { useFollowUpActions } from '@/features/rappels/hooks';
 import { useCheckinActions } from '@/features/verification/useCheckinActions';
 import { useTranslation } from 'react-i18next';
 import { RequireRole } from '@/features/auth/components/RequireRole';
@@ -68,6 +69,8 @@ export default function App() {
   useZoneMonitorBootstrap();
   // Réponse à « Allez-vous bien ? » depuis la notification (#120).
   useCheckinActions();
+  // Réponse au suivi « Avez-vous pris… ? » depuis la notification (#204).
+  useFollowUpActions();
   return (
     <Suspense fallback={<ScreenFallback />}>
       <Routes>

@@ -9,6 +9,11 @@ Première version utilisable (procédure de publication : `docs/MISE-EN-PRODUCTI
 ### Patient
 - Écrans **Ma maladie** (cycle féminin, arrêt du tabac), **Conseils** (carte tabac prioritaire),
   **Alimentation** (recettes, repères, carte des magasins), **Communauté**, **Journal privé**, **Calendrier**.
+- **Rappel de suivi « Avez-vous pris… ? »** si une prise n'est pas cochée après le délai choisi (30 à 120 minutes),
+  boutons « Pris » et « Pas encore » (un seul nouveau suivi), rien dans la plage de silence ; l'heure prescrite ne
+  change pas ; désactivé par défaut (#204).
+- **Base documentaire des notices** (« Mon traitement expliqué », base seulement) : versions conservées, passages
+  immuables, correspondance médicament explicite, recherche plein texte ; documents de démonstration inventés (#199).
 - **Note du médecin « si une prise est oubliée »** par prescription (base) : écrite par le médecin affecté seulement,
   lue par le patient et ses soignants, jamais par le cercle ; exportée (#202).
 - **Mon suivi** : douleur, selles, humeur et observance des 30 derniers jours, en graphiques accessibles (#111).

@@ -499,7 +499,15 @@
     "title": "💊 Time for your treatment",
     "body": "{{medication}} — {{dosage}}. Open CronCare to record the dose.",
     "webOnly": "Reminders work in the installed Android app, not in the browser.",
-    "denied": "Notifications are blocked: allow them in your phone settings to receive reminders."
+    "denied": "Notifications are blocked: allow them in your phone settings to receive reminders.",
+    "followUpTitle": "Dose to check off",
+    "followUpBody": "Have you taken {{medication}}?",
+    "followUpTaken": "Taken",
+    "followUpLater": "Not yet",
+    "followUpSetting": "Ask me again if I haven't checked off my dose",
+    "followUpDelay": "Ask me again after",
+    "followUpMinutes": "{{count}} minutes",
+    "followUpNote": "A second notification asks \"Have you taken…?\" if the dose is not checked off; the prescribed time does not change. Setting kept on this phone only."
   },
   "bot": {
     "title": "CrohnBot",

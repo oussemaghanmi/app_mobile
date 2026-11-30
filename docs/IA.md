@@ -68,16 +68,18 @@ Avec des seuils 0,9 et 0,1, le banc a trouvé **18 % de fausses conclusions** su
 
 | | |
 |---|---|
-| Où | *à compléter (#199, #200)* |
-| Corpus | *à décider (#198)* — aucune base publique tunisienne de notices trouvée |
-| Données utilisées | *à compléter* — prévu : question, nom du médicament, extraits de documents du corpus |
-| Données envoyées hors de la base | *à compléter* |
+| Où | Base documentaire : migration `0028_notices_medicaments.sql` (#199) ; explication : *à compléter (#200)* |
+| Corpus | *à décider (#198)* — aucune base publique tunisienne de notices trouvée. Aujourd'hui : **documents de démonstration inventés** seulement (`supabase/demo-notices/`) |
+| Données utilisées | Documents de **référence** (notices), non personnels ; pour l'explication (#200) : question, nom du médicament, extraits du document |
+| Données envoyées hors de la base | Base documentaire : **aucune**. Explication : *à compléter (#200)* |
 | Noms de médicaments | **jamais traduits par le modèle** : ils viennent du glossaire validé par une personne (`docs/glossaire-medicaments.md`, ADR-0023, #210) ; nom latin toujours, forme arabe seulement si elle est validée |
-| Jamais utilisé | `private_journal`, identité, autres données de santé |
-| Méthode | *à compléter (#200)* — prévu : réponse qui ne reprend que des passages cités, citations vérifiées par le code, refus quand les documents ne répondent pas |
+| Jamais utilisé | `private_journal`, identité, autres données de santé ; aucune ligne de la base documentaire n'est liée à un patient (`export_my_data()` inchangé) |
+| Versions | Une nouvelle version **ne remplace pas** l'ancienne (`superseded`, lisible) ; passages publiés immuables ; `document_for(nom, date)` donne la version valable à la date d'une ordonnance (avant la première version : la plus ancienne, signalée `is_exact = false`) |
+| Médicament ↔ document | Correspondance **explicite** (`medication_aliases`, validée par une personne) ; **aucun rapprochement approximatif** : sans correspondance, aucun document, et l'explication dit qu'elle ne sait pas |
+| Méthode de recherche | **Notice entière du médicament identifié** (méthode 1), voir l'évaluation ; recherche plein texte `search_passages()` disponible ; pas de vecteurs |
+| Évaluation (#199) | Banc de 12 questions de démonstration en français sur une notice de 5 rubriques (`notices_medicaments.test.sql`) : **plein texte (configuration `french`), 3 premiers passages : 9/12** ; manquées : « mal de tête » (le texte dit « maux de tête » dans la version du banc), « j'ai oublié une prise » (`websearch_to_tsquery` exige tous les mots, « prise » absent du passage), « à quoi sert ce médicament » (paraphrase de « dans quel cas est-il utilisé »). **Notice entière : 12/12 par construction**, pour 5 passages courts. Choix : fournir la notice entière (méthode 1) ; les vecteurs ne sont pas introduits, la méthode 1 ne manquant rien sur ce banc. À refaire sur le vrai corpus (notices plus longues) |
 | Quota | *à compléter (#200)* |
-| Évaluation | *à compléter* — prévu : citations exactes et refus justes, en arabe, français et anglais |
-| Limites | *à compléter* |
+| Limites | Banc minuscule et inventé ; notices réelles plus longues (la méthode 1 peut devenir coûteuse : mesurer alors la méthode 2 ou une variante en OU) ; format PDF hors périmètre tant que #198 n'a pas choisi |
 
 ### Rappels de suivi de prise (#202 à #205)
 
