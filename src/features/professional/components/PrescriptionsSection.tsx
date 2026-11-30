@@ -117,6 +117,7 @@ export function PrescriptionsSection({ patientId, state, fmtDate }: Props) {
                       start_date: rx.start_date,
                       end_date: rx.end_date ?? '',
                       missed_dose_note: rx.missed_dose_note ?? '',
+                      glossary_id: rx.glossary_id,
                     }}
                     onCancel={() => setEditing(null)}
                     onSubmit={async (input) => {
