@@ -1,5 +1,5 @@
 -- =============================================================
--- 0028 — Historique des prescriptions (#208 ; décision #198, option E)
+-- 0029 — Historique des prescriptions (#208 ; décision #198, option E)
 -- Jusqu'ici, une modification par le médecin (médicament, dosage, horaires, dates, arrêt ou reprise) ÉCRASAIT
 -- l'ancienne valeur : après un changement de dosage, l'ordonnance d'origine n'existait plus nulle part.
 --   - prescription_versions : copie, AVANT chaque modification, des anciennes valeurs de la prescription. Écrite par

@@ -1,4 +1,4 @@
--- Historique des prescriptions (0027, #208) : les anciennes valeurs sont conservées, lisibles par le patient et ses
+-- Historique des prescriptions (0029, #208) : les anciennes valeurs sont conservées, lisibles par le patient et ses
 -- soignants affectés, jamais par le cercle de proches, jamais modifiables par un utilisateur.
 begin;
 create extension if not exists pgtap with schema extensions;

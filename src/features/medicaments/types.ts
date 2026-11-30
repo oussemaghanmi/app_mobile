@@ -1,7 +1,7 @@
 import type { Database } from '@/lib/database.types';
 
 export type Prescription = Database['public']['Tables']['prescriptions']['Row'];
-/** Ancienne valeur d'une prescription, archivée par la base avant chaque modification (0027, #208). */
+/** Ancienne valeur d'une prescription, archivée par la base avant chaque modification (0029, #208). */
 export type PrescriptionVersion = Database['public']['Tables']['prescription_versions']['Row'];
 
 /** Une prescription (en cours ou arrêtée) et ses anciennes versions, la plus récente d'abord. */
