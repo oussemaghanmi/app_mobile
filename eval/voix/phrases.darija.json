@@ -1,0 +1,109 @@
+{
+  "language": "darija",
+  "counted_in_decision": false,
+  "note": "Corpus de démonstration : phrases INVENTÉES, aucune donnée de patient. Médicaments fictifs. Écrit par un agent, NON RELU par un locuteur : à relire avant toute conclusion.",
+  "phrases": [
+    {
+      "id": "tn-01",
+      "text": "kharajt 5 marrat, wja3 fi bténi",
+      "tags": ["darija_latin", "user_example"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": 5,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "tn-02",
+      "text": "ma khdhitch dwéy el sbeh",
+      "tags": ["darija_latin", "negation", "user_example"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": [
+          {
+            "intake_id": "i-matin",
+            "status": "skipped"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tn-03",
+      "text": "الوجيعة اليوم 5 على 10",
+      "tags": ["darija_arabic"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": 5,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "tn-04",
+      "text": "ما خذيتش الدواء متاع الصباح",
+      "tags": ["darija_arabic", "negation"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": [
+          {
+            "intake_id": "i-matin",
+            "status": "skipped"
+          }
+        ]
+      }
+    }
+  ]
+}

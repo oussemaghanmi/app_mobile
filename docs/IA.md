@@ -61,7 +61,7 @@ Avec des seuils 0,9 et 0,1, le banc a trouvé **18 % de fausses conclusions** su
 | Garde-fous | *à compléter (#196)* — prévu : preuve = sous-chaîne de la phrase, plages, prises de la liste reçue, aucun texte libre en sortie |
 | Langues | arabe, français, anglais si les seuils sont atteints ; darija sans promesse |
 | Quota | *à compléter (#196)* |
-| Évaluation | *à compléter (#194, #196)* — seuils posés **avant** la mesure |
+| Évaluation | **Banc livré (#194)** : `eval/voix/` (corpus de 16 phrases en arabe, français et anglais + 4 en darija sans engagement, seuils proposés **avant** toute mesure, script `scripts/eval-voix.mjs`). **Aucune mesure d'un vrai modèle ni d'un vrai téléphone à ce jour** (#195, #196). Les seuils (inventé ≤ 5 %, faux ≤ 5 %, manqué ≤ 30 %) sont des **propositions à valider** ; le corpus actuel est **trop petit pour certifier** une langue (voir `eval/voix/README.md`) |
 | Limites | *à compléter* |
 
 ### « Mon traitement expliqué » (#198 à #201)
