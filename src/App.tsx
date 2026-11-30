@@ -31,6 +31,9 @@ const CalendarScreen = lazy(() => import('@/features/calendrier/components/Calen
 const CrohnBotScreen = lazy(() => import('@/features/crohnbot/components/CrohnBotScreen'));
 const Settings = lazy(() => import('@/features/settings/components/Settings'));
 const MeasurementsScreen = lazy(() => import('@/features/mesures/components/MeasurementsScreen'));
+const CircleScreen = lazy(() => import('@/features/cercle/components/CircleScreen'));
+const ZonesScreen = lazy(() => import('@/features/zones/components/ZonesScreen'));
+const ZoneProposalScreen = lazy(() => import('@/features/zones/components/ZoneProposalScreen'));
 const ProDashboard = lazy(() => import('@/features/professional/components/ProDashboard'));
 const PatientRecord = lazy(() => import('@/features/professional/components/PatientRecord'));
 
@@ -99,6 +102,9 @@ export default function App() {
             <Route path="devices/scan" element={<ScanDeviceScreen />} />
             <Route path="assistant" element={<CrohnBotScreen />} />
             <Route path="settings" element={<Settings />} />
+            <Route path="circle" element={<CircleScreen />} />
+            <Route path="zones" element={<ZonesScreen />} />
+            <Route path="zones/propose/:patientId" element={<ZoneProposalScreen />} />
           </Route>
         </Route>
 

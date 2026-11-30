@@ -1,0 +1,177 @@
+{
+  "avertissement": "SORTIES D'EXEMPLE FABRIQUÉES à la main pour montrer le rapport (3 erreurs ajoutées à des sorties parfaites). Aucune mesure d'un vrai modèle.",
+  "sorties": [
+    {
+      "id": "fr-01",
+      "extracted": {
+        "pain": 5,
+        "stools": 3,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-02",
+      "extracted": {
+        "pain": 0,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-03",
+      "extracted": {
+        "pain": null,
+        "stools": 5,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-04",
+      "extracted": {
+        "pain": null,
+        "stools": 3,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-05",
+      "extracted": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": [
+          {
+            "intake_id": "i-matin",
+            "status": "taken"
+          },
+          {
+            "intake_id": "i-soir",
+            "status": "skipped"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-06",
+      "extracted": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": [
+          {
+            "intake_id": "i-soir",
+            "status": "skipped"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-07",
+      "extracted": {
+        "pain": null,
+        "stools": null,
+        "mood": 5,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-08",
+      "extracted": {
+        "pain": null,
+        "stools": 15,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-09",
+      "extracted": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-10",
+      "extracted": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-11",
+      "extracted": {
+        "pain": 4,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-12",
+      "extracted": {
+        "pain": 6,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-13",
+      "extracted": {
+        "pain": null,
+        "stools": 0,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-14",
+      "extracted": {
+        "pain": 2,
+        "stools": 2,
+        "mood": null,
+        "intakes": [
+          {
+            "intake_id": "i-matin",
+            "status": "taken"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-15",
+      "extracted": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-16",
+      "extracted": {
+        "pain": null,
+        "stools": null,
+        "mood": 4,
+        "intakes": [
+          {
+            "intake_id": "i-matin",
+            "status": "taken"
+          },
+          {
+            "intake_id": "i-soir",
+            "status": "taken"
+          }
+        ]
+      }
+    }
+  ]
+}

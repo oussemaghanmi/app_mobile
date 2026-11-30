@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/ui/Icon';
 import { formatTime } from '@/lib/format';
@@ -25,6 +25,8 @@ export function IntakeRow({ intake, locale, onTake }: Props) {
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
+  const [noteOpen, setNoteOpen] = useState(false);
+  const noteId = useId();
   const status = displayStatus(intake);
   const time = formatTime(intake.scheduled_at, locale);
   const canTake = onTake && intake.status === 'pending';
@@ -70,6 +72,31 @@ export function IntakeRow({ intake, locale, onTake }: Props) {
           </button>
         ) : null}
       </div>
+      {intake.status === 'pending' && intake.prescriptions && (
+        <div className="ms-14 ps-3">
+          <button
+            type="button"
+            className="min-h-11 text-start text-sm text-sage-dark underline"
+            aria-expanded={noteOpen}
+            aria-controls={noteId}
+            aria-label={t('meds.missedNote.showLabel', { name: intake.prescriptions.medication })}
+            onClick={() => setNoteOpen((o) => !o)}
+          >
+            {t('meds.missedNote.show')}
+          </button>
+          {noteOpen && (
+            <section
+              id={noteId}
+              aria-label={t('meds.missedNote.title')}
+              dir="auto"
+              className="mt-1 rounded-lg bg-sage/10 px-3 py-2 text-sm whitespace-pre-wrap"
+            >
+              {/* Note du médecin telle quelle ; sans note : renvoi vers le médecin, aucune consigne par défaut. */}
+              {intake.prescriptions.missed_dose_note || t('meds.missedNote.none')}
+            </section>
+          )}
+        </div>
+      )}
       {error && (
         <p role="alert" className="text-sm text-terracotta-dark">
           {t('home.markError')}

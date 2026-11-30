@@ -81,6 +81,15 @@ export function PrescriptionsSection({ patientId, state, fmtDate }: Props) {
                     : t('meds.since', { from: fmtDate(rx.start_date) })}
                 </p>
                 <p className="text-xs text-ink/70">{t('pro.rx.by', { name: author(rx) })}</p>
+                {rx.missed_dose_note && (
+                  <div className="mt-1 rounded-lg bg-sage/10 px-2 py-1 text-sm">
+                    <p className="text-xs text-ink/70">{t('pro.rx.missedNoteShown')}</p>
+                    {/* Texte du médecin, affiché tel quel (jamais reformulé) ; dir="auto" : français ou arabe. */}
+                    <p dir="auto" className="whitespace-pre-wrap">
+                      {rx.missed_dose_note}
+                    </p>
+                  </div>
+                )}
                 {canWrite && editing !== rx.id && (
                   <div className="mt-1 flex gap-2 text-sm">
                     {rx.active && (
@@ -107,6 +116,7 @@ export function PrescriptionsSection({ patientId, state, fmtDate }: Props) {
                       times_of_day: rx.times_of_day.map((h) => h.slice(0, 5)),
                       start_date: rx.start_date,
                       end_date: rx.end_date ?? '',
+                      missed_dose_note: rx.missed_dose_note ?? '',
                     }}
                     onCancel={() => setEditing(null)}
                     onSubmit={async (input) => {
