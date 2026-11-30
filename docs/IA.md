@@ -72,6 +72,7 @@ Avec des seuils 0,9 et 0,1, le banc a trouvé **18 % de fausses conclusions** su
 | Corpus | *à décider (#198)* — aucune base publique tunisienne de notices trouvée |
 | Données utilisées | *à compléter* — prévu : question, nom du médicament, extraits de documents du corpus |
 | Données envoyées hors de la base | *à compléter* |
+| Noms de médicaments | **jamais traduits par le modèle** : ils viennent du glossaire validé par une personne (`docs/glossaire-medicaments.md`, ADR-0023, #210) ; nom latin toujours, forme arabe seulement si elle est validée |
 | Jamais utilisé | `private_journal`, identité, autres données de santé |
 | Méthode | *à compléter (#200)* — prévu : réponse qui ne reprend que des passages cités, citations vérifiées par le code, refus quand les documents ne répondent pas |
 | Quota | *à compléter (#200)* |
