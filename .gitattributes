@@ -1,0 +1,6 @@
+# Fins de ligne : LF partout (Prettier vérifie « endOfLine: lf », la CI tourne sous Linux). Sans ce fichier, un poste
+# Windows avec core.autocrlf=true extrait les fichiers en CRLF et `npm run format:check` y échoue sur tout le dépôt.
+* text=auto eol=lf
+# Scripts Windows : CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
