@@ -15,8 +15,11 @@
 3. **Android Studio** avec un émulateur **« Google Play »** (image système avec les services Google : les zones du
    système en ont besoin), Android 13 ou 14 de préférence. Ou un téléphone Android en mode développeur.
 4. Des comptes fictifs dans le projet en ligne : une patiente avec **une zone active** (rayon ≥ 100 m) et un proche
-   accepté dans son cercle avec « reçoit les alertes ». Sans projet Firebase (#110), l'alerte est **visible dans
-   l'application du proche** mais aucune notification push n'arrive : ce n'est pas un échec de l'essai.
+   accepté dans son cercle avec « reçoit les alertes ».
+5. **Où voir les alertes** : aucun écran du proche n'affiche encore les événements (écrans du cercle et des zones :
+   #117, #118). On vérifie dans le tableau de bord Supabase → *Table Editor* → `safety_events` (et `live_locations`
+   pendant un SOS). Avec un projet Firebase (#110) et le proche connecté sur un autre appareil Android, une
+   notification push arrive aussi ; sans Firebase, seule la ligne en base apparaît : ce n'est pas un échec.
 
 ## A. Surveillance des zones (#119)
 Position simulée dans l'émulateur : **⋯ (Extended controls) → Location**, saisir une latitude et une longitude, puis
@@ -32,10 +35,11 @@ Position simulée dans l'émulateur : **⋯ (Extended controls) → Location**, 
 5. Déplacer la position **hors** de la zone (à plus de 2 × le rayon). Attendu :
    - notification locale « Sortie de zone détectée » (peut prendre **plusieurs minutes** en arrière-plan : noter le
      délai réel) ;
-   - chez le proche : événement « sortie de zone » visible.
-6. Revenir **dans** la zone. Attendu : la sortie est fermée, un « retour » est annoncé puis fermé.
+   - dans `safety_events` : une ligne `zone_exit`, `open`, avec la bonne zone.
+6. Revenir **dans** la zone. Attendu : la ligne `zone_exit` passe à `closed` et une ligne `zone_return` (`closed`)
+   apparaît.
 7. **Réseau coupé** (mode avion, position toujours simulée) : sortir de la zone → la notification locale apparaît
-   quand même ; rétablir le réseau → l'événement arrive chez le proche (une seule fois).
+   quand même ; rétablir le réseau → la ligne `zone_exit` apparaît (une seule fois).
 8. **Redémarrage** de l'émulateur (Cold boot) sans rouvrir l'application, puis sortie de zone : l'alerte doit
    partir (zones réenregistrées au démarrage).
 9. Refus : réinstaller, refuser la position, puis refuser « Toujours » : un message clair à chaque fois, la
@@ -44,11 +48,11 @@ Position simulée dans l'émulateur : **⋯ (Extended controls) → Location**, 
     une **déconnexion**.
 
 ## B. SOS écran verrouillé (#139)
-1. Activer le partage de position dans les réglages de sécurité de la patiente, puis SOS → confirmer
-   « Prévenir mes proches » avec « Partager ma position ».
+1. SOS → cocher « Partager ma position pendant l'alerte » → « Prévenir mes proches » ; autoriser la position.
 2. Attendu : notification permanente « Alerte SOS en cours ». **Verrouiller l'écran** 2 minutes en changeant la
-   position simulée : chez le proche, la position doit continuer d'avancer (une toutes les 20 s environ).
-3. « Arrêter l'alerte » : la notification disparaît, la position n'est plus visible chez le proche.
+   position simulée : de nouvelles lignes `live_locations` doivent continuer d'arriver (une toutes les 20 s environ).
+3. « Arrêter l'alerte » : la notification disparaît, l'événement passe à `closed` et ses lignes `live_locations`
+   sont effacées.
 4. Mode avion puis SOS : notification « Alerte SOS en attente » ; rétablir le réseau, l'écran SOS ouvert : « Alerte
    SOS envoyée ».
 
