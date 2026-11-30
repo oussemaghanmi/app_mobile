@@ -499,7 +499,15 @@
     "title": "💊 C'est l'heure de votre traitement",
     "body": "{{medication}} — {{dosage}}. Ouvrez CronCare pour indiquer la prise.",
     "webOnly": "Les rappels fonctionnent dans l'application Android installée, pas dans le navigateur.",
-    "denied": "Les notifications sont bloquées : autorisez-les dans les paramètres du téléphone pour recevoir les rappels."
+    "denied": "Les notifications sont bloquées : autorisez-les dans les paramètres du téléphone pour recevoir les rappels.",
+    "followUpTitle": "Prise à cocher",
+    "followUpBody": "Avez-vous pris {{medication}} ?",
+    "followUpTaken": "Pris",
+    "followUpLater": "Pas encore",
+    "followUpSetting": "Me redemander si je n'ai pas coché ma prise",
+    "followUpDelay": "Me redemander après",
+    "followUpMinutes": "{{count}} minutes",
+    "followUpNote": "Une seconde notification demande « Avez-vous pris… ? » si la prise n'est pas cochée ; l'heure prescrite ne change pas. Réglage gardé sur ce téléphone seulement."
   },
   "bot": {
     "title": "CrohnBot",

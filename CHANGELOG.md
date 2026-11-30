@@ -9,6 +9,9 @@ Première version utilisable (procédure de publication : `docs/MISE-EN-PRODUCTI
 ### Patient
 - Écrans **Ma maladie** (cycle féminin, arrêt du tabac), **Conseils** (carte tabac prioritaire),
   **Alimentation** (recettes, repères, carte des magasins), **Communauté**, **Journal privé**, **Calendrier**.
+- **Rappel de suivi « Avez-vous pris… ? »** si une prise n'est pas cochée après le délai choisi (30 à 120 minutes),
+  boutons « Pris » et « Pas encore » (un seul nouveau suivi), rien dans la plage de silence ; l'heure prescrite ne
+  change pas ; désactivé par défaut (#204).
 - **Mon suivi** : douleur, selles, humeur et observance des 30 derniers jours, en graphiques accessibles (#111).
 - **Médicaments** : génération des prises, suivi de l'observance, **rappels** par notifications locales Android ;
   nom du médicament jamais tronqué (#100) ; heures sur 24 h dans les quatre langues, pour ne pas confondre 8 h et
