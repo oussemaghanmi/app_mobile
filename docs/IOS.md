@@ -41,3 +41,13 @@ en français et en arabe et publie les captures (artefact **`captures-ios`** de 
   `AppDelegate.swift` transmet déjà les liens à Capacitor.
 - Rappels médicamenteux : `@capacitor/local-notifications` demande l'autorisation au premier rappel, comme sur
   Android 13+ ; **pas encore essayé sur un iPhone**.
+
+## Apple Santé (HealthKit, #148)
+- Extension locale `native/croncare-health` (CocoaPods, installée et enregistrée par `npx cap sync ios`), capacité
+  HealthKit (`ios/App/App/App.entitlements`) et description d'usage `NSHealthShareUsageDescription` (`Info.plist`).
+- **Non vérifié** : la signature avec un identifiant Apple gratuit (« Personal Team ») et la capacité HealthKit. Si Xcode
+  refuse de signer, retirer temporairement `CODE_SIGN_ENTITLEMENTS` pour un essai sans Apple Santé, ou utiliser le
+  compte Apple Developer (#144).
+- Essai : Santé → ajouter une fréquence cardiaque et une tension à la main, puis Paramètres de CronCare → « Importer
+  depuis Apple Santé ». Refuser l'accès doit afficher l'aide (« vérifiez Réglages → Santé → Accès aux données »).
+

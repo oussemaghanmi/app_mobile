@@ -1055,7 +1055,15 @@
     "stopText": "Plus aucune mesure ne sera copiée. Les mesures déjà importées restent ; vous pouvez les supprimer dans « Mes mesures ». Health Connect va s'ouvrir pour retirer les autorisations.",
     "denied": "Aucune autorisation accordée : rien n'est importé. Vous pouvez les accorder dans Health Connect.",
     "unavailable": "Health Connect n'est pas disponible sur ce téléphone (Android 14 ou plus récent nécessaire).",
-    "report": "{{imported}} mesure(s) importée(s), {{ignored}} ignorée(s)."
+    "report": "{{imported}} mesure(s) importée(s), {{ignored}} ignorée(s).",
+    "ios": {
+      "title": "Importer depuis Apple Santé",
+      "text": "Les mesures enregistrées par votre montre et vos appareils dans l'application Santé peuvent être copiées dans CronCare.",
+      "unavailable": "Apple Santé n'est pas disponible sur cet appareil.",
+      "stopText": "Plus aucune mesure ne sera copiée. Les mesures déjà importées restent ; vous pouvez les supprimer dans « Mes mesures ». Les réglages vont s'ouvrir : retirez l'accès dans Santé → Accès aux données.",
+      "denied": "Aucun type choisi : rien n'est importé.",
+      "empty": "Aucune donnée lue : si vous avez des mesures dans Santé, vérifiez dans Réglages → Santé → Accès aux données que CronCare est autorisée (Apple ne dit pas à l'application si l'accès est refusé)."
+    }
   },
   "treatments": {
     "title": "Mes traitements",
