@@ -768,7 +768,7 @@
     "info": {
       "what": "Envoyé : seulement « sortie » ou « retour » pour la zone, sans votre position.",
       "who": "Prévenus : vos proches qui reçoivent vos alertes, et vos soignants si vous l'avez choisi.",
-      "always": "Le téléphone demandera la position « Toujours autoriser » : les zones du système en ont besoin, même application fermée.",
+      "always": "Le téléphone demandera la position « Toujours » (« Toujours autoriser » sur Android) : la surveillance des zones en a besoin, même application fermée.",
       "limits": "La détection peut prendre quelques minutes. Il faut Internet pour prévenir vos proches : sans réseau, l'alerte part au retour de la connexion.",
       "stop": "Vous pouvez arrêter à tout moment ici ; la déconnexion arrête aussi la surveillance."
     },

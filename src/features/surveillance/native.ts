@@ -1,5 +1,5 @@
 // Extension native « ZoneMonitor » (Android, #119) : zones du système, transitions application fermée, envoi à
-// zone-event avec la clé de surveillance. iOS : #147.
+// zone-event avec la clé de surveillance. iOS (#147) : native/croncare-zones, même interface.
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import type { MonitorStatus, NativeZone } from './logic';
 
@@ -24,7 +24,8 @@ export interface ZoneMonitorPlugin {
 
 export const ZoneMonitor = registerPlugin<ZoneMonitorPlugin>('ZoneMonitor');
 
-export const zoneMonitoringSupported = () => Capacitor.getPlatform() === 'android';
+/** Android (#119) et iOS (#147) : même extension « ZoneMonitor », même interface. */
+export const zoneMonitoringSupported = () => ['android', 'ios'].includes(Capacitor.getPlatform());
 
 /** Adresse du projet et clé anon PUBLIQUE (déjà dans l'application) : la passerelle exige un JWT. */
 export const projectConfig = () => ({

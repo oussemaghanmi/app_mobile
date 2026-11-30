@@ -768,7 +768,7 @@
     "info": {
       "what": "Sent: only \"exit\" or \"return\" for the zone, without your location.",
       "who": "Notified: your loved ones who receive your alerts, and your caregivers if you chose so.",
-      "always": "The phone will ask for location \"Allow all the time\": system zones need it, even with the app closed.",
+      "always": "The phone will ask for location \"Always\" (\"Allow all the time\" on Android): zone monitoring needs it, even with the app closed.",
       "limits": "Detection can take a few minutes. Internet is needed to notify your loved ones: without a network, the alert is sent when the connection returns.",
       "stop": "You can stop at any time here; signing out also stops monitoring."
     },

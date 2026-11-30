@@ -9,6 +9,9 @@ Première version utilisable (procédure de publication : `docs/MISE-EN-PRODUCTI
 ### Patient
 - Écrans **Ma maladie** (cycle féminin, arrêt du tabac), **Conseils** (carte tabac prioritaire),
   **Alimentation** (recettes, repères, carte des magasins), **Communauté**, **Journal privé**, **Calendrier**.
+- **Surveillance des zones sur iPhone** : régions de Core Location (20 au plus, les plus proches), sortie et retour
+  signalés application fermée avec la clé de surveillance, file d'envoi hors réseau, alarme locale ; même écran et
+  même parcours qu'Android (#147).
 - **Import depuis Apple Santé** (iOS, HealthKit) : mêmes types, même parcours que Health Connect ; quand rien n'est lu,
   aide pour vérifier l'accès (Apple ne signale pas un refus) (#148).
 - **Import depuis Health Connect** (Android 14 et plus) : fréquence cardiaque, tension, glycémie, saturation, température,

@@ -122,3 +122,33 @@ describe('arrêt et mise à jour (#119)', () => {
     });
   });
 });
+
+describe('iOS : 20 régions au plus, les plus proches (#147)', () => {
+  it('distance : environ 1,11 km pour 0,01° de latitude', async () => {
+    const { distanceMeters } = await import('./logic');
+    expect(Math.round(distanceMeters({ lat: 36.8, lng: 10.18 }, { lat: 36.81, lng: 10.18 }) / 10)).toBe(111);
+  });
+
+  it('plus de 20 zones et une position connue : les 20 plus proches (par le bord), dans l’ordre', async () => {
+    const { nearestZones } = await import('./logic');
+    const zones = Array.from({ length: 25 }, (_, i) => ({
+      id: `z${i}`,
+      lat: 36.8 + i * 0.01,
+      lng: 10.18,
+      radius: 100,
+    }));
+    const near = { lat: 36.8 + 24 * 0.01, lng: 10.18 }; // près de la dernière zone
+    const kept = nearestZones(zones, near);
+    expect(kept).toHaveLength(20);
+    expect(kept[0].id).toBe('z24');
+    expect(kept.map((z) => z.id)).not.toContain('z0');
+  });
+
+  it('20 zones ou moins, ou aucune position : inchangé (20 premières)', async () => {
+    const { nearestZones } = await import('./logic');
+    const few = [{ id: 'a', lat: 1, lng: 1, radius: 100 }];
+    expect(nearestZones(few, { lat: 0, lng: 0 })).toEqual(few);
+    const many = Array.from({ length: 25 }, (_, i) => ({ id: `z${i}`, lat: i, lng: 0, radius: 100 }));
+    expect(nearestZones(many).map((z) => z.id)).toEqual(many.slice(0, 20).map((z) => z.id));
+  });
+});
