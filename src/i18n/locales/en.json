@@ -1057,6 +1057,14 @@
     "denied": "No permission granted: nothing is imported. You can grant them in Health Connect.",
     "unavailable": "Health Connect is not available on this phone (Android 14 or newer required).",
     "report": "{{imported}} measurement(s) imported, {{ignored}} ignored.",
+    "ios": {
+      "title": "Import from Apple Health",
+      "text": "Measurements recorded by your watch and devices in the Health app can be copied into CronCare.",
+      "unavailable": "Apple Health is not available on this device.",
+      "stopText": "No more measurements will be copied. Measurements already imported stay; you can delete them in \"My measurements\". Settings will open: remove access in Health → Data Access.",
+      "denied": "No type chosen: nothing is imported.",
+      "empty": "No data read: if you have measurements in Health, check in Settings → Health → Data Access that CronCare is allowed (Apple does not tell the app when access is denied)."
+    },
     "partialDenied": "Some permissions were withdrawn: {{types}}. They can be changed in Health Connect."
   },
   "treatments": {
@@ -1133,7 +1141,7 @@
     "subtitle": "Measurement sources and imported data",
     "control": "You stay in control of your health data: see where your measurements come from, stop a connection, delete what was imported.",
     "sources": "Phone sources",
-    "webOnly": "Available in the Android app. On the web, no device source is available.",
+    "webOnly": "Available in the Android or iPhone app. On the web, no device source is available.",
     "unavailable": "Importing measurements is not yet available on this device.",
     "imported": "Imported measurements",
     "importedHelp": "Measurements you entered by hand are never deleted from this screen.",

@@ -7,7 +7,7 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { intlLocale } from '@/lib/format';
 import { deleteImported } from '@/features/mesures/api';
-import { healthConnectSupported } from '@/features/mesures/healthConnect';
+import { currentHealthStore } from '@/features/mesures/healthStore';
 import { HealthImportSection } from '@/features/mesures/components/HealthImportSection';
 import { deleteDevice, type RegisteredDevice } from '../api';
 import { useDevices, useImportedCounts } from '../hooks';
@@ -15,11 +15,11 @@ import { useDevices, useImportedCounts } from '../hooks';
 /**
  * « Mes appareils » (#126) : les sources de mesures, ce qui a été importé, et la suppression, sous le contrôle de la
  * personne. Les mesures saisies à la main ne sont JAMAIS supprimées d'ici (seules les sources d'import le sont) ;
- * toute suppression est définitive et demande une confirmation (règle 8). Sur le web ou sur iOS, aucun adaptateur
- * n'existe encore : l'écran le dit au lieu d'échouer.
+ * toute suppression est définitive et demande une confirmation (règle 8). Sur le web, aucun magasin de santé
+ * n'existe : l'écran le dit au lieu d'échouer.
  */
 export default function DevicesScreen({
-  supported = healthConnectSupported(),
+  supported = currentHealthStore() !== null,
   platform = Capacitor.getPlatform(),
 }: {
   supported?: boolean;

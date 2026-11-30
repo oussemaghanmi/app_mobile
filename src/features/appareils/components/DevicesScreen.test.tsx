@@ -17,7 +17,7 @@ vi.mock('../api', () => ({ deleteDevice }));
 vi.mock('@/features/mesures/components/HealthImportSection', () => ({
   HealthImportSection: () => <section aria-label="Import Health Connect">import</section>,
 }));
-vi.mock('@/features/mesures/healthConnect', () => ({ healthConnectSupported: () => false }));
+vi.mock('@/features/mesures/healthStore', () => ({ currentHealthStore: () => null }));
 
 import DevicesScreen from './DevicesScreen';
 
@@ -45,15 +45,15 @@ beforeEach(() => {
 describe('<DevicesScreen />', () => {
   it('web : « Disponible dans l’application Android », aucune erreur, pas d’import', () => {
     renderScreen({ supported: false, platform: 'web' });
-    expect(screen.getByText(/Disponible dans l'application Android/)).toBeInTheDocument();
+    expect(screen.getByText(/Disponible dans l'application Android ou iPhone/)).toBeInTheDocument();
     expect(screen.queryByLabelText('Import Health Connect')).toBeNull();
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
-  it('iOS (aucun adaptateur) : non disponible sur cet appareil, sans promesse inventée', () => {
-    renderScreen({ supported: false, platform: 'ios' });
+  it('plateforme sans magasin de santé (ni web, ni Android, ni iPhone) : non disponible, sans promesse inventée', () => {
+    renderScreen({ supported: false, platform: 'electron' });
     expect(screen.getByText(/pas encore disponible sur cet appareil/)).toBeInTheDocument();
-    expect(screen.queryByText(/application Android/)).toBeNull();
+    expect(screen.queryByText(/application Android ou iPhone/)).toBeNull();
   });
 
   it('Android : la configuration de l’import est affichée', () => {

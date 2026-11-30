@@ -70,6 +70,18 @@ describe('HealthImportSection (#124)', () => {
     expect(a.openSettings).toHaveBeenCalled();
   });
 
+  it('Apple Santé : titre propre, et aide quand rien n’est lu (jamais « pas de mesure »)', async () => {
+    const a = { ...adapter({ grant: ['heart_rate'] }), source: 'health_kit' as const };
+    const sync = vi.fn(async () => ({ imported: 0, unknownType: 0, invalid: 0, duplicates: 0 }));
+    render(<HealthImportSection supported adapter={a} sync={sync} />);
+    expect(await screen.findByRole('heading', { name: 'Importer depuis Apple Santé' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: "Configurer l'import" }));
+    await userEvent.click(screen.getByRole('button', { name: "J'ai compris, autoriser la lecture" }));
+    expect(
+      await screen.findByText(/Santé → Accès aux données que CronCare est autorisée/),
+    ).toBeInTheDocument();
+  });
+
   it('axe : aucune violation sérieuse', async () => {
     const { container } = render(<HealthImportSection supported adapter={adapter()} />);
     await userEvent.click(await screen.findByRole('button', { name: "Configurer l'import" }));
