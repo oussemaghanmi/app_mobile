@@ -884,6 +884,76 @@ export type Database = {
           },
         ];
       };
+      prescription_versions: {
+        Row: {
+          active: boolean;
+          changed_by: string | null;
+          dosage: string;
+          end_date: string | null;
+          id: string;
+          medication: string;
+          patient_id: string;
+          prescription_id: string;
+          replaced_at: string;
+          start_date: string;
+          times_of_day: string[];
+          valid_from: string;
+          version: number;
+        };
+        Insert: {
+          active: boolean;
+          changed_by?: string | null;
+          dosage: string;
+          end_date?: string | null;
+          id?: string;
+          medication: string;
+          patient_id: string;
+          prescription_id: string;
+          replaced_at?: string;
+          start_date: string;
+          times_of_day: string[];
+          valid_from: string;
+          version: number;
+        };
+        Update: {
+          active?: boolean;
+          changed_by?: string | null;
+          dosage?: string;
+          end_date?: string | null;
+          id?: string;
+          medication?: string;
+          patient_id?: string;
+          prescription_id?: string;
+          replaced_at?: string;
+          start_date?: string;
+          times_of_day?: string[];
+          valid_from?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'prescription_versions_changed_by_fkey';
+            columns: ['changed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'prescription_versions_patient_id_fkey';
+            columns: ['patient_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'prescription_versions_prescription_id_fkey';
+            columns: ['prescription_id'];
+            isOneToOne: false;
+            referencedRelation: 'prescriptions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       prescriptions: {
         Row: {
           active: boolean;
