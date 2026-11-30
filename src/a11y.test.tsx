@@ -1,6 +1,7 @@
 // Audit d'accessibilité automatisé (issue #40) : aucun écran principal ne doit présenter de violation
 // axe de niveau « serious » ou « critical ». Les données sont simulées ; seule la structure est jugée.
 import { render, screen, type RenderResult } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { seriousViolations } from '@/test/axe';
@@ -17,6 +18,8 @@ import ScanDeviceScreen from '@/features/appareils/components/ScanDeviceScreen';
 import Settings from '@/features/settings/components/Settings';
 import PatientRecord from '@/features/professional/components/PatientRecord';
 import TrackingScreen from '@/features/suivi/components/TrackingScreen';
+import ExperimentsScreen from '@/features/miniexperiences/components/ExperimentsScreen';
+import ExperimentDetail from '@/features/miniexperiences/components/ExperimentDetail';
 
 const now = new Date();
 const iso = (hours: number) => new Date(now.getTime() + hours * 3_600_000).toISOString();
@@ -157,6 +160,32 @@ vi.mock('@/features/communaute/api', () => ({
 
 vi.mock('@/features/crohnbot/api', () => ({ askCrohnBot: vi.fn() }));
 
+vi.mock('@/features/miniexperiences/api', () => {
+  const exp = {
+    id: 'e1',
+    habit: 'daily_walk',
+    outcome: 'pain',
+    startDate: '2026-11-20',
+    periodDays: 7,
+    washoutDays: 1,
+    schedule: ['A', 'B', 'B', 'A'],
+    status: 'active',
+  };
+  return {
+    listExperiments: () => Promise.resolve([exp]),
+    getExperiment: () => Promise.resolve(exp),
+    experimentResult: () =>
+      Promise.resolve({
+        nWith: 12,
+        nWithout: 11,
+        meanWith: 2.5,
+        meanWithout: 5.25,
+        probBetter: 0.991,
+        autocorrelation: 0.3,
+        verdict: 'likely_better',
+      }),
+  };
+});
 vi.mock('@/features/suivi/hooks', () => ({
   useTracking: () => ({
     days: ['2026-11-22', '2026-11-23', '2026-11-24'],
@@ -304,6 +333,23 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
     // La langue active est annoncée aux lecteurs d'écran, pas seulement mise en gras.
     expect(screen.getByRole('button', { name: 'Français' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('Mes mini-expériences (liste, formulaire ouvert)', async () => {
+    const { container } = inRouter(<ExperimentsScreen />);
+    await screen.findByRole('link', { name: /Marche quotidienne/ });
+    await userEvent.click(screen.getByRole('button', { name: 'Nouvelle mini-expérience' }));
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Détail d’une mini-expérience (résultat, explication dépliée)', async () => {
+    const { container } = inRouter(
+      <ExperimentDetail />,
+      '/patient/experiments/:id',
+      '/patient/experiments/e1',
+    );
+    await userEvent.click(await screen.findByRole('button', { name: 'Pourquoi je vois ça ?' }));
+    expect(await seriousViolations(container)).toEqual([]);
   });
 
   it('Mon suivi', async () => {
