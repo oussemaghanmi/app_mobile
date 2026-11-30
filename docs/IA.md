@@ -18,7 +18,7 @@ enverrait des données à un fournisseur de modèle attend la réponse aux quest
 | Sortie | Variable, sens (`higher`, `lower`), score, médianes récente et de référence, nombre de jours : de quoi afficher « Pourquoi je vois ça ? » |
 | Évaluation | `supabase/tests/changement_habitude.test.sql`, sur données simulées : série stable bruitée sur **8 semaines glissantes → 0 fausse alerte** ; hausse nette de la douleur et baisse de l'observance → signal sur ces variables seulement ; historique court → rien |
 | Limites | Détecte un écart par rapport à **sa propre** habitude, pas un état de santé ; dépend de la régularité des saisies ; 5 jours d'écart sont nécessaires avant un signal ; ne dit rien des causes. Le banc n'utilise que des données simulées : à mesurer sur des données réelles consenties avant toute conclusion |
-| Affichage | Écran et interrupteur : #166 (au plus un signal par semaine, renvoi vers le médecin) |
+| Affichage (#166) | Carte « Vos 5 derniers jours » en tête de « Mon suivi » : variables en cause et sens (« au-dessus » / « en dessous de votre habitude »), étiquette « calcul automatique », « Pourquoi je vois ça ? » (données, méthode, nombres, limites), renvoi vers le médecin ou l'infirmier (`TODO(validation-médicale)` sur le texte), **aucun mot de risque, de diagnostic ni de cause**. **Au plus un signal par semaine** : le jour où il est montré est mémorisé sur l'appareil ; il reste visible ce jour-là, puis caché 6 jours. Rien quand la base ne signale rien, ou si le calcul échoue. **Interrupteur** dans Paramètres, activé par défaut, **enregistré sur l'appareil et par compte** (pas en base : il ne suit pas la personne sur un autre téléphone) ; éteint, le calcul n'est même pas demandé |
 
 ### Historique du réglage
 Le premier banc a trouvé **3 fausses alertes sur 168 calculs** : sur une note entière, l'écart absolu médian tombe à 0
@@ -38,7 +38,7 @@ Le plancher égal à la résolution de l'échelle a ramené ce nombre à **0**, 
 | Verdict | `insufficient` (moins de 5 jours d'un côté : aucune probabilité affichée), `likely_better` (≥ 0,975), `likely_worse` (≤ 0,025), sinon `little_difference`, dit honnêtement. Seuils **statistiques**, sans valeur médicale |
 | Évaluation | `supabase/tests/mini_experiences.test.sql`, données simulées : effet net (douleur 2 contre 6) → `likely_better` avec p ≥ 0,99 ; aucun effet → `little_difference` ; banc de **200 expériences sans effet → au plus 8 % de fausses conclusions** |
 | Limites | Une expérience courte et des symptômes qui fluctuent donnent souvent « peu de différence » ; un effet qui dure au-delà de la période suivante (pas de vrai lavage) brouille la comparaison ; aucun lien de cause n'est affirmé au-delà de l'expérience elle-même |
-| Affichage | Écran : #175 |
+| Affichage (#175) | `/patient/experiments` (lien dans « Mon suivi ») : liste, création (habitude de la **liste fermée**, critère, début, durée de 3 à 14 jours, 1 à 4 séries), détail avec calendrier « avec / sans », consigne du jour (dont le jour de transition non compté) et résultat de `n1_experiment_result()` : verdict en toutes lettres, moyennes avec leur nombre de jours, **probabilité jamais affichée comme 100 % ni 0 %** (« plus de 99 % », « moins de 1 % »), « pas assez de saisies » sans aucune probabilité, « peu de différence » dit honnêtement. Texte permanent « Il ne s'agit pas d'un avis médical ; parlez de tout changement à votre médecin » (`TODO(validation-médicale)`), étiquette « calcul automatique », « Pourquoi je vois ça ? ». Arrêt, fin et suppression avec confirmation |
 
 ### Historique du réglage
 Avec des seuils 0,9 et 0,1, le banc a trouvé **18 % de fausses conclusions** sur 300 expériences simulées sans effet
@@ -69,7 +69,7 @@ Avec des seuils 0,9 et 0,1, le banc a trouvé **18 % de fausses conclusions** su
 | | |
 |---|---|
 | Où | Base documentaire : migration `0028_notices_medicaments.sql` (#199) ; explication : *à compléter (#200)* |
-| Corpus | *à décider (#198)* — aucune base publique tunisienne de notices trouvée. Aujourd'hui : **documents de démonstration inventés** seulement (`supabase/demo-notices/`) |
+| Corpus | **Notices fournies et validées par l'équipe soignante** (ADR-0025, décision #198) ; base française exclue pour l'instant. Aujourd'hui : **documents de démonstration inventés** seulement (`supabase/demo-notices/`), en attendant la liste et les textes de l'équipe |
 | Données utilisées | Documents de **référence** (notices), non personnels ; pour l'explication (#200) : question, nom du médicament, extraits du document |
 | Données envoyées hors de la base | Base documentaire : **aucune**. Explication : *à compléter (#200)* |
 | Noms de médicaments | **jamais traduits par le modèle** : ils viennent du glossaire validé par une personne (`docs/glossaire-medicaments.md`, ADR-0023, #210) ; nom latin toujours, forme arabe seulement si elle est validée |

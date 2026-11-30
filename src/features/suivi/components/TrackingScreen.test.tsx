@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import TrackingScreen from './TrackingScreen';
 import type { AsyncState } from '@/lib/useAsync';
+import type { HabitChange } from '../habit';
 
 const ok = <T,>(data: T): AsyncState<T> => ({ data, loading: false, error: null, reload: vi.fn() });
 let data: ReturnType<typeof makeData>;
@@ -26,6 +27,11 @@ const makeData = (withValues: boolean) => ({
   ),
 });
 vi.mock('../hooks', () => ({ useTracking: () => data }));
+let habit: HabitChange[] = [];
+vi.mock('../habitHooks', () => ({ useHabitChanges: () => habit }));
+vi.mock('@/features/auth/AuthProvider', () => ({
+  useAuth: () => ({ profile: { id: 'p1', role: 'patient' } }),
+}));
 
 const renderScreen = () =>
   render(
@@ -35,6 +41,34 @@ const renderScreen = () =>
   );
 
 describe('<TrackingScreen />', () => {
+  beforeEach(() => {
+    habit = [];
+  });
+
+  it('montre la carte « Vos 5 derniers jours » quand un signal existe, avant les graphiques', () => {
+    data = makeData(true);
+    habit = [
+      {
+        variable: 'pain',
+        direction: 'higher',
+        score: 3,
+        recentMedian: 6,
+        referenceMedian: 3,
+        recentDays: 5,
+        referenceDays: 20,
+      },
+    ];
+    renderScreen();
+    expect(screen.getByRole('region', { name: 'Vos 5 derniers jours' })).toBeInTheDocument();
+    expect(screen.getByText('Douleur : au-dessus de votre habitude')).toBeInTheDocument();
+  });
+
+  it('sans signal, aucune carte (silence)', () => {
+    data = makeData(true);
+    renderScreen();
+    expect(screen.queryByRole('region', { name: 'Vos 5 derniers jours' })).not.toBeInTheDocument();
+  });
+
   it('affiche les 3 graphiques légendés et l’observance, à partir des saisies', () => {
     data = makeData(true);
     renderScreen();
