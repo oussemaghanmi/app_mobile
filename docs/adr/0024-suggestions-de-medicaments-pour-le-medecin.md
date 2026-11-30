@@ -10,7 +10,7 @@ Amal demande une liste qui propose les noms qui **commencent** par les lettres t
 qui **apprend** un nouveau nom pour la fois suivante. Le glossaire validé existe (0030, ADR-0023).
 
 ## Décision
-1. **Lien explicite** `prescriptions.glossary_id` (nullable, migration 0032). Choisir une suggestion renseigne le lien ;
+1. **Lien explicite** `prescriptions.glossary_id` (nullable, migration 0033). Choisir une suggestion renseigne le lien ;
    la base aligne alors `medication` sur le nom latin du glossaire (même clé `drug_name_key` exigée, sinon refus). Si
    le médecin change le nom sans changer le lien, le lien tombe. Les prescriptions antérieures restent à `null` : aucun
    rapprochement n'est deviné. Le lien est archivé dans `prescription_versions` (0029) et exporté.
