@@ -93,7 +93,8 @@
     "aboutText": "CronCare supports Crohn's disease patients in Tunisia. Final-year project.",
     "logout": "Sign out",
     "exportError": "The export failed. Your data was not downloaded. Please try again later.",
-    "deleteAccountHasHistory": "Your account contains prescriptions or notes that are part of patients' records, so it cannot be deleted here. Please contact the CronCare team."
+    "deleteAccountHasHistory": "Your account contains prescriptions or notes that are part of patients' records, so it cannot be deleted here. Please contact the CronCare team.",
+    "circleLink": "My care circle"
   },
   "pro": {
     "patients": "My patients",
@@ -709,6 +710,49 @@
       "unavailable": "Monitoring could not start: check that the phone's location is on.",
       "stopped": "Monitoring stopped.",
       "error": "Something went wrong. Please try again later."
+    }
+  },
+  "circle": {
+    "title": "My care circle",
+    "subtitle": "Your relatives and your safety alerts",
+    "intro": "Relatives you invite receive your safety alerts and, only during an alert, your location. They see nothing else: not your medication, symptoms, measurements or journal. You can remove anyone at any time.",
+    "members": "My relatives",
+    "noMembers": "No one in your circle yet.",
+    "receivesAlerts": "Receives my alerts",
+    "revoked": "Access removed",
+    "remove": "Remove",
+    "removeLabel": "Remove {{name}} from my circle",
+    "removeTitle": "Remove {{name}}?",
+    "removeText": "{{name}} will no longer receive your alerts or your location, immediately. To come back, you will need to invite them again.",
+    "invite": "Invite a relative",
+    "inviteAlerts": "This person receives my alerts",
+    "createCode": "Create an invitation code",
+    "codeTitle": "Invitation code",
+    "codeOnce": "This code is shown only once. Give it to your relative yourself: it is valid for 72 hours and can be used once.",
+    "copy": "Copy the code",
+    "copied": "Code copied.",
+    "pending": "Pending invitations",
+    "pendingItem": "Valid until {{date}}",
+    "cancelInvitation": "Cancel the invitation",
+    "cancelTitle": "Cancel this invitation?",
+    "cancelText": "The code will stop working. You can create a new one.",
+    "join": "Join a relative's circle",
+    "joinHelp": "Enter the code your relative gave you.",
+    "joinInfo": "By joining a circle, you receive this person's alerts and see their location only during an alert. You see nothing else.",
+    "codeLabel": "Invitation code",
+    "joinAction": "Join",
+    "joined": "You joined a circle.",
+    "following": "People I follow",
+    "noFollowing": "You are not following anyone yet.",
+    "leave": "Leave",
+    "leaveLabel": "Leave {{name}}'s circle",
+    "leaveTitle": "Leave {{name}}'s circle?",
+    "leaveText": "You will no longer receive their alerts. To come back, they will need to invite you again.",
+    "someone": "this person",
+    "errors": {
+      "invalidCode": "This code is not valid, has expired or has already been used.",
+      "ownCircle": "You cannot join your own circle.",
+      "tooMany": "Too many pending invitations (10 at most). Cancel one before creating another."
     }
   }
 }

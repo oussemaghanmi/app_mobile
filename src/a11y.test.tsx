@@ -15,6 +15,7 @@ import SosScreen from '@/features/sos/components/SosScreen';
 import CheckinScreen from '@/features/verification/components/CheckinScreen';
 import ScanDeviceScreen from '@/features/appareils/components/ScanDeviceScreen';
 import Settings from '@/features/settings/components/Settings';
+import CircleScreen from '@/features/cercle/components/CircleScreen';
 import PatientRecord from '@/features/professional/components/PatientRecord';
 import TrackingScreen from '@/features/suivi/components/TrackingScreen';
 
@@ -166,6 +167,29 @@ vi.mock('@/features/suivi/hooks', () => ({
   }),
 }));
 
+vi.mock('@/features/cercle/api', () => ({
+  listCircle: () =>
+    Promise.resolve([
+      {
+        circleId: 'c1',
+        iAmPatient: true,
+        firstName: 'Sami',
+        lastName: 'B',
+        status: 'accepted',
+        receivesAlerts: true,
+      },
+      {
+        circleId: 'c2',
+        iAmPatient: false,
+        firstName: 'Leila',
+        lastName: 'T',
+        status: 'accepted',
+        receivesAlerts: true,
+      },
+    ]),
+  listPendingInvitations: () =>
+    Promise.resolve([{ id: 'i1', receivesAlerts: true, expiresAt: '2026-12-01T10:00:00Z' }]),
+}));
 vi.mock('@/features/settings/api', () => ({
   updateProfile: vi.fn(),
   exportMyData: vi.fn(),
@@ -294,6 +318,12 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
   it('Ajouter un appareil', async () => {
     const { container } = inRouter(<ScanDeviceScreen />);
     await screen.findByRole('heading', { level: 1 });
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Cercle de soins', async () => {
+    const { container } = inRouter(<CircleScreen />);
+    await screen.findByText('Sami B');
     expect(await seriousViolations(container)).toEqual([]);
   });
 
