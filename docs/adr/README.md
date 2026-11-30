@@ -27,3 +27,4 @@ nouveau qui le remplace (statut « Remplacé par ADR-XXXX »).
 | [0020](0020-detection-sur-le-telephone-alerte-par-internet.md) | Sécurité du patient : détection sur le téléphone, alerte par Internet, position effacée à la fin de l'incident | Accepté |
 | [0021](0021-cle-de-surveillance-des-zones.md) | Clé de surveillance : signaler une sortie de zone application fermée | Accepté |
 | [0022](0022-reprise-de-fonctions-ia-lot-8.md) | Lot 8 : voix, « Mon traitement expliqué », rappels de suivi (reprise partielle de 0019, provisoire) | Accepté (provisoire) |
+| [0023](0023-glossaire-valide-des-noms-de-medicaments.md) | Glossaire validé des noms de médicaments : jamais de traduction ni de recherche web par l'application (provisoire) | Accepté (provisoire) |

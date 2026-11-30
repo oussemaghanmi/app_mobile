@@ -72,6 +72,7 @@ Avec des seuils 0,9 et 0,1, le banc a trouvé **18 % de fausses conclusions** su
 | Corpus | *à décider (#198)* — aucune base publique tunisienne de notices trouvée. Aujourd'hui : **documents de démonstration inventés** seulement (`supabase/demo-notices/`) |
 | Données utilisées | Documents de **référence** (notices), non personnels ; pour l'explication (#200) : question, nom du médicament, extraits du document |
 | Données envoyées hors de la base | Base documentaire : **aucune**. Explication : *à compléter (#200)* |
+| Noms de médicaments | **jamais traduits par le modèle** : ils viennent du glossaire validé par une personne (`docs/glossaire-medicaments.md`, ADR-0023, #210) ; nom latin toujours, forme arabe seulement si elle est validée |
 | Jamais utilisé | `private_journal`, identité, autres données de santé ; aucune ligne de la base documentaire n'est liée à un patient (`export_my_data()` inchangé) |
 | Versions | Une nouvelle version **ne remplace pas** l'ancienne (`superseded`, lisible) ; passages publiés immuables ; `document_for(nom, date)` donne la version valable à la date d'une ordonnance (avant la première version : la plus ancienne, signalée `is_exact = false`) |
 | Médicament ↔ document | Correspondance **explicite** (`medication_aliases`, validée par une personne) ; **aucun rapprochement approximatif** : sans correspondance, aucun document, et l'explication dit qu'elle ne sait pas |

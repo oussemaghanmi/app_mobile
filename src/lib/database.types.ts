@@ -542,6 +542,75 @@ export type Database = {
         };
         Relationships: [];
       };
+      drug_glossary: {
+        Row: {
+          active_ingredient: string | null;
+          arabic_kind: string | null;
+          arabic_name: string | null;
+          created_at: string;
+          created_by: string | null;
+          french_name: string | null;
+          id: string;
+          latin_name: string;
+          name_key: string;
+          replaced_by: string | null;
+          source: string;
+          source_url: string | null;
+          status: string;
+          validated_at: string | null;
+          validated_by: string | null;
+        };
+        Insert: {
+          active_ingredient?: string | null;
+          arabic_kind?: string | null;
+          arabic_name?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          french_name?: string | null;
+          id?: string;
+          latin_name: string;
+          name_key: string;
+          replaced_by?: string | null;
+          source: string;
+          source_url?: string | null;
+          status?: string;
+          validated_at?: string | null;
+          validated_by?: string | null;
+        };
+        Update: {
+          active_ingredient?: string | null;
+          arabic_kind?: string | null;
+          arabic_name?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          french_name?: string | null;
+          id?: string;
+          latin_name?: string;
+          name_key?: string;
+          replaced_by?: string | null;
+          source?: string;
+          source_url?: string | null;
+          status?: string;
+          validated_at?: string | null;
+          validated_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'drug_glossary_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'drug_glossary_replaced_by_fkey';
+            columns: ['replaced_by'];
+            isOneToOne: false;
+            referencedRelation: 'drug_glossary';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       health_devices: {
         Row: {
           connection: string;
@@ -1676,6 +1745,7 @@ export type Database = {
           version: number;
         }[];
       };
+      drug_name_key: { Args: { p_name: string }; Returns: string };
       export_my_data: { Args: Record<PropertyKey, never>; Returns: Json };
       forget_device_tokens: { Args: { p_tokens: string[] }; Returns: number };
       generate_intakes: { Args: { p_days?: number }; Returns: number };
