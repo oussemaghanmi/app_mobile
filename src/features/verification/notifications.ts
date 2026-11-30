@@ -4,6 +4,7 @@
 // l'heure de Tunis, notification et serveur peuvent être décalés (à dire dans les réglages si besoin).
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
+import { registerActionType } from '@/lib/notificationActions';
 import { inQuietWindow, parseTime } from './schedule';
 
 /** Identifiant réservé (int32), exclu de l'annulation des rappels de médicaments. */
@@ -48,17 +49,13 @@ export async function scheduleCheckinNotification(
   if (minute === null) return false;
   const { display } = await LocalNotifications.requestPermissions();
   if (display !== 'granted') return false;
-  await LocalNotifications.registerActionTypes({
-    types: [
-      {
-        id: CHECKIN_ACTION_TYPE,
-        actions: [
-          // Les deux boutons ouvrent l'application : la réponse doit atteindre le serveur (hors application, le code
-          // de l'application ne s'exécute pas de façon fiable).
-          { id: 'ok', title: texts.ok, foreground: true },
-          { id: 'help', title: texts.help, foreground: true },
-        ],
-      },
+  await registerActionType({
+    id: CHECKIN_ACTION_TYPE,
+    actions: [
+      // Les deux boutons ouvrent l'application : la réponse doit atteindre le serveur (hors application, le code
+      // de l'application ne s'exécute pas de façon fiable).
+      { id: 'ok', title: texts.ok, foreground: true },
+      { id: 'help', title: texts.help, foreground: true },
     ],
   });
   await cancelCheckinNotification();

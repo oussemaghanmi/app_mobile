@@ -465,6 +465,83 @@ export type Database = {
           },
         ];
       };
+      drug_document_passages: {
+        Row: {
+          body: string;
+          document_id: string;
+          id: string;
+          section: string;
+          seq: number;
+        };
+        Insert: {
+          body: string;
+          document_id: string;
+          id?: string;
+          section: string;
+          seq: number;
+        };
+        Update: {
+          body?: string;
+          document_id?: string;
+          id?: string;
+          section?: string;
+          seq?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'drug_document_passages_document_id_fkey';
+            columns: ['document_id'];
+            isOneToOne: false;
+            referencedRelation: 'drug_documents';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      drug_documents: {
+        Row: {
+          created_at: string;
+          document_date: string;
+          id: string;
+          language: string;
+          medication_key: string;
+          source: string;
+          source_url: string | null;
+          status: string;
+          title: string;
+          validated_at: string | null;
+          validated_by: string | null;
+          version: number;
+        };
+        Insert: {
+          created_at?: string;
+          document_date: string;
+          id?: string;
+          language?: string;
+          medication_key: string;
+          source: string;
+          source_url?: string | null;
+          status?: string;
+          title: string;
+          validated_at?: string | null;
+          validated_by?: string | null;
+          version: number;
+        };
+        Update: {
+          created_at?: string;
+          document_date?: string;
+          id?: string;
+          language?: string;
+          medication_key?: string;
+          source?: string;
+          source_url?: string | null;
+          status?: string;
+          title?: string;
+          validated_at?: string | null;
+          validated_by?: string | null;
+          version?: number;
+        };
+        Relationships: [];
+      };
       health_devices: {
         Row: {
           connection: string;
@@ -650,6 +727,27 @@ export type Database = {
             referencedColumns: ['id'];
           },
         ];
+      };
+      medication_aliases: {
+        Row: {
+          alias_key: string;
+          medication_key: string;
+          validated_at: string;
+          validated_by: string;
+        };
+        Insert: {
+          alias_key: string;
+          medication_key: string;
+          validated_at?: string;
+          validated_by: string;
+        };
+        Update: {
+          alias_key?: string;
+          medication_key?: string;
+          validated_at?: string;
+          validated_by?: string;
+        };
+        Relationships: [];
       };
       medication_intakes: {
         Row: {
@@ -1564,12 +1662,40 @@ export type Database = {
         Returns: Database['public']['Tables']['pending_checkins']['Row'][];
       };
       delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined };
+      document_for: {
+        Args: { p_at?: string; p_language?: string; p_medication: string };
+        Returns: {
+          document_date: string;
+          document_id: string;
+          is_exact: boolean;
+          medication_key: string;
+          source: string;
+          source_url: string | null;
+          status: string;
+          title: string;
+          version: number;
+        }[];
+      };
       export_my_data: { Args: Record<PropertyKey, never>; Returns: Json };
       forget_device_tokens: { Args: { p_tokens: string[] }; Returns: number };
       generate_intakes: { Args: { p_days?: number }; Returns: number };
       in_my_care_team: { Args: { p_profile: string }; Returns: boolean };
       in_my_circle: { Args: { p_patient: string }; Returns: boolean };
+      ingest_drug_document: {
+        Args: {
+          p_document_date: string;
+          p_language: string;
+          p_medication: string;
+          p_passages: Json;
+          p_source: string;
+          p_source_url: string;
+          p_title: string;
+          p_validated_by: string;
+        };
+        Returns: string;
+      };
       is_assigned_to: { Args: { p_patient: string }; Returns: boolean };
+      medication_key: { Args: { p_name: string }; Returns: string };
       monthly_adherence: { Args: { p_month?: string }; Returns: number };
       my_habit_changes: {
         Args: { p_threshold?: number; p_today?: string };
@@ -1606,6 +1732,10 @@ export type Database = {
       record_alert_dispatch: { Args: { p_event: string; p_recipients: number }; Returns: undefined };
       redeem_device_enrollment: { Args: { p_token: string }; Returns: string };
       register_device_token: { Args: { p_platform: string; p_token: string }; Returns: undefined };
+      search_passages: {
+        Args: { p_document: string; p_limit?: number; p_query: string };
+        Returns: { body: string; passage_id: string; rank: number; section: string; seq: number }[];
+      };
       start_checkin: {
         Args: Record<PropertyKey, never>;
         Returns: Database['public']['Tables']['pending_checkins']['Row'];
