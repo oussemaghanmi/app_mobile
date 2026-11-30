@@ -29,7 +29,6 @@ export function nameKey(name) {
 
 const len = (v) => String(v).trim().length;
 const blank = (v) => v === undefined || v === null || len(v) === 0;
-// eslint-disable-next-line no-control-regex
 const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
 
 /** Erreurs d'une entrée (liste de textes, vide si l'entrée est valide). */
