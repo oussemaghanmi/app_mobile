@@ -1749,6 +1749,7 @@ export type Database = {
       export_my_data: { Args: Record<PropertyKey, never>; Returns: Json };
       forget_device_tokens: { Args: { p_tokens: string[] }; Returns: number };
       generate_intakes: { Args: { p_days?: number }; Returns: number };
+      import_health_measurements: { Args: { p_rows: Json; p_source: string }; Returns: number };
       in_my_care_team: { Args: { p_profile: string }; Returns: boolean };
       in_my_circle: { Args: { p_patient: string }; Returns: boolean };
       ingest_drug_document: {
