@@ -1,6 +1,6 @@
 # ADR-0019 — Intelligence artificielle : socle explicable sans envoi de données, transparence, puis fonctions génératives après avis (décision provisoire)
 
-Statut : Accepté (provisoire, statut réglementaire et conformité à confirmer) · Date : 2026-11-29 · Décision #143
+Statut : Accepté (provisoire, statut réglementaire et conformité à confirmer), **partiellement remplacé par l'ADR-0022** (voix, rappels de suivi, explication des notices et ordonnances) · Date : 2026-11-29 · Décision #143
 
 ## Contexte
 L'équipe veut davantage d'intelligence artificielle et de science des données. #143 propose un catalogue en trois

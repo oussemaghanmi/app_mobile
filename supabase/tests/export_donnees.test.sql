@@ -1,7 +1,7 @@
 -- Tests de public.export_my_data() (migration 0013) : export complet des données de la personne connectée.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(42);
+select plan(43);
 
 create schema if not exists tests;
 create or replace function tests.create_user(p_id uuid, p_role public.app_role, p_name text)
@@ -142,6 +142,7 @@ select is((select jsonb_array_length(j->'profiles') from export_a), 1, 'profiles
 select is((select j->'profiles'->0->>'id' from export_a), '00000000-0000-0000-0000-0000000000a1', 'profiles : la bonne personne');
 select is((select jsonb_array_length(j->'care_assignments') from export_a), 2, 'care_assignments : ses 2 soignants');
 select is((select jsonb_array_length(j->'prescriptions') from export_a), 1, 'prescriptions');
+select ok((select j->'prescriptions'->0 ? 'missed_dose_note' from export_a), 'prescriptions : la note « si prise oubliée » est exportée (0027)');
 select is((select jsonb_array_length(j->'medication_intakes') from export_a), 1, 'medication_intakes');
 select is((select jsonb_array_length(j->'mood_logs') from export_a), 1, 'mood_logs');
 select is((select j->'symptom_logs'->0->>'notes' from export_a), 'symptome-A', 'symptom_logs');
