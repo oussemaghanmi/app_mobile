@@ -9,6 +9,7 @@ import * as api from '../api';
 import { typeLabelKey } from '../entry';
 import { useMeasurements, useTypes } from '../hooks';
 import type { Measurement, MeasurementType } from '../types';
+import { HealthStoreSection } from './HealthStoreSection';
 import { MeasurementForm } from './MeasurementForm';
 
 const KNOWN_SOURCES = [
@@ -67,7 +68,14 @@ export default function MeasurementsScreen() {
       <MedicalNotice />
       <p className="text-sm text-ink/80">{t('measures.note')}</p>
 
-      <AsyncView state={types}>{(all) => <MeasurementForm types={all} onSaved={list.reload} />}</AsyncView>
+      <AsyncView state={types}>
+        {(all) => (
+          <>
+            <HealthStoreSection types={all} onImported={list.reload} />
+            <MeasurementForm types={all} onSaved={list.reload} />
+          </>
+        )}
+      </AsyncView>
 
       <section aria-labelledby="measure-recent" className="flex flex-col gap-2">
         <h2 id="measure-recent">{t('measures.recent')}</h2>

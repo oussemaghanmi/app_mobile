@@ -32,6 +32,20 @@
 
         </activity>
 
+        <!-- Health Connect (#124, Android 14+) : sans cette entrée, Android refuse la demande de permission de santé.
+             Ouvre l'application quand la personne demande, depuis les réglages Health Connect, pourquoi elle lit ces
+             données. Protégée par START_VIEW_PERMISSION_USAGE : seul le système peut l'ouvrir. -->
+        <activity-alias
+            android:name=".ViewPermissionUsageActivity"
+            android:exported="true"
+            android:targetActivity=".MainActivity"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
+
         <!-- Partage de position pendant une alerte SOS, écran verrouillé (#139) : démarré seulement par un geste de la
              personne, application visible ; arrêté avec l'alerte. -->
         <service
@@ -83,4 +97,13 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Lecture du code QR d'un appareil par la caméra de la vue web (#137) ; aucune image n'est conservée. -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Import Health Connect (#124, ADR-0026) : lecture seule, un type par permission, demandée seulement pour les
+         types que la personne coche après l'écran d'information. Ni lecture en arrière-plan ni historique au-delà de
+         30 jours. AVANT toute publication sur Google Play : déclaration des types lus dans la Play Console (#140). -->
+    <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.READ_BLOOD_PRESSURE" />
+    <uses-permission android:name="android.permission.health.READ_BLOOD_GLUCOSE" />
+    <uses-permission android:name="android.permission.health.READ_OXYGEN_SATURATION" />
+    <uses-permission android:name="android.permission.health.READ_BODY_TEMPERATURE" />
+    <uses-permission android:name="android.permission.health.READ_WEIGHT" />
 </manifest>
