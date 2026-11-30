@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { DailyBarChart } from '@/components/ui/DailyBarChart';
 import { AsyncView } from '@/components/AsyncView';
@@ -25,6 +26,11 @@ export default function TrackingScreen() {
         <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-sage-dark" />
         <span>{t('tracking.note')}</span>
       </p>
+
+      <Link to="/patient/measurements" className="card flex min-h-11 flex-col gap-0.5">
+        <span className="font-medium">{t('measures.link')}</span>
+        <span className="text-sm text-ink/70">{t('measures.linkHelp')}</span>
+      </Link>
 
       <AsyncView state={intakes}>
         {(list) => {
