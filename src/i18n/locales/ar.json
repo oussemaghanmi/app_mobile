@@ -710,5 +710,56 @@
       "stopped": "تم إيقاف المراقبة.",
       "error": "حدث خطأ. أعد المحاولة لاحقًا."
     }
+  },
+  "measures": {
+    "title": "قياساتي الصحية",
+    "subtitle": "أدخل قياسًا قرأتَه على جهازك",
+    "link": "قياساتي الصحية",
+    "linkHelp": "معدل ضربات القلب، ضغط الدم، سكر الدم…",
+    "note": "اعرض هذه القيم على طبيبك. لا يقول التطبيق إن كانت طبيعية أم لا.",
+    "types": {
+      "heart_rate": "معدل ضربات القلب",
+      "blood_pressure": "ضغط الدم",
+      "blood_glucose": "سكر الدم",
+      "oxygen_saturation": "نسبة الأكسجين في الدم",
+      "body_temperature": "درجة الحرارة",
+      "body_weight": "الوزن"
+    },
+    "newTitle": "قياس جديد",
+    "typeLabel": "نوع القياس",
+    "value": "القيمة",
+    "systolic": "الانقباضي",
+    "diastolic": "الانبساطي",
+    "value1": "القيمة 1",
+    "value2": "القيمة 2",
+    "unit": "الوحدة",
+    "unitPlaceholder": "اختر الوحدة",
+    "measuredAt": "التاريخ والوقت",
+    "save": "حفظ",
+    "saved": "تم حفظ القياس.",
+    "errors": {
+      "required": "هذا الحقل مطلوب.",
+      "notNumber": "أدخل رقمًا (مثل 72 أو 5.6).",
+      "notPositive": "يجب أن تكون القيمة أكبر من الصفر.",
+      "unitRequired": "اختر الوحدة.",
+      "future": "لا يمكن أن يكون التاريخ والوقت في المستقبل.",
+      "dateInvalid": "تاريخ أو وقت غير صالح."
+    },
+    "recent": "القياسات الأخيرة",
+    "empty": "لا توجد قياسات حتى الآن.",
+    "source": "المصدر: {{source}}",
+    "sources": {
+      "manual": "إدخال يدوي",
+      "health_connect": "Health Connect",
+      "health_kit": "Apple Health",
+      "ble": "بلوتوث",
+      "screen_scan": "قراءة الشاشة",
+      "file_import": "ملف مستورد",
+      "cloud_vendor": "حساب الشركة المصنّعة"
+    },
+    "delete": "حذف",
+    "deleteLabel": "حذف قياس {{type}} بتاريخ {{date}}",
+    "deleteTitle": "حذف هذا القياس؟",
+    "deleteText": "سيتم حذف هذا القياس نهائيًا."
   }
 }

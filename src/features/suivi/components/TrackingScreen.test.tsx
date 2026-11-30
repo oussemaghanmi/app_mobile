@@ -48,6 +48,15 @@ describe('<TrackingScreen />', () => {
     expect(screen.getByText('50 % des prises sur 30 jours')).toBeInTheDocument();
   });
 
+  it('propose l’accès à la saisie des mesures de santé', () => {
+    data = makeData(true);
+    renderScreen();
+    expect(screen.getByRole('link', { name: /Mes mesures de santé/ })).toHaveAttribute(
+      'href',
+      '/patient/measurements',
+    );
+  });
+
   it('sans données : chaque graphique et l’observance l’indiquent, sans rien interpréter', () => {
     data = makeData(false);
     renderScreen();

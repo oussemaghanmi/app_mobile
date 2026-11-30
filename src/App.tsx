@@ -30,6 +30,7 @@ const ScanDeviceScreen = lazy(() => import('@/features/appareils/components/Scan
 const CalendarScreen = lazy(() => import('@/features/calendrier/components/CalendarScreen'));
 const CrohnBotScreen = lazy(() => import('@/features/crohnbot/components/CrohnBotScreen'));
 const Settings = lazy(() => import('@/features/settings/components/Settings'));
+const MeasurementsScreen = lazy(() => import('@/features/mesures/components/MeasurementsScreen'));
 const ProDashboard = lazy(() => import('@/features/professional/components/ProDashboard'));
 const PatientRecord = lazy(() => import('@/features/professional/components/PatientRecord'));
 
@@ -92,6 +93,7 @@ export default function App() {
             <Route path="journal" element={<JournalScreen />} />
             <Route path="calendar" element={<CalendarScreen />} />
             <Route path="tracking" element={<TrackingScreen />} />
+            <Route path="measurements" element={<MeasurementsScreen />} />
             <Route path="sos" element={<SosScreen />} />
             <Route path="checkin" element={<CheckinScreen />} />
             <Route path="devices/scan" element={<ScanDeviceScreen />} />

@@ -1,6 +1,7 @@
 // Audit d'accessibilité automatisé (issue #40) : aucun écran principal ne doit présenter de violation
 // axe de niveau « serious » ou « critical ». Les données sont simulées ; seule la structure est jugée.
 import { render, screen, type RenderResult } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { seriousViolations } from '@/test/axe';
@@ -17,6 +18,7 @@ import ScanDeviceScreen from '@/features/appareils/components/ScanDeviceScreen';
 import Settings from '@/features/settings/components/Settings';
 import PatientRecord from '@/features/professional/components/PatientRecord';
 import TrackingScreen from '@/features/suivi/components/TrackingScreen';
+import MeasurementsScreen from '@/features/mesures/components/MeasurementsScreen';
 
 const now = new Date();
 const iso = (hours: number) => new Date(now.getTime() + hours * 3_600_000).toISOString();
@@ -157,6 +159,37 @@ vi.mock('@/features/communaute/api', () => ({
 
 vi.mock('@/features/crohnbot/api', () => ({ askCrohnBot: vi.fn() }));
 
+vi.mock('@/features/mesures/api', () => ({
+  listTypes: () =>
+    Promise.resolve([
+      { code: 'heart_rate', valueCount: 1, units: ['bpm'], label: null, custom: false },
+      { code: 'blood_pressure', valueCount: 2, units: ['mmHg'], label: null, custom: false },
+      { code: 'blood_glucose', valueCount: 1, units: ['mg/dL', 'mmol/L'], label: null, custom: false },
+    ]),
+  listMeasurements: () =>
+    Promise.resolve([
+      {
+        id: 'm1',
+        kind: 'blood_pressure',
+        value1: 120,
+        value2: 80,
+        unit: 'mmHg',
+        measuredAt: '2026-11-29T10:00:00Z',
+        source: 'manual',
+      },
+      {
+        id: 'm2',
+        kind: 'blood_glucose',
+        value1: 5.6,
+        value2: null,
+        unit: 'mmol/L',
+        measuredAt: '2026-11-28T08:00:00Z',
+        source: 'health_connect',
+      },
+    ]),
+  addMeasurement: () => Promise.resolve(),
+  deleteMeasurement: () => Promise.resolve(),
+}));
 vi.mock('@/features/suivi/hooks', () => ({
   useTracking: () => ({
     days: ['2026-11-22', '2026-11-23', '2026-11-24'],
@@ -304,6 +337,15 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
     // La langue active est annoncée aux lecteurs d'écran, pas seulement mise en gras.
     expect(screen.getByRole('button', { name: 'Français' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('Mes mesures de santé (tension choisie, erreurs de saisie affichées)', async () => {
+    const { container } = inRouter(<MeasurementsScreen />);
+    await screen.findByRole('list', { name: 'Mesures récentes' });
+    await userEvent.click(screen.getByRole('radio', { name: 'Tension artérielle' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Enregistrer' }));
+    expect((await screen.findAllByRole('alert')).length).toBeGreaterThan(0);
+    expect(await seriousViolations(container)).toEqual([]);
   });
 
   it('Mon suivi', async () => {
