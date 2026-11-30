@@ -84,6 +84,10 @@ const fakeSupabase = Deno.serve({ port: 0, onListen() {} }, async (req) => {
   if (url.pathname === '/rest/v1/prescription_versions')
     return Response.json(db.versionRow ? [db.versionRow] : []);
   if (url.pathname === '/rest/v1/drug_document_passages') return Response.json(db.passages);
+  if (url.pathname === '/rest/v1/drug_documents')
+    return Response.json([
+      { validated_by: 'Pharmacien·ne de démonstration', validated_at: '2024-01-05T10:00:00+00:00' },
+    ]);
   if (url.pathname === '/rest/v1/rpc/document_for') {
     db.documentForArgs.push(await req.json());
     return Response.json(db.doc ? [db.doc] : []);
@@ -307,6 +311,8 @@ t('répond avec points, citation exacte, nom du glossaire, notice utilisée et a
       is_exact: true,
       source: 'Démonstration',
       source_url: null,
+      validated_by: 'Pharmacien·ne de démonstration',
+      validated_at: '2024-01-05T10:00:00+00:00',
     },
     remaining: 19,
   });
