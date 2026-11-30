@@ -19,6 +19,7 @@ import Settings from '@/features/settings/components/Settings';
 import PatientRecord from '@/features/professional/components/PatientRecord';
 import TrackingScreen from '@/features/suivi/components/TrackingScreen';
 import MeasurementsScreen from '@/features/mesures/components/MeasurementsScreen';
+import AddDeviceWizard from '@/features/appareils/components/AddDeviceWizard';
 
 const now = new Date();
 const iso = (hours: number) => new Date(now.getTime() + hours * 3_600_000).toISOString();
@@ -337,6 +338,24 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
     // La langue active est annoncée aux lecteurs d'écran, pas seulement mise en gras.
     expect(screen.getByRole('button', { name: 'Français' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('Ajouter un appareil (choix du moyen, aide dépliée)', async () => {
+    const { container } = inRouter(<AddDeviceWizard />);
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Je ne sais pas comment connecter mon appareil' }),
+    );
+    expect(screen.getByRole('region', { name: 'Comment choisir ?' })).toBeInTheDocument();
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Ajouter un appareil (saisie à la main avec type personnalisé, erreurs affichées)', async () => {
+    const { container } = inRouter(<AddDeviceWizard />);
+    await userEvent.click(await screen.findByRole('button', { name: /à la main/ }));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Mon appareil mesure autre chose' }));
+    await userEvent.click(screen.getByRole('button', { name: "Ajouter l'appareil" }));
+    expect((await screen.findAllByRole('alert')).length).toBeGreaterThan(0);
+    expect(await seriousViolations(container)).toEqual([]);
   });
 
   it('Mes mesures de santé (tension choisie, erreurs de saisie affichées)', async () => {

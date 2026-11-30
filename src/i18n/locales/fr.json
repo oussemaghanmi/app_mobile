@@ -653,6 +653,67 @@
       "unsupported": "Ce modèle n'est pas encore pris en charge : saisissez vos mesures à la main ou photographiez l'écran de l'appareil.",
       "url": "Ce code contient une adresse ({{url}}). Elle n'est pas ouverte automatiquement.",
       "unknown": "Ce code n'est pas reconnu."
+    },
+    "wizard": {
+      "title": "Ajouter un appareil",
+      "subtitle": "Choisissez comment votre appareil donne ses mesures",
+      "link": "Ajouter un appareil",
+      "question": "Comment votre appareil donne-t-il ses mesures ?",
+      "ways": {
+        "bluetooth": {
+          "title": "Appareil avec Bluetooth",
+          "text": "Il se connecte au téléphone sans fil."
+        },
+        "screen": {
+          "title": "Appareil avec écran seulement",
+          "text": "Vous photographiez l'écran et vous confirmez la valeur."
+        },
+        "file": {
+          "title": "Fichier exporté de l'appareil",
+          "text": "Vous importez le fichier d'export de l'appareil."
+        },
+        "qr": {
+          "title": "J'ai un code QR",
+          "text": "Un code donné par votre soignant ou sur l'emballage."
+        },
+        "manual": {
+          "title": "Je saisis à la main",
+          "text": "Vous recopiez la valeur lue sur l'appareil."
+        }
+      },
+      "soon": "Bientôt disponible",
+      "soonTitle": "Pas encore disponible",
+      "soonText": "Ce moyen n'est pas encore disponible dans l'application. En attendant, vous pouvez saisir vos mesures à la main.",
+      "useManual": "Saisir à la main",
+      "back": "Retour",
+      "webNote": "Dans la version web, vous pouvez saisir vos mesures à la main, utiliser un code ou, plus tard, importer un fichier. Le Bluetooth et la photo de l'écran demandent l'application sur le téléphone.",
+      "manualTitle": "Votre appareil",
+      "nameLabel": "Nom de l'appareil",
+      "namePlaceholder": "Ex. Tensiomètre du salon",
+      "customToggle": "Mon appareil mesure autre chose",
+      "customHelp": "Créez un type de mesure : un nom et une unité. Il sera proposé quand vous saisirez une mesure.",
+      "customName": "Nom du type de mesure",
+      "customUnit": "Unité",
+      "save": "Ajouter l'appareil",
+      "errors": {
+        "nameRequired": "Donnez un nom à l'appareil.",
+        "nameTooLong": "Le nom est trop long (80 caractères au plus).",
+        "typeNameRequired": "Donnez un nom au type de mesure.",
+        "typeNameTooLong": "Le nom du type est trop long (80 caractères au plus).",
+        "unitRequired": "Indiquez l'unité.",
+        "unitTooLong": "L'unité est trop longue (20 caractères au plus).",
+        "saveFailed": "L'appareil n'a pas pu être ajouté. Réessayez."
+      },
+      "doneTitle": "Appareil ajouté",
+      "doneText": "« {{name}} » est dans votre liste d'appareils.",
+      "typeCreated": "Type de mesure « {{name}} » créé.",
+      "typeFailed": "L'appareil est ajouté, mais le type de mesure n'a pas pu être créé. Vous pourrez le recréer plus tard.",
+      "enter": "Saisir une mesure",
+      "helpToggle": "Je ne sais pas comment connecter mon appareil",
+      "helpTitle": "Comment choisir ?",
+      "help1": "Regardez votre appareil : s'il porte le symbole Bluetooth ou s'il en parle dans sa notice, choisissez « Appareil avec Bluetooth ».",
+      "help2": "S'il a seulement un écran qui affiche les chiffres, choisissez « Appareil avec écran seulement ».",
+      "help3": "Dans le doute, choisissez « Je saisis à la main » : vous recopiez le chiffre affiché. Votre soignant ou votre pharmacien peut aussi vous aider."
     }
   },
   "reliability": {

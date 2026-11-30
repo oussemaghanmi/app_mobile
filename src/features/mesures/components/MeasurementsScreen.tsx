@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { AsyncView } from '@/components/AsyncView';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -66,6 +67,13 @@ export default function MeasurementsScreen() {
       />
       <MedicalNotice />
       <p className="text-sm text-ink/80">{t('measures.note')}</p>
+
+      <Link
+        to="/patient/devices/new"
+        className="flex min-h-11 items-center self-start rounded-full border border-sage px-4 text-sm font-medium text-sage-dark"
+      >
+        {t('devices.wizard.link')}
+      </Link>
 
       <AsyncView state={types}>{(all) => <MeasurementForm types={all} onSaved={list.reload} />}</AsyncView>
 
