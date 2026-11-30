@@ -34,3 +34,23 @@ export async function redeemDeviceEnrollment(token: string): Promise<string> {
   if (!data) throw new ApiError('redeem_device_enrollment : réponse vide');
   return data;
 }
+
+/** Patient : enregistre un appareil dont il saisit lui-même les mesures ; renvoie son identifiant. Patient posé par la base. */
+export async function registerDevice(displayName: string): Promise<string> {
+  const row = unwrap(
+    await supabase
+      .from('health_devices')
+      .insert({ display_name: displayName, connection: 'manual' })
+      .select('id')
+      .single(),
+  );
+  if (!row) throw new ApiError('health_devices : réponse vide');
+  return row.id;
+}
+
+/** Patient : crée un type de mesure PERSONNALISÉ (un nom, une unité, une seule valeur) ; code et patient posés par la base. */
+export async function createCustomType(t: { label: string; unit: string }): Promise<void> {
+  unwrap(
+    await supabase.from('measurement_types').insert({ label: t.label, units: [t.unit], value_count: 1 }),
+  );
+}

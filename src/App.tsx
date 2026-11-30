@@ -26,10 +26,14 @@ const JournalScreen = lazy(() => import('@/features/journal/components/JournalSc
 const TrackingScreen = lazy(() => import('@/features/suivi/components/TrackingScreen'));
 const SosScreen = lazy(() => import('@/features/sos/components/SosScreen'));
 const CheckinScreen = lazy(() => import('@/features/verification/components/CheckinScreen'));
+const AddDeviceWizard = lazy(() => import('@/features/appareils/components/AddDeviceWizard'));
 const ScanDeviceScreen = lazy(() => import('@/features/appareils/components/ScanDeviceScreen'));
 const CalendarScreen = lazy(() => import('@/features/calendrier/components/CalendarScreen'));
 const CrohnBotScreen = lazy(() => import('@/features/crohnbot/components/CrohnBotScreen'));
 const Settings = lazy(() => import('@/features/settings/components/Settings'));
+const ExperimentsScreen = lazy(() => import('@/features/miniexperiences/components/ExperimentsScreen'));
+const ExperimentDetail = lazy(() => import('@/features/miniexperiences/components/ExperimentDetail'));
+const MeasurementsScreen = lazy(() => import('@/features/mesures/components/MeasurementsScreen'));
 const CircleScreen = lazy(() => import('@/features/cercle/components/CircleScreen'));
 const ZonesScreen = lazy(() => import('@/features/zones/components/ZonesScreen'));
 const ZoneProposalScreen = lazy(() => import('@/features/zones/components/ZoneProposalScreen'));
@@ -95,8 +99,12 @@ export default function App() {
             <Route path="journal" element={<JournalScreen />} />
             <Route path="calendar" element={<CalendarScreen />} />
             <Route path="tracking" element={<TrackingScreen />} />
+            <Route path="experiments" element={<ExperimentsScreen />} />
+            <Route path="experiments/:id" element={<ExperimentDetail />} />
+            <Route path="measurements" element={<MeasurementsScreen />} />
             <Route path="sos" element={<SosScreen />} />
             <Route path="checkin" element={<CheckinScreen />} />
+            <Route path="devices/new" element={<AddDeviceWizard />} />
             <Route path="devices/scan" element={<ScanDeviceScreen />} />
             <Route path="assistant" element={<CrohnBotScreen />} />
             <Route path="settings" element={<Settings />} />

@@ -20,6 +20,10 @@ import CircleScreen from '@/features/cercle/components/CircleScreen';
 import ZonesScreen from '@/features/zones/components/ZonesScreen';
 import PatientRecord from '@/features/professional/components/PatientRecord';
 import TrackingScreen from '@/features/suivi/components/TrackingScreen';
+import ExperimentsScreen from '@/features/miniexperiences/components/ExperimentsScreen';
+import ExperimentDetail from '@/features/miniexperiences/components/ExperimentDetail';
+import MeasurementsScreen from '@/features/mesures/components/MeasurementsScreen';
+import AddDeviceWizard from '@/features/appareils/components/AddDeviceWizard';
 
 const now = new Date();
 const iso = (hours: number) => new Date(now.getTime() + hours * 3_600_000).toISOString();
@@ -161,6 +165,85 @@ vi.mock('@/features/communaute/api', () => ({
 
 vi.mock('@/features/crohnbot/api', () => ({ askCrohnBot: vi.fn() }));
 
+vi.mock('@/features/miniexperiences/api', () => {
+  const exp = {
+    id: 'e1',
+    habit: 'daily_walk',
+    outcome: 'pain',
+    startDate: '2026-11-20',
+    periodDays: 7,
+    washoutDays: 1,
+    schedule: ['A', 'B', 'B', 'A'],
+    status: 'active',
+  };
+  return {
+    listExperiments: () => Promise.resolve([exp]),
+    getExperiment: () => Promise.resolve(exp),
+    experimentResult: () =>
+      Promise.resolve({
+        nWith: 12,
+        nWithout: 11,
+        meanWith: 2.5,
+        meanWithout: 5.25,
+        probBetter: 0.991,
+        autocorrelation: 0.3,
+        verdict: 'likely_better',
+      }),
+  };
+});
+vi.mock('@/features/suivi/habitHooks', () => ({
+  useHabitChanges: () => [
+    {
+      variable: 'pain',
+      direction: 'higher',
+      score: 3,
+      recentMedian: 6,
+      referenceMedian: 3,
+      recentDays: 5,
+      referenceDays: 20,
+    },
+    {
+      variable: 'adherence',
+      direction: 'lower',
+      score: -3,
+      recentMedian: 0.5,
+      referenceMedian: 1,
+      recentDays: 5,
+      referenceDays: 20,
+    },
+  ],
+}));
+vi.mock('@/features/mesures/api', () => ({
+  listTypes: () =>
+    Promise.resolve([
+      { code: 'heart_rate', valueCount: 1, units: ['bpm'], label: null, custom: false },
+      { code: 'blood_pressure', valueCount: 2, units: ['mmHg'], label: null, custom: false },
+      { code: 'blood_glucose', valueCount: 1, units: ['mg/dL', 'mmol/L'], label: null, custom: false },
+    ]),
+  listMeasurements: () =>
+    Promise.resolve([
+      {
+        id: 'm1',
+        kind: 'blood_pressure',
+        value1: 120,
+        value2: 80,
+        unit: 'mmHg',
+        measuredAt: '2026-11-29T10:00:00Z',
+        source: 'manual',
+      },
+      {
+        id: 'm2',
+        kind: 'blood_glucose',
+        value1: 5.6,
+        value2: null,
+        unit: 'mmol/L',
+        measuredAt: '2026-11-28T08:00:00Z',
+        source: 'health_connect',
+      },
+    ]),
+  addMeasurement: () => Promise.resolve(),
+  deleteMeasurement: () => Promise.resolve(),
+}));
 vi.mock('@/features/suivi/hooks', () => ({
   useTracking: () => ({
     days: ['2026-11-22', '2026-11-23', '2026-11-24'],
@@ -388,9 +471,55 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
     expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'false');
   });
 
-  it('Mon suivi', async () => {
+  it('Ajouter un appareil (choix du moyen, aide dépliée)', async () => {
+    const { container } = inRouter(<AddDeviceWizard />);
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Je ne sais pas comment connecter mon appareil' }),
+    );
+    expect(screen.getByRole('region', { name: 'Comment choisir ?' })).toBeInTheDocument();
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Ajouter un appareil (saisie à la main avec type personnalisé, erreurs affichées)', async () => {
+    const { container } = inRouter(<AddDeviceWizard />);
+    await userEvent.click(await screen.findByRole('button', { name: /à la main/ }));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Mon appareil mesure autre chose' }));
+    await userEvent.click(screen.getByRole('button', { name: "Ajouter l'appareil" }));
+    expect((await screen.findAllByRole('alert')).length).toBeGreaterThan(0);
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Mes mini-expériences (liste, formulaire ouvert)', async () => {
+    const { container } = inRouter(<ExperimentsScreen />);
+    await screen.findByRole('link', { name: /Marche quotidienne/ });
+    await userEvent.click(screen.getByRole('button', { name: 'Nouvelle mini-expérience' }));
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Détail d’une mini-expérience (résultat, explication dépliée)', async () => {
+    const { container } = inRouter(
+      <ExperimentDetail />,
+      '/patient/experiments/:id',
+      '/patient/experiments/e1',
+    );
+    await userEvent.click(await screen.findByRole('button', { name: 'Pourquoi je vois ça ?' }));
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Mes mesures de santé (tension choisie, erreurs de saisie affichées)', async () => {
+    const { container } = inRouter(<MeasurementsScreen />);
+    await screen.findByRole('list', { name: 'Mesures récentes' });
+    await userEvent.click(screen.getByRole('radio', { name: 'Tension artérielle' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Enregistrer' }));
+    expect((await screen.findAllByRole('alert')).length).toBeGreaterThan(0);
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Mon suivi (avec la carte « Vos 5 derniers jours », explication dépliée)', async () => {
     const { container } = inRouter(<TrackingScreen />);
     await screen.findByRole('heading', { level: 1 });
+    await userEvent.click(screen.getByRole('button', { name: 'Pourquoi je vois ça ?' }));
+    expect(screen.getByRole('region', { name: 'Pourquoi je vois ça ?' })).toBeInTheDocument();
     expect(await seriousViolations(container)).toEqual([]);
   });
 

@@ -2,7 +2,7 @@
 medicament: Évaluamol
 titre: Évaluamol — DÉMONSTRATION, pas un vrai médicament
 langue: fr
-source: Document inventé pour le banc d'évaluation de « Mon traitement expliqué » (aucune notice réelle avant la décision #198)
+source: Document inventé pour le banc d'évaluation de « Mon traitement expliqué » (aucune notice réelle avant la validation par l'équipe soignante, ADR-0025)
 date: 2024-01-01
 valide_par: Équipe de démonstration
 ---
