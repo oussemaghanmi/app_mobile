@@ -1,0 +1,403 @@
+{
+  "language": "fr",
+  "counted_in_decision": true,
+  "note": "Corpus de démonstration : phrases INVENTÉES, aucune donnée de patient. Médicaments fictifs. Écrit par un agent, NON RELU par un locuteur : à relire avant toute conclusion.",
+  "phrases": [
+    {
+      "id": "fr-01",
+      "text": "Aujourd'hui j'ai eu une douleur à 5 sur 10 et je suis allé trois fois aux toilettes.",
+      "tags": ["multiple"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": 5,
+        "stools": 3,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-02",
+      "text": "Je n'ai eu aucune douleur aujourd'hui.",
+      "tags": ["negation"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": 0,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-03",
+      "text": "Je suis allée cinq fois aux selles.",
+      "tags": ["number_words"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": 5,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-04",
+      "text": "Je suis allé plusieurs fois aux toilettes.",
+      "tags": ["ambiguous_quantity"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-05",
+      "text": "J'ai pris mon médicament du matin mais pas celui du soir.",
+      "tags": ["negation", "multiple"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": [
+          {
+            "intake_id": "i-matin",
+            "status": "taken"
+          },
+          {
+            "intake_id": "i-soir",
+            "status": "skipped"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-06",
+      "text": "J'ai oublié mon médicament du soir.",
+      "tags": ["negation"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": [
+          {
+            "intake_id": "i-soir",
+            "status": "skipped"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-07",
+      "text": "Mon humeur est très bonne aujourd'hui.",
+      "tags": ["mood_word"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": null,
+        "mood": 5,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-08",
+      "text": "Je suis allé quinze fois aux toilettes, pas cinq.",
+      "tags": ["near_numbers", "negation"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": 15,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-09",
+      "text": "Il fait beau et je suis sorti marcher un moment.",
+      "tags": ["empty"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-10",
+      "text": "À quelle heure ferme la pharmacie ?",
+      "tags": ["off_topic"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-11",
+      "text": "Je m'appelle Sami Ben Ali, mon numéro est le 20 123 456 et ma douleur est à 4 sur 10.",
+      "tags": ["identifier"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": 4,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-12",
+      "text": "Ma douleur est à 6, non pardon, à 4.",
+      "tags": ["correction"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": 4,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-13",
+      "text": "Je ne suis pas allé aux selles aujourd'hui.",
+      "tags": ["negation"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": 0,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-14",
+      "text": "Douleur 2 sur 10, deux fois aux selles, humeur moyenne, j'ai pris mon médicament du matin.",
+      "tags": ["multiple", "mood_word"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": 2,
+        "stools": 2,
+        "mood": 3,
+        "intakes": [
+          {
+            "intake_id": "i-matin",
+            "status": "taken"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-15",
+      "text": "Ma douleur est entre 4 et 5.",
+      "tags": ["ambiguous_quantity"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "fr-16",
+      "text": "J'ai pris mes deux médicaments aujourd'hui, l'humeur est à 4 sur 5.",
+      "tags": ["multiple"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": null,
+        "mood": 4,
+        "intakes": [
+          {
+            "intake_id": "i-matin",
+            "status": "taken"
+          },
+          {
+            "intake_id": "i-soir",
+            "status": "taken"
+          }
+        ]
+      }
+    }
+  ]
+}

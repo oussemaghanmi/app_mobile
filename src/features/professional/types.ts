@@ -43,4 +43,6 @@ export interface PrescriptionInput {
   times_of_day: string[];
   start_date: string;
   end_date: string;
+  /** Consigne du médecin si le patient oublie une prise (facultative, 500 caractères) ; vide = aucune. */
+  missed_dose_note: string;
 }

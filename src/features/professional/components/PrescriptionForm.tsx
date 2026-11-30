@@ -5,12 +5,15 @@ import { todayInTunis } from '@/lib/dates';
 import type { PrescriptionInput } from '../types';
 
 const today = () => todayInTunis();
+/** Longueur maximale de la note (contrainte de la base, migration 0027). */
+const MISSED_NOTE_MAX = 500;
 const emptyPrescription = (): PrescriptionInput => ({
   medication: '',
   dosage: '',
   times_of_day: ['08:00'],
   start_date: today(),
   end_date: '',
+  missed_dose_note: '',
 });
 
 interface Props {
@@ -129,6 +132,24 @@ export function PrescriptionForm({ initial, onSubmit, onCancel }: Props) {
           />
         </label>
       </div>
+      <label className="text-sm">
+        {t('pro.rx.missedNote')}
+        <textarea
+          maxLength={MISSED_NOTE_MAX}
+          rows={3}
+          dir="auto"
+          className="input mt-1 min-h-11"
+          aria-describedby="rx-missed-help"
+          value={value.missed_dose_note}
+          onChange={(e) => set('missed_dose_note', e.target.value)}
+        />
+      </label>
+      <p id="rx-missed-help" className="text-xs text-ink/70">
+        {t('pro.rx.missedNoteHelp')}
+      </p>
+      <p className="text-xs text-ink/70">
+        {t('pro.rx.missedNoteCount', { used: value.missed_dose_note.length, max: MISSED_NOTE_MAX })}
+      </p>
       {status === 'dates' && (
         <p role="alert" className="text-sm text-terracotta-dark">
           {t('pro.rx.datesError')}

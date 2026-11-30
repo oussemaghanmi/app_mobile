@@ -2,6 +2,7 @@
 // réellement affichée par l'interface, même si profiles.language contient autre chose.
 import { act, render, screen } from '@testing-library/react';
 import i18n from '@/i18n';
+import { MemoryRouter } from 'react-router-dom';
 import Settings from './Settings';
 
 vi.mock('@/features/auth/AuthProvider', () => ({
@@ -39,13 +40,13 @@ afterEach(async () => {
 describe('<Settings /> — langue active', () => {
   it('interface en arabe, profil en français : « العربية » est la langue active', async () => {
     await act(() => i18n.changeLanguage('ar'));
-    render(<Settings />);
+    render(<Settings />, { wrapper: MemoryRouter });
     expect(await screen.findByRole('button', { name: 'العربية' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: 'Français' })).toHaveAttribute('aria-pressed', 'false');
   });
 
   it("suit un changement de langue de l'interface sans recharger l'écran", async () => {
-    render(<Settings />);
+    render(<Settings />, { wrapper: MemoryRouter });
     expect(await screen.findByRole('button', { name: 'Français' })).toHaveAttribute('aria-pressed', 'true');
     await act(() => i18n.changeLanguage('en'));
     expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true');

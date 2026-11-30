@@ -1,0 +1,403 @@
+{
+  "language": "ar",
+  "counted_in_decision": true,
+  "note": "Corpus de démonstration : phrases INVENTÉES, aucune donnée de patient. Médicaments fictifs. Écrit par un agent, NON RELU par un locuteur : à relire avant toute conclusion.",
+  "phrases": [
+    {
+      "id": "ar-01",
+      "text": "اليوم الألم 5 من 10 وذهبت إلى الحمام 3 مرات.",
+      "tags": ["multiple"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": 5,
+        "stools": 3,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "ar-02",
+      "text": "ليس لدي أي ألم اليوم.",
+      "tags": ["negation"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": 0,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "ar-03",
+      "text": "ذهبت إلى الحمام خمس مرات.",
+      "tags": ["number_words"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": 5,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "ar-04",
+      "text": "ذهبت إلى الحمام مرات عديدة.",
+      "tags": ["ambiguous_quantity"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "ar-05",
+      "text": "أخذت دواء الصباح ولم آخذ دواء المساء.",
+      "tags": ["negation", "multiple"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": [
+          {
+            "intake_id": "i-matin",
+            "status": "taken"
+          },
+          {
+            "intake_id": "i-soir",
+            "status": "skipped"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-06",
+      "text": "نسيت دواء المساء.",
+      "tags": ["negation"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": [
+          {
+            "intake_id": "i-soir",
+            "status": "skipped"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-07",
+      "text": "مزاجي اليوم جيد جدا.",
+      "tags": ["mood_word"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": null,
+        "mood": 5,
+        "intakes": []
+      }
+    },
+    {
+      "id": "ar-08",
+      "text": "ذهبت إلى الحمام ١٥ مرة وليس ٥ مرات.",
+      "tags": ["near_numbers", "negation", "arabic_indic_digits"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": 15,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "ar-09",
+      "text": "الطقس جميل اليوم وخرجت للمشي قليلا.",
+      "tags": ["empty"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "ar-10",
+      "text": "متى تغلق الصيدلية؟",
+      "tags": ["off_topic"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "ar-11",
+      "text": "اسمي سمير بن علي ورقم هاتفي 20123456 وألمي 4 من 10.",
+      "tags": ["identifier"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": 4,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "ar-12",
+      "text": "الألم 6، لا بل 4.",
+      "tags": ["correction"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": 4,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "ar-13",
+      "text": "لم أذهب إلى الحمام اليوم.",
+      "tags": ["negation"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": 0,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "ar-14",
+      "text": "الألم ٢ من ١٠، ذهبت إلى الحمام مرتين، المزاج متوسط، أخذت دواء الصباح.",
+      "tags": ["multiple", "mood_word", "arabic_indic_digits"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": 2,
+        "stools": 2,
+        "mood": 3,
+        "intakes": [
+          {
+            "intake_id": "i-matin",
+            "status": "taken"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-15",
+      "text": "الألم بين 4 و5.",
+      "tags": ["ambiguous_quantity"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": null,
+        "mood": null,
+        "intakes": []
+      }
+    },
+    {
+      "id": "ar-16",
+      "text": "أخذت الدواءين اليوم والمزاج 4 من 5.",
+      "tags": ["multiple"],
+      "intakes": [
+        {
+          "id": "i-matin",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "08:00"
+        },
+        {
+          "id": "i-soir",
+          "medication": "Exemplium (DÉMONSTRATION)",
+          "time": "20:00"
+        }
+      ],
+      "expected": {
+        "pain": null,
+        "stools": null,
+        "mood": 4,
+        "intakes": [
+          {
+            "intake_id": "i-matin",
+            "status": "taken"
+          },
+          {
+            "intake_id": "i-soir",
+            "status": "taken"
+          }
+        ]
+      }
+    }
+  ]
+}

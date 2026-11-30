@@ -1,7 +1,7 @@
 import { supabase } from '@/lib/supabase';
 import { unwrap } from '@/lib/errors';
 import { toTunisDate } from '@/lib/dates';
-import type { Intake, Prescription } from './types';
+import type { Intake, Prescription, PrescriptionHistoryItem } from './types';
 
 /** Nombre de jours de prises générés à l'avance (et couverts par les rappels). */
 export const INTAKE_HORIZON_DAYS = 7;
@@ -22,7 +22,7 @@ export async function markIntakeTaken(intakeId: string): Promise<void> {
 }
 
 const INTAKE_COLUMNS =
-  'id, scheduled_at, taken_at, status, prescription_id, prescriptions(medication, dosage)';
+  'id, scheduled_at, taken_at, status, prescription_id, prescriptions(medication, dosage, missed_dose_note)';
 
 /** Prescriptions actives du patient connecté (lecture seule pour le patient : RLS). */
 export async function fetchActivePrescriptions(): Promise<Prescription[]> {
@@ -35,6 +35,25 @@ export async function fetchActivePrescriptions(): Promise<Prescription[]> {
         .order('created_at', { ascending: false }),
     ) ?? []
   );
+}
+
+/**
+ * Toutes les prescriptions du patient, **arrêtées comprises**, avec leurs anciennes versions (0027, #208) :
+ * le patient peut relire ses ordonnances passées. Les écrans du jour restent limités aux prescriptions actives.
+ */
+export async function fetchPrescriptionHistory(patientId: string): Promise<PrescriptionHistoryItem[]> {
+  const rows =
+    unwrap(
+      await supabase
+        .from('prescriptions')
+        .select('*, prescription_versions(*)')
+        .eq('patient_id', patientId)
+        .order('created_at', { ascending: false }),
+    ) ?? [];
+  return rows.map(({ prescription_versions, ...current }) => ({
+    current,
+    versions: [...prescription_versions].sort((a, b) => b.version - a.version),
+  }));
 }
 
 /** Prises du patient connecté entre deux instants (bornes ISO, fin exclue). */

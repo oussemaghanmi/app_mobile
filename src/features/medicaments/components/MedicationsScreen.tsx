@@ -87,6 +87,13 @@ export default function MedicationsScreen() {
                               }),
                             })}
                       </p>
+                      <div className="mt-2 rounded-lg bg-sage/10 px-3 py-2 text-sm">
+                        <p className="text-xs text-ink/70">{t('meds.missedNote.title')}</p>
+                        {/* Note du médecin telle quelle ; sans note : renvoi vers le médecin, aucune consigne par défaut. */}
+                        <p dir="auto" className="whitespace-pre-wrap">
+                          {p.missed_dose_note || t('meds.missedNote.none')}
+                        </p>
+                      </div>
                     </li>
                   ))}
                 </ul>
