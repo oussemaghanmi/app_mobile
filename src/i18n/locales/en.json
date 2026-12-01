@@ -1209,6 +1209,8 @@
     },
     "toggleTitle": "Tell us about your day",
     "toggleLabel": "Turn on “Tell us about your day”",
-    "toggleHelp": "When on, the text of your sentence and the name and time of today's intakes not yet ticked are sent to an artificial intelligence service to suggest an entry that you check. Off by default."
+    "toggleHelp": "When on, the text of your sentence and the name and time of today's intakes not yet ticked are sent to an artificial intelligence service to suggest an entry that you check. Off by default.",
+    "queued": "Kept on this phone",
+    "queuedHelp": "No connection: your confirmed entry is not saved yet. It will be saved when the connection returns, while the app is open."
   }
 }

@@ -5,6 +5,7 @@ import { MedicalNotice } from '@/components/ui/MedicalNotice';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { executeOp, extractDay } from '../api';
+import { queueOps } from '../queue';
 import { isEmpty, toDraft } from '../draft';
 import { useTodayIntakes } from '../hooks';
 import { setVoiceEnabled, voiceEnabled } from '../prefs';
@@ -136,6 +137,7 @@ export default function VoiceScreen() {
               sentence={sent.sentence}
               intakes={sent.intakes}
               execute={(op) => executeOp(op, profile.id)}
+              queue={(ops) => queueOps(profile.id, ops)}
             />
           )}
         </>

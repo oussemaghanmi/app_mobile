@@ -17,6 +17,8 @@ vi.mock('@/features/auth/AuthProvider', () => ({
   useAuth: () => ({ profile: { id: 'p1', role: 'patient' } }),
 }));
 
+import { clearQueue, pending } from '@/lib/offlineQueue';
+import { queueKind } from '../queue';
 import VoiceScreen from './VoiceScreen';
 import { VoiceToggle } from './VoiceToggle';
 
@@ -44,6 +46,7 @@ const propose = async (text = SENTENCE) => {
 
 beforeEach(() => {
   localStorage.clear();
+  clearQueue();
   extractDay.mockReset().mockResolvedValue(proposal());
   executeOp.mockReset().mockResolvedValue(undefined);
 });
@@ -223,6 +226,46 @@ describe('<VoiceScreen /> — proposition', () => {
       'intake',
       'intake',
     ]);
+  });
+  it('hors connexion au moment d’enregistrer : la saisie confirmée est gardée sur le téléphone, rien n’est envoyé', async () => {
+    enable();
+    open();
+    await propose();
+    await screen.findByRole('region', { name: "Vérifiez avant d'enregistrer" });
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    await userEvent.click(screen.getByRole('button', { name: 'Enregistrer' }));
+    expect(await screen.findByText('Gardé sur ce téléphone')).toBeInTheDocument();
+    expect(screen.getByText(/pas encore enregistrée/)).toBeInTheDocument();
+    expect(executeOp).not.toHaveBeenCalled();
+    expect(pending(queueKind('p1')).map((a) => (a.payload as { kind: string }).kind)).toEqual([
+      'symptom',
+      'intake',
+    ]);
+    expect(screen.queryByText("C'est enregistré.")).toBeNull(); // jamais « enregistré » à tort
+  });
+  it('connexion perdue PENDANT l’enregistrement : seul le reste est mis en file, pas ce qui est déjà enregistré', async () => {
+    enable();
+    open();
+    await propose();
+    await screen.findByRole('region', { name: "Vérifiez avant d'enregistrer" });
+    const onLine = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(true);
+    executeOp.mockResolvedValueOnce(undefined).mockImplementationOnce(async () => {
+      onLine.mockReturnValue(false);
+      throw new Error('hors connexion');
+    });
+    await userEvent.click(screen.getByRole('button', { name: 'Enregistrer' }));
+    expect(await screen.findByText('Gardé sur ce téléphone')).toBeInTheDocument();
+    expect(executeOp).toHaveBeenCalledTimes(2);
+    expect(pending(queueKind('p1')).map((a) => (a.payload as { kind: string }).kind)).toEqual(['intake']);
+  });
+  it('échec en ligne : rien n’est mis en file (message d’erreur et « Réessayer » comme avant)', async () => {
+    enable();
+    executeOp.mockRejectedValue(new Error('boom'));
+    open();
+    await propose();
+    await userEvent.click(await screen.findByRole('button', { name: 'Enregistrer' }));
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(pending(queueKind('p1'))).toEqual([]);
   });
   it('phrase sans rien d’exploitable : message et saisie à la main, pas d’erreur', async () => {
     enable();
