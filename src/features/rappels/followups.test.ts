@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { CHECKIN_NOTIFICATION_ID } from '@/features/verification/notifications';
 import { SOS_NOTIFICATION_ID } from '@/features/sos/notifications';
 import {
+  eveningId,
   followUpId,
+  isEveningId,
   isFollowUpId,
   isReservedId,
   MAX_FOLLOWUP_ATTEMPTS,
@@ -120,5 +122,117 @@ describe('nextFollowUp (« Pas encore »)', () => {
       }),
     ).toBeNull();
     expect(nextFollowUp({ intakeId: 'a', attempt: 1, medication: '', dosage: '' }, off, { now })).toBeNull();
+  });
+});
+
+// ---------- Rappel du soir : « s'il est 21 h et que rien n'est coché » ----------
+describe('rappel du soir (planNotifications)', () => {
+  const EVENING = 21 * 60;
+  const settings = { enabled: false, delayMinutes: 60, evening: true, eveningMinute: EVENING } as const;
+  const now = at(7);
+
+  it('une notification par jour qui a au moins une prise en attente avant l’heure du soir', () => {
+    const plan = planNotifications(
+      [intake('a', at(8)), intake('b', at(20)), intake('c', at(8, 0, 2))],
+      settings,
+      { now },
+    );
+    const evening = plan.filter((p) => p.kind === 'evening');
+    expect(evening.map((p) => [p.at.getDate(), p.at.getHours(), p.at.getMinutes()])).toEqual([
+      [1, 21, 0],
+      [2, 21, 0],
+    ]);
+    expect(evening.every((p) => p.intakeId === '' && p.medication === '' && p.dosage === '')).toBe(true);
+  });
+
+  it('désactivé (défaut) : aucune notification du soir', () => {
+    expect(
+      planNotifications([intake('a', at(8))], { ...settings, evening: false }, { now }).some(
+        (p) => p.kind === 'evening',
+      ),
+    ).toBe(false);
+    expect(
+      planNotifications([intake('a', at(8))], { enabled: false, delayMinutes: 60 }, { now }).some(
+        (p) => p.kind === 'evening',
+      ),
+    ).toBe(false);
+  });
+
+  it('indépendant des suivis : actif même si « Me redemander » est éteint', () => {
+    const plan = planNotifications([intake('a', at(8))], settings, { now });
+    expect(plan.map((p) => p.kind)).toEqual(['reminder', 'evening']);
+  });
+
+  it('aucune prise en attente ce jour-là (tout est coché) : pas de notification ce jour-là', () => {
+    expect(
+      planNotifications([intake('c', at(8, 0, 2))], settings, { now })
+        .filter((p) => p.kind === 'evening')
+        .map((p) => p.at.getDate()),
+    ).toEqual([2]);
+    expect(planNotifications([], settings, { now }).some((p) => p.kind === 'evening')).toBe(false);
+  });
+
+  it('une prise prévue APRÈS l’heure du soir ne déclenche pas le rappel du soir', () => {
+    expect(
+      planNotifications([intake('late', at(22))], settings, { now }).some((p) => p.kind === 'evening'),
+    ).toBe(false);
+    expect(
+      planNotifications([intake('edge', at(21))], settings, { now }).some((p) => p.kind === 'evening'),
+    ).toBe(true);
+  });
+
+  it('une prise passée encore en attente aujourd’hui compte tant que l’heure du soir est à venir', () => {
+    const plan = planNotifications([intake('morning', at(8))], settings, { now: at(15) });
+    expect(plan.filter((p) => p.kind === 'evening').map((p) => p.at.getHours())).toEqual([21]);
+  });
+
+  it('heure du soir déjà passée aujourd’hui : rien pour aujourd’hui, mais demain oui', () => {
+    const plan = planNotifications([intake('a', at(8)), intake('b', at(8, 0, 2))], settings, { now: at(22) });
+    expect(plan.filter((p) => p.kind === 'evening').map((p) => p.at.getDate())).toEqual([2]);
+  });
+
+  it('identifiants réservés, stables par jour, sans collision avec rappels, suivis, « Allez-vous bien ? », SOS, zones', () => {
+    const days = [0, 1, 2, 3, 13].map(eveningId);
+    expect(new Set(days).size).toBe(days.length);
+    for (const id of days) {
+      expect(isEveningId(id)).toBe(true);
+      expect(isReservedId(id)).toBe(true);
+      expect(isFollowUpId(id)).toBe(false);
+      expect([CHECKIN_NOTIFICATION_ID, SOS_NOTIFICATION_ID, 2_000_000_101, 2_000_000_103]).not.toContain(id);
+      expect(id).toBeLessThan(2 ** 31);
+    }
+    expect(isEveningId(reminderId('x'))).toBe(false);
+    expect(isEveningId(followUpId('x'))).toBe(false);
+    expect(isEveningId(CHECKIN_NOTIFICATION_ID)).toBe(false);
+    expect(isEveningId(SOS_NOTIFICATION_ID)).toBe(false);
+    expect(isEveningId(2_000_000_103)).toBe(false);
+  });
+
+  it('budget iOS : le rappel du soir est un candidat comme les autres, gardé par ordre chronologique', () => {
+    const plan = planNotifications([intake('a', at(8)), intake('b', at(9, 0, 2))], settings, {
+      now,
+      budget: 2,
+    });
+    expect(plan.map((p) => p.kind)).toEqual(['reminder', 'evening']);
+  });
+
+  it('à heure égale : rappel principal, puis rappel du soir, puis suivi', () => {
+    const s = { enabled: true, delayMinutes: 60, evening: true, eveningMinute: 9 * 60 } as const;
+    const plan = planNotifications([intake('a', at(9)), intake('b', at(8))], s, { now });
+    const at9 = plan.filter((p) => p.at.getHours() === 9 && p.at.getMinutes() === 0).map((p) => p.kind);
+    expect(at9).toEqual(['reminder', 'evening', 'followup']);
+  });
+
+  it('plage de silence : le rappel du soir n’est pas supprimé (la personne a choisi cette heure)', () => {
+    const plan = planNotifications([intake('a', at(8))], settings, {
+      now,
+      quiet: { start: 20 * 60, end: 8 * 60 },
+    });
+    expect(plan.some((p) => p.kind === 'evening')).toBe(true);
+  });
+
+  it('au plus 14 jours', () => {
+    const many = Array.from({ length: 20 }, (_, d) => intake(`i${d}`, at(8, 0, 1 + d)));
+    expect(planNotifications(many, settings, { now }).filter((p) => p.kind === 'evening')).toHaveLength(14);
   });
 });

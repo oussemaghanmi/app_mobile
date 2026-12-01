@@ -535,7 +535,12 @@
     "adaptiveNoData": "No doses checked off in the last 28 days yet: your chosen delay applies.",
     "adaptiveSlot": "you usually check off {{median}} min after the time ({{count}} doses used); second reminder after {{delay}} min.",
     "adaptiveColdStart": "not enough doses checked off yet ({{count}}); chosen delay: {{delay}} min.",
-    "adaptiveStats": "Last 28 days: {{sent}} second reminder(s) sent, {{checked}} of them followed by a check-off within 30 minutes."
+    "adaptiveStats": "Last 28 days: {{sent}} second reminder(s) sent, {{checked}} of them followed by a check-off within 30 minutes.",
+    "eveningSetting": "Evening reminder if doses are not ticked",
+    "eveningTime": "Evening reminder time",
+    "eveningNote": "At the chosen time, a single notification asks whether you ticked today's doses, only if some are left to tick. It does not say what to do and names no medicine. Setting kept on this phone only.",
+    "eveningTitle": "Today's doses",
+    "eveningBody": "Some doses are still to be ticked today. Did you take them?"
   },
   "bot": {
     "title": "CrohnBot",

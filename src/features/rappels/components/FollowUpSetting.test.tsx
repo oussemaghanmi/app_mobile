@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { seriousViolations } from '@/test/axe';
 import { readFollowUpSettings } from '../followups';
@@ -19,7 +19,12 @@ describe('FollowUpSetting (#204)', () => {
     await userEvent.click(box);
     expect(screen.getByLabelText('Me redemander après')).toHaveValue('60');
     await userEvent.selectOptions(screen.getByLabelText('Me redemander après'), '90');
-    expect(readFollowUpSettings()).toEqual({ enabled: true, delayMinutes: 90, adaptive: false });
+    expect(readFollowUpSettings()).toMatchObject({
+      enabled: true,
+      delayMinutes: 90,
+      adaptive: false,
+      evening: false,
+    });
     expect(changed).toHaveBeenCalledTimes(2);
     window.removeEventListener(FOLLOWUPS_CHANGED, changed);
   });
@@ -59,8 +64,13 @@ describe('FollowUpSetting (#204)', () => {
 
   it('axe : aucune violation sérieuse', async () => {
     const { container } = render(<FollowUpSetting />);
-    await userEvent.click(screen.getByRole('checkbox'));
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: "Me redemander si je n'ai pas coché ma prise" }),
+    );
     await userEvent.click(screen.getByRole('checkbox', { name: /Adapter à ma routine/ }));
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: 'Rappel du soir si des prises ne sont pas cochées' }),
+    );
     expect(await seriousViolations(container)).toEqual([]);
   });
 
@@ -91,5 +101,58 @@ describe('FollowUpSetting (#204)', () => {
         adapted: true,
       }),
     ]);
+  });
+
+  describe('rappel du soir', () => {
+    const evening = () =>
+      screen.getByRole('checkbox', { name: 'Rappel du soir si des prises ne sont pas cochées' });
+
+    it('désactivé par défaut ; activer propose 21:00, reprogramme, et reste indépendant des suivis', async () => {
+      const changed = vi.fn();
+      window.addEventListener(FOLLOWUPS_CHANGED, changed);
+      render(<FollowUpSetting />);
+      expect(evening()).not.toBeChecked();
+      expect(screen.queryByLabelText('Heure du rappel du soir')).toBeNull();
+      await userEvent.click(evening());
+      expect(screen.getByLabelText('Heure du rappel du soir')).toHaveValue('21:00');
+      expect(readFollowUpSettings()).toMatchObject({ evening: true, eveningMinute: 1260, enabled: false });
+      expect(changed).toHaveBeenCalledTimes(1);
+      expect(screen.queryByLabelText('Me redemander après')).toBeNull(); // les suivis restent éteints
+      window.removeEventListener(FOLLOWUPS_CHANGED, changed);
+    });
+
+    it('changer l’heure est enregistré en minutes depuis minuit', async () => {
+      render(<FollowUpSetting />);
+      await userEvent.click(evening());
+      fireEvent.change(screen.getByLabelText('Heure du rappel du soir'), { target: { value: '19:30' } });
+      expect(readFollowUpSettings().eveningMinute).toBe(19 * 60 + 30);
+      expect(screen.getByLabelText('Heure du rappel du soir')).toHaveValue('19:30');
+    });
+
+    it('une heure invalide ou vide n’écrase pas le réglage', async () => {
+      render(<FollowUpSetting />);
+      await userEvent.click(evening());
+      fireEvent.change(screen.getByLabelText('Heure du rappel du soir'), { target: { value: '' } });
+      expect(readFollowUpSettings().eveningMinute).toBe(1260);
+    });
+
+    it('le texte dit : une seule notification, seulement s’il reste des prises, aucune consigne, aucun médicament nommé', () => {
+      render(<FollowUpSetting />);
+      const note = screen.getByText(/une seule notification vous demande/);
+      expect(note).toHaveTextContent("seulement s'il en reste à cocher");
+      expect(note).toHaveTextContent('Elle ne dit pas quoi faire et ne nomme aucun médicament');
+    });
+
+    it('réglage relu au rechargement ; une heure corrompue retombe sur 21:00', () => {
+      localStorage.setItem(
+        'croncare.followUps',
+        JSON.stringify({ enabled: false, evening: true, eveningMinute: 1100 }),
+      );
+      expect(readFollowUpSettings()).toMatchObject({ evening: true, eveningMinute: 1100 });
+      localStorage.setItem('croncare.followUps', JSON.stringify({ evening: true, eveningMinute: 99999 }));
+      expect(readFollowUpSettings().eveningMinute).toBe(1260);
+      localStorage.setItem('croncare.followUps', JSON.stringify({ evening: true, eveningMinute: 'x' }));
+      expect(readFollowUpSettings().eveningMinute).toBe(1260);
+    });
   });
 });

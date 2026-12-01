@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  DEFAULT_EVENING_MINUTE,
   FOLLOWUP_DELAYS,
   readFollowUpSettings,
   saveFollowUpSettings,
@@ -10,13 +11,23 @@ import {
 import { FOLLOWUPS_CHANGED } from '../hooks';
 import { explainDelays, type Explanation } from '../explain';
 
+const toHHMM = (minute: number) =>
+  `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;
+/** « HH:MM » → minutes depuis minuit ; null si la valeur n'est pas une heure valide. */
+const fromHHMM = (v: string): number | null => {
+  const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(v);
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+};
+
 /**
  * Paramètres → sous « Rappels de médicaments » : « Me redemander si je n'ai pas coché ma prise » (#204) et « Adapter à
- * ma routine » (#205). Désactivés par défaut ; gardés sur CE téléphone (les notifications sont locales).
+ * ma routine » (#205), et « Rappel du soir » (une notification à l'heure choisie s'il reste des prises à cocher).
+ * Désactivés par défaut ; gardés sur CE téléphone (les notifications sont locales).
  */
 export function FollowUpSetting({ explain = explainDelays }: { explain?: typeof explainDelays }) {
   const { t } = useTranslation();
   const delayId = useId();
+  const eveningId = useId();
   const whyId = useId();
   const [settings, setSettings] = useState<FollowUpSettings>(readFollowUpSettings);
   const [why, setWhy] = useState<Explanation | 'loading' | 'error' | null>(null);
@@ -130,6 +141,35 @@ export function FollowUpSetting({ explain = explainDelays }: { explain?: typeof 
         </>
       )}
       <p className="text-sm text-ink/70">{t('reminders.followUpNote')}</p>
+
+      <label className="flex min-h-11 items-center justify-between gap-3">
+        {t('reminders.eveningSetting')}
+        <input
+          type="checkbox"
+          className="h-5 w-5 shrink-0 accent-sage-dark"
+          checked={settings.evening === true}
+          onChange={(e) => change({ ...settings, evening: e.target.checked })}
+        />
+      </label>
+      {settings.evening && (
+        <>
+          <label htmlFor={eveningId} className="text-sm">
+            {t('reminders.eveningTime')}
+          </label>
+          <input
+            id={eveningId}
+            type="time"
+            required
+            className="input w-32"
+            value={toHHMM(settings.eveningMinute ?? DEFAULT_EVENING_MINUTE)}
+            onChange={(e) => {
+              const minute = fromHHMM(e.target.value);
+              if (minute !== null) change({ ...settings, eveningMinute: minute });
+            }}
+          />
+        </>
+      )}
+      <p className="text-sm text-ink/70">{t('reminders.eveningNote')}</p>
     </div>
   );
 }

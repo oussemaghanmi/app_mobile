@@ -7,6 +7,7 @@ import { getCheckinSettings } from '@/features/verification/api';
 import { parseTime } from '@/features/verification/schedule';
 import { recordFollowUps, ROUTINE_WINDOW_DAYS, routineDelays, slotKey } from './routine';
 import {
+  FOLLOWUPS_CHANGED,
   nextFollowUp,
   planNotifications,
   readFollowUpSettings,
@@ -25,8 +26,7 @@ import {
   type ReminderTexts,
 } from './notifications';
 
-/** Événement émis quand le réglage des suivis change dans les paramètres : les notifications sont reprogrammées. */
-export const FOLLOWUPS_CHANGED = 'croncare:followups-changed';
+export { FOLLOWUPS_CHANGED };
 
 /** Plage de silence de « Allez-vous bien ? » (#120), reprise pour les suivis ; aucune si non réglée. */
 async function quietWindow(): Promise<QuietWindow | undefined> {
@@ -35,7 +35,10 @@ async function quietWindow(): Promise<QuietWindow | undefined> {
   return { start: parseTime(s.quiet_start), end: parseTime(s.quiet_end) };
 }
 
-function useReminderTexts(): Pick<ReminderTexts, 'reminder' | 'followUp'> & { taken: string; later: string } {
+function useReminderTexts(): Pick<ReminderTexts, 'reminder' | 'followUp' | 'evening'> & {
+  taken: string;
+  later: string;
+} {
   const { t } = useTranslation();
   return {
     reminder: (n: PlannedNotification) => ({
@@ -47,6 +50,8 @@ function useReminderTexts(): Pick<ReminderTexts, 'reminder' | 'followUp'> & { ta
       title: t('reminders.followUpTitle'),
       body: t('reminders.followUpBody', { medication: n.medication }),
     }),
+    // Rappel du soir : générique (aucun nom de médicament sur l'écran verrouillé), aucune consigne de rattrapage.
+    evening: () => ({ title: t('reminders.eveningTitle'), body: t('reminders.eveningBody') }),
     taken: t('reminders.followUpTaken'),
     later: t('reminders.followUpLater'),
   };
@@ -73,8 +78,14 @@ export function useMedicationReminders(profile: Profile | null, intakesReady: bo
         const now = new Date();
         const until = new Date(now.getTime() + INTAKE_HORIZON_DAYS * 24 * 3600_000);
         const settings = readFollowUpSettings();
-        // Avec les suivis, les prises des 3 dernières heures gardent leur suivi si son heure est encore à venir.
-        const from = settings.enabled ? new Date(now.getTime() - 3 * 3600_000) : now;
+        // Avec les suivis, les prises des 3 dernières heures gardent leur suivi si son heure est encore à venir. Avec le
+        // rappel du soir, toutes les prises d'aujourd'hui sont lues : une prise du matin encore en attente le justifie.
+        const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const from = settings.evening
+          ? startOfToday
+          : settings.enabled
+            ? new Date(now.getTime() - 3 * 3600_000)
+            : now;
         const intakes = await fetchIntakesBetween(from, until);
         const quiet = settings.enabled ? await quietWindow() : undefined;
         if (!alive) return;

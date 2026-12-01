@@ -1,7 +1,15 @@
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { registerActionType } from '@/lib/notificationActions';
-import { followUpId, isFollowUpId, isReservedId, reminderId, type PlannedNotification } from './followups';
+import {
+  followUpId,
+  FOLLOWUPS_CHANGED,
+  isEveningId,
+  isFollowUpId,
+  isReservedId,
+  reminderId,
+  type PlannedNotification,
+} from './followups';
 
 export interface Reminder {
   /** Identifiant de la prise (uuid). */
@@ -49,7 +57,8 @@ export async function requestPermission(): Promise<ReminderPermission> {
 export async function cancelAllReminders(): Promise<void> {
   if (!remindersSupported()) return;
   const { notifications } = await LocalNotifications.getPending();
-  const reminders = notifications.filter((n) => !isReservedId(n.id));
+  // Les rappels du soir ont des identifiants réservés (voir followups.ts) mais ne sont pas des notifications de sécurité.
+  const reminders = notifications.filter((n) => !isReservedId(n.id) || isEveningId(n.id));
   if (reminders.length) {
     await LocalNotifications.cancel({ notifications: reminders.map((n) => ({ id: n.id })) });
   }
@@ -58,6 +67,8 @@ export async function cancelAllReminders(): Promise<void> {
 export interface ReminderTexts {
   reminder: (n: PlannedNotification) => { title: string; body: string };
   followUp: (n: PlannedNotification) => { title: string; body: string };
+  /** Rappel du soir : texte générique, sans nom de médicament (écran verrouillé), sans consigne. */
+  evening: (n: PlannedNotification) => { title: string; body: string };
   taken: string;
   later: string;
 }
@@ -88,8 +99,12 @@ export async function replacePlannedNotifications(
   return planned.length;
 }
 
-function toNotification(p: PlannedNotification, texts: Pick<ReminderTexts, 'reminder' | 'followUp'>) {
-  const { title, body } = p.kind === 'followup' ? texts.followUp(p) : texts.reminder(p);
+function toNotification(
+  p: PlannedNotification,
+  texts: Pick<ReminderTexts, 'reminder' | 'followUp' | 'evening'>,
+) {
+  const { title, body } =
+    p.kind === 'followup' ? texts.followUp(p) : p.kind === 'evening' ? texts.evening(p) : texts.reminder(p);
   return {
     id: p.id,
     title,
@@ -109,18 +124,22 @@ function toNotification(p: PlannedNotification, texts: Pick<ReminderTexts, 'remi
 /** Programme un seul suivi (« Pas encore »). */
 export async function scheduleFollowUp(
   p: PlannedNotification,
-  texts: Pick<ReminderTexts, 'reminder' | 'followUp'>,
+  texts: Pick<ReminderTexts, 'reminder' | 'followUp' | 'evening'>,
 ): Promise<void> {
   if (!remindersSupported()) return;
   await LocalNotifications.schedule({ notifications: [toNotification(p, texts)] });
 }
 
-/** Annule le rappel ET le suivi d'une prise (après « Pris » ou « Ignorée »). */
+/**
+ * Annule le rappel ET le suivi d'une prise (après « Pris » ou « Ignorée »), puis demande de reprogrammer : le rappel du
+ * soir d'un jour dont tout est coché doit disparaître. À appeler APRÈS l'enregistrement de la prise.
+ */
 export async function cancelReminder(intakeId: string): Promise<void> {
   if (!remindersSupported()) return;
   await LocalNotifications.cancel({
     notifications: [{ id: reminderId(intakeId) }, { id: followUpId(intakeId) }],
   });
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(FOLLOWUPS_CHANGED));
 }
 
 export interface FollowUpEvent {
