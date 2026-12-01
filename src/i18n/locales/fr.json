@@ -535,7 +535,12 @@
     "adaptiveNoData": "Pas encore de prises cochées ces 28 derniers jours : le délai choisi s'applique.",
     "adaptiveSlot": "vous cochez en général {{median}} min après l'heure ({{count}} prises retenues) ; second rappel après {{delay}} min.",
     "adaptiveColdStart": "pas encore assez de prises cochées ({{count}}) ; délai choisi : {{delay}} min.",
-    "adaptiveStats": "Ces 28 derniers jours : {{sent}} second(s) rappel(s) envoyé(s), dont {{checked}} suivi(s) d'un cochage dans les 30 minutes."
+    "adaptiveStats": "Ces 28 derniers jours : {{sent}} second(s) rappel(s) envoyé(s), dont {{checked}} suivi(s) d'un cochage dans les 30 minutes.",
+    "eveningSetting": "Rappel du soir si des prises ne sont pas cochées",
+    "eveningTime": "Heure du rappel du soir",
+    "eveningNote": "À l'heure choisie, une seule notification vous demande si vous avez coché vos prises du jour, seulement s'il en reste à cocher. Elle ne dit pas quoi faire et ne nomme aucun médicament. Réglage gardé sur ce téléphone seulement.",
+    "eveningTitle": "Prises du jour",
+    "eveningBody": "Il reste des prises à cocher aujourd'hui. Les avez-vous prises ?"
   },
   "bot": {
     "title": "CrohnBot",

@@ -28,6 +28,18 @@ export const followUpId = (uuid: string) => hash(uuid) + 1 + RANGE;
 export const isFollowUpId = (id: number) => id > RANGE && id <= RESERVED_ABOVE;
 export const isReservedId = (id: number) => id > RESERVED_ABOVE;
 
+// Rappel du soir : une notification par jour, identifiants RÉSERVÉS (au-dessus de RESERVED_ABOVE, à côté de
+// « Allez-vous bien ? » 2 000 000 001, SOS 101-102, zones 103) : 2 000 000 201 … 2 000 000 214, un par jour à venir.
+const EVENING_BASE = 2_000_000_200;
+export const EVENING_DAYS = 14;
+export const eveningId = (dayOffset: number) => EVENING_BASE + 1 + dayOffset;
+export const isEveningId = (id: number) => id > EVENING_BASE && id <= EVENING_BASE + EVENING_DAYS;
+/** 21 h : l'exemple d'Amal (« s'il est 21 h et que rien n'est coché »). Réglable ; désactivé par défaut. */
+export const DEFAULT_EVENING_MINUTE = 21 * 60;
+
+/** Événement émis quand un réglage ou l'état des prises change : les notifications sont reprogrammées. */
+export const FOLLOWUPS_CHANGED = 'croncare:followups-changed';
+
 export interface PendingIntake {
   intakeId: string;
   at: Date;
@@ -40,6 +52,10 @@ export interface FollowUpSettings {
   delayMinutes: FollowUpDelay;
   /** « Adapter à ma routine » (#205), désactivé par défaut */
   adaptive?: boolean;
+  /** Rappel du soir (désactivé par défaut) : une notification à `eveningMinute` s'il reste des prises à cocher ce jour-là. */
+  evening?: boolean;
+  /** minutes depuis minuit, heure du téléphone */
+  eveningMinute?: number;
 }
 
 export interface QuietWindow {
@@ -50,7 +66,7 @@ export interface QuietWindow {
 
 export interface PlannedNotification {
   id: number;
-  kind: 'reminder' | 'followup';
+  kind: 'reminder' | 'followup' | 'evening';
   intakeId: string;
   at: Date;
   medication: string;
@@ -80,6 +96,8 @@ export function planNotifications(
 ): PlannedNotification[] {
   const { now, quiet, budget, delayFor } = options;
   const out: PlannedNotification[] = [];
+  if (settings.evening)
+    out.push(...planEvening(intakes, settings.eveningMinute ?? DEFAULT_EVENING_MINUTE, now));
   for (const i of intakes) {
     if (i.at > now) {
       out.push({
@@ -105,10 +123,38 @@ export function planNotifications(
       attempt: 1,
     });
   }
-  out.sort(
-    (a, b) => a.at.getTime() - b.at.getTime() || (a.kind === b.kind ? 0 : a.kind === 'reminder' ? -1 : 1),
-  );
+  // À heure égale : rappel principal, puis rappel du soir, puis suivi (un suivi ne chasse jamais un rappel plus proche).
+  const rank = { reminder: 0, evening: 1, followup: 2 } as const;
+  out.sort((a, b) => a.at.getTime() - b.at.getTime() || rank[a.kind] - rank[b.kind]);
   return budget != null && budget >= 0 ? out.slice(0, budget) : out;
+}
+
+const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+
+/**
+ * Rappel du soir : pour chaque jour (14 au plus) qui compte au moins une prise EN ATTENTE prévue au plus tard à l'heure du
+ * soir, une notification à cette heure, si elle est à venir. Elle ne dit ni quoi prendre ni quoi faire (texte générique,
+ * sans nom de médicament sur l'écran verrouillé). Elle est annulée dès que tout est coché (reprogrammation à chaque
+ * changement). La plage de silence ne la supprime pas : l'heure est choisie par la personne.
+ */
+function planEvening(intakes: PendingIntake[], minute: number, now: Date): PlannedNotification[] {
+  const today = startOfDay(now).getTime();
+  const days = new Map<number, Date>();
+  for (const i of intakes) {
+    const day = startOfDay(i.at);
+    const offset = Math.round((day.getTime() - today) / 86_400_000);
+    if (offset < 0 || offset >= EVENING_DAYS) continue;
+    const at = new Date(day.getFullYear(), day.getMonth(), day.getDate(), 0, minute, 0, 0);
+    if (i.at <= at && at > now) days.set(offset, at);
+  }
+  return [...days.entries()].map(([offset, at]) => ({
+    id: eveningId(offset),
+    kind: 'evening' as const,
+    intakeId: '',
+    at,
+    medication: '',
+    dosage: '',
+  }));
 }
 
 /**
@@ -140,9 +186,28 @@ export function readFollowUpSettings(): FollowUpSettings {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Partial<FollowUpSettings> | null;
     const delay = FOLLOWUP_DELAYS.find((d) => d === raw?.delayMinutes) ?? DEFAULT_FOLLOWUP_DELAY;
-    return { enabled: raw?.enabled === true, delayMinutes: delay, adaptive: raw?.adaptive === true };
+    const minute =
+      typeof raw?.eveningMinute === 'number' &&
+      Number.isInteger(raw.eveningMinute) &&
+      raw.eveningMinute >= 0 &&
+      raw.eveningMinute < 1440
+        ? raw.eveningMinute
+        : DEFAULT_EVENING_MINUTE;
+    return {
+      enabled: raw?.enabled === true,
+      delayMinutes: delay,
+      adaptive: raw?.adaptive === true,
+      evening: raw?.evening === true,
+      eveningMinute: minute,
+    };
   } catch {
-    return { enabled: false, delayMinutes: DEFAULT_FOLLOWUP_DELAY, adaptive: false };
+    return {
+      enabled: false,
+      delayMinutes: DEFAULT_FOLLOWUP_DELAY,
+      adaptive: false,
+      evening: false,
+      eveningMinute: DEFAULT_EVENING_MINUTE,
+    };
   }
 }
 

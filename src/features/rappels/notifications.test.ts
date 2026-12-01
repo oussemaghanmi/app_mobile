@@ -29,7 +29,7 @@ describe('rappels', () => {
             dosage: 'd',
           },
         ],
-        { reminder: text, followUp: text, taken: 'p', later: 'l' },
+        { reminder: text, followUp: text, evening: text, taken: 'p', later: 'l' },
       ),
     ).toBe(-1);
     await expect(cancelAllReminders()).resolves.toBeUndefined();
