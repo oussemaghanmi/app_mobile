@@ -24,6 +24,23 @@ Première version utilisable (procédure de publication : `docs/MISE-EN-PRODUCTI
   change pas ; désactivé par défaut (#204).
 - **Base documentaire des notices** (« Mon traitement expliqué », base seulement) : versions conservées, passages
   immuables, correspondance médicament explicite, recherche plein texte ; documents de démonstration inventés (#199).
+- **« Mes traitements »** (`/patient/treatments`) : traitements en cours et anciens (arrêtés, versions antérieures d'une
+  prescription), valeurs telles qu'enregistrées ; **« Mon traitement expliqué »** : réponses qui ne reprennent que des
+  passages cités de la notice (citation française toujours affichée, source, validateur), refus quand la notice ne
+  répond pas, renvoi au médecin pour une dose, un oubli ou un arrêt, message d'urgence pour un signe d'alerte (#200, #201).
+  Notices de démonstration inventées seulement.
+- **« Dites votre journée »** (`/patient/voice`) : la personne écrit sa journée, une fonction propose douleur, selles,
+  humeur et prises avec les mots qui les justifient, la personne vérifie puis confirme ; rien n'est enregistré avant ;
+  le journal privé n'est jamais envoyé. **Sans micro** pour l'instant (essai #195). Une saisie confirmée hors connexion
+  est gardée sur le téléphone puis enregistrée au retour du réseau (#196, #197).
+- **Consentement par fonction d'IA** (« Dites votre journée », « Mon traitement expliqué ») : désactivé par défaut,
+  enregistré et daté en base, **vérifié par le serveur** (sans lui, aucun appel au modèle) ; retirable à tout moment.
+- **Rappel du soir** (désactivé par défaut) : une notification à l'heure choisie (21:00 proposée) s'il reste des prises à
+  cocher ; texte générique, aucun nom de médicament, aucune consigne.
+- **Mesures de santé** : saisie, **graphiques** de fréquence cardiaque, tension et glycémie sur 30 jours (source de chaque
+  mesure visible, unités jamais mélangées, aucun seuil), vus par le patient et par le soignant affecté (#122, #123) ;
+  **« Mes appareils »** : sources, mesures importées avec suppression confirmée, appareils enregistrés (#126) ;
+  assistant d'ajout d'appareil (#135).
 - **Note du médecin « si une prise est oubliée »** par prescription (base) : écrite par le médecin affecté seulement,
   lue par le patient et ses soignants, jamais par le cercle ; exportée (#202).
 - **Mon suivi** : douleur, selles, humeur et observance des 30 derniers jours, en graphiques accessibles (#111).
@@ -98,6 +115,11 @@ Première version utilisable (procédure de publication : `docs/MISE-EN-PRODUCTI
   l'application sur le téléphone du même réseau (`docs/ESSAI-TELEPHONE-CLAUDE-LOCAL.md`).
 
 ### Limites connues
+- **Fonctions d'IA** (« Dites votre journée », « Mon traitement expliqué ») : **jamais essayées avec un vrai modèle** (aucune
+  clé), notices de **démonstration** seulement ; seuils des bancs d'essai (`eval/`) à valider par l'équipe soignante ;
+  réponses en arabe et en darija non relues par un locuteur ; mise en service après les réponses juridiques (#69).
+- Alertes sur iPhone : niveau « sensible au temps » ajouté côté serveur (#146) ; niveau « critique », notifications push
+  iOS et essai sur iPhone attendent le compte Apple et l'approbation d'Apple.
 - Textes médicaux en attente de validation par l'équipe soignante (#44).
 - Recettes illustrées par un emoji (aucune image libre de droits fournie).
 - Magasins de démonstration seulement (liste réelle à fournir).

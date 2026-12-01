@@ -22,7 +22,7 @@ ALL_STEPS=(secrets crohnbot redirect protection deploy)
 
 DRY_RUN=0
 # Edge Functions déployées (même liste que .github/workflows/deploy-supabase.yml).
-EDGE_FUNCTIONS="crohnbot send-alert process-checkins zone-event"
+EDGE_FUNCTIONS="crohnbot send-alert process-checkins zone-event extract-day explain-treatment"
 STEPS=()
 for arg in "$@"; do
   case "$arg" in
