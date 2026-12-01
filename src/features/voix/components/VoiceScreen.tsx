@@ -6,6 +6,7 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useFeatureConsent } from '@/features/consentements/hooks';
 import { executeOp, extractDay } from '../api';
+import { queueOps } from '../queue';
 import { isEmpty, toDraft } from '../draft';
 import { useTodayIntakes } from '../hooks';
 import type { Draft, ExtractResult, TodayIntake } from '../types';
@@ -139,6 +140,7 @@ export default function VoiceScreen() {
               sentence={sent.sentence}
               intakes={sent.intakes}
               execute={(op) => executeOp(op, profile.id)}
+              queue={(ops) => queueOps(profile.id, ops)}
             />
           )}
         </>

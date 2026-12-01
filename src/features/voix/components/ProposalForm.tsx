@@ -19,6 +19,8 @@ interface Props {
   intakes: TodayIntake[];
   /** Exécute UNE opération confirmée (voir api.executeOp). */
   execute: (op: SaveOp) => Promise<void>;
+  /** Garde sur le téléphone les opérations confirmées que la connexion perdue empêche d'enregistrer (voir queue.ts). */
+  queue?: (ops: SaveOp[]) => void;
 }
 
 /**
@@ -26,12 +28,14 @@ interface Props {
  * enregistré avant « Enregistrer ». La phrase n'est copiée dans les notes partagées avec l'équipe soignante que si la
  * personne coche la case, en le sachant. Étiquette « généré par une IA » et « Pourquoi je vois ça ? ».
  */
-export function ProposalForm({ initial, sentence, intakes, execute }: Props) {
+const isOnline = () => typeof navigator === 'undefined' || navigator.onLine !== false;
+
+export function ProposalForm({ initial, sentence, intakes, execute, queue }: Props) {
   const { t } = useTranslation();
   const [draft, setDraft] = useState(initial);
   const [share, setShare] = useState(false);
   const [done, setDone] = useState(0);
-  const [status, setStatus] = useState<'idle' | 'busy' | 'saved' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'busy' | 'saved' | 'queued' | 'error'>('idle');
   const [why, setWhy] = useState(false);
   const whyId = useId();
 
@@ -44,12 +48,37 @@ export function ProposalForm({ initial, sentence, intakes, execute }: Props) {
   };
 
   const save = async () => {
+    // Hors connexion : la saisie confirmée est gardée sur le téléphone, puis enregistrée au retour du réseau.
+    if (!isOnline() && queue) {
+      queue(plan.slice(done));
+      setStatus('queued');
+      return;
+    }
     setStatus('busy');
     // En cas d'échec, « Réessayer » repart de la première opération non terminée : jamais deux fois la même.
     const outcome = await runPlan(plan, execute, done);
     setDone(outcome.done);
+    if (outcome.failed && !isOnline() && queue) {
+      // La connexion s'est perdue pendant l'enregistrement : seul le reste est mis en file, jamais ce qui est déjà enregistré.
+      queue(plan.slice(outcome.done));
+      setStatus('queued');
+      return;
+    }
     setStatus(outcome.failed ? 'error' : 'saved');
   };
+
+  if (status === 'queued')
+    return (
+      <section className="card flex flex-col gap-2" aria-labelledby="voice-queued">
+        <h2 id="voice-queued" role="status">
+          {t('voice.queued')}
+        </h2>
+        <p className="text-sm text-ink/80">{t('voice.queuedHelp')}</p>
+        <Link to="/patient/journal" className="btn inline-flex min-h-11 items-center self-start">
+          {t('voice.backToJournal')}
+        </Link>
+      </section>
+    );
 
   if (status === 'saved')
     return (

@@ -1216,7 +1216,9 @@
     },
     "toggleTitle": "Dites votre journée",
     "toggleLabel": "Activer « Dites votre journée »",
-    "toggleHelp": "Quand c'est activé, le texte de votre phrase et le nom et l'heure des prises du jour pas encore cochées sont envoyés à un service d'intelligence artificielle pour proposer une saisie que vous vérifiez. Désactivé par défaut."
+    "toggleHelp": "Quand c'est activé, le texte de votre phrase et le nom et l'heure des prises du jour pas encore cochées sont envoyés à un service d'intelligence artificielle pour proposer une saisie que vous vérifiez. Désactivé par défaut.",
+    "queued": "Gardé sur ce téléphone",
+    "queuedHelp": "Pas de connexion : votre saisie confirmée n'est pas encore enregistrée. Elle le sera au retour de la connexion, quand l'application est ouverte."
   },
   "consent": {
     "saveError": "Le consentement n'a pas pu être enregistré. Réessayez."

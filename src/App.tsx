@@ -5,6 +5,7 @@ import { usePushBootstrap } from '@/features/alertes/usePushBootstrap';
 import { useZoneMonitorBootstrap } from '@/features/surveillance/useZoneMonitorBootstrap';
 import { useFollowUpActions } from '@/features/rappels/hooks';
 import { useHealthImportBootstrap } from '@/features/mesures/useHealthImportBootstrap';
+import { useVoiceQueue } from '@/features/voix/useVoiceQueue';
 import { useCheckinActions } from '@/features/verification/useCheckinActions';
 import { useTranslation } from 'react-i18next';
 import { RequireRole } from '@/features/auth/components/RequireRole';
@@ -85,6 +86,7 @@ export default function App() {
   useFollowUpActions();
   // Import Health Connect à l'ouverture, si la personne l'a activé (#124).
   useHealthImportBootstrap();
+  useVoiceQueue();
   return (
     <Suspense fallback={<ScreenFallback />}>
       <Routes>
