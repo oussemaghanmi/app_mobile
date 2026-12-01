@@ -1122,7 +1122,8 @@
       "busy": "Le service est occupé. Réessayez dans un instant.",
       "network": "Pas de connexion. Réessayez plus tard.",
       "unknown": "Une erreur est survenue. Réessayez.",
-      "not_found": "Ce traitement est introuvable."
+      "not_found": "Ce traitement est introuvable.",
+      "consent_required": "Cette fonction demande votre consentement : activez-la dans les Paramètres, puis réessayez."
     },
     "doctorButton": "Poser la question à mon médecin",
     "doctorTitle": "Question à poser à mon médecin",
@@ -1205,10 +1206,14 @@
       "not_configured": "Cette fonction n'est pas disponible pour le moment. Vous pouvez saisir à la main.",
       "busy": "Le service est occupé. Réessayez dans un instant, ou saisissez à la main.",
       "network": "Pas de connexion. Réessayez plus tard, ou saisissez à la main.",
-      "unknown": "Une erreur est survenue. Réessayez, ou saisissez à la main."
+      "unknown": "Une erreur est survenue. Réessayez, ou saisissez à la main.",
+      "consent_required": "Cette fonction demande votre consentement : activez-la dans les Paramètres, puis réessayez."
     },
     "toggleTitle": "Dites votre journée",
     "toggleLabel": "Activer « Dites votre journée »",
     "toggleHelp": "Quand c'est activé, le texte de votre phrase et le nom et l'heure des prises du jour pas encore cochées sont envoyés à un service d'intelligence artificielle pour proposer une saisie que vous vérifiez. Désactivé par défaut."
+  },
+  "consent": {
+    "saveError": "Le consentement n'a pas pu être enregistré. Réessayez."
   }
 }

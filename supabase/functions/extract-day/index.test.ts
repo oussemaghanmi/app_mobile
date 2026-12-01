@@ -14,13 +14,26 @@ const USER = {
 };
 const GOOD_JWT = 'jwt-valide-0001';
 const LIMIT = 20;
-const supabaseState = { quotaCalls: 0, quotaFails: false, profileFails: false, quotaArgs: [] as unknown[] };
+const supabaseState = {
+  quotaCalls: 0,
+  quotaFails: false,
+  profileFails: false,
+  quotaArgs: [] as unknown[],
+  consent: 'granted' as 'granted' | 'off' | 'none' | 'error',
+  consentReads: [] as string[],
+};
 const fakeSupabase = Deno.serve({ port: 0, onListen() {} }, async (req) => {
   const url = new URL(req.url);
   if (url.pathname === '/auth/v1/user') {
     return req.headers.get('authorization') === `Bearer ${GOOD_JWT}`
       ? Response.json(USER)
       : Response.json({ msg: 'invalid JWT' }, { status: 401 });
+  }
+  if (url.pathname === '/rest/v1/feature_consents') {
+    supabaseState.consentReads.push(url.search);
+    if (supabaseState.consent === 'error') return Response.json({ message: 'boom' }, { status: 500 });
+    if (supabaseState.consent === 'none') return Response.json([]);
+    return Response.json([{ enabled: supabaseState.consent === 'granted' }]);
   }
   if (url.pathname === '/rest/v1/profiles') {
     if (supabaseState.profileFails) return Response.json({ message: 'boom' }, { status: 500 });
@@ -124,6 +137,8 @@ const reset = () => {
   supabaseState.quotaFails = false;
   supabaseState.profileFails = false;
   supabaseState.quotaArgs = [];
+  supabaseState.consent = 'granted';
+  supabaseState.consentReads = [];
   anthropicState.next = toolUse(good);
   anthropicState.received = [];
   Deno.env.set('ANTHROPIC_API_KEY', 'cle-de-test');
@@ -375,3 +390,26 @@ t(
     }
   },
 );
+
+// ---------- Consentement vérifié par le serveur (0034) ----------
+for (const state of ['off', 'none', 'error'] as const)
+  t(
+    `consentement ${state === 'off' ? 'retiré' : state === 'none' ? 'jamais donné' : 'illisible'} : refus, ni modèle ni quota`,
+    async () => {
+      supabaseState.consent = state;
+      const res = await call();
+      assert.equal(res.status, state === 'error' ? 500 : 403);
+      assert.equal((await res.json()).error, state === 'error' ? 'consent_unavailable' : 'consent_required');
+      assert.equal(anthropicState.received.length, 0);
+      assert.equal(supabaseState.quotaCalls, 0);
+    },
+  );
+t('le consentement est lu pour LA personne connectée et pour CETTE fonction', async () => {
+  await call();
+  assert.equal(supabaseState.consentReads.length, 1);
+  assert.ok(
+    supabaseState.consentReads[0].includes(`patient_id=eq.${USER.id}`),
+    supabaseState.consentReads[0],
+  );
+  assert.ok(supabaseState.consentReads[0].includes('feature=eq.day_extraction'));
+});

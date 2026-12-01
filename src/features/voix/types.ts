@@ -18,7 +18,8 @@ export interface ExtractFields {
   intakes?: IntakeEvidence[];
 }
 
-export type ExtractError = 'daily_limit' | 'not_configured' | 'busy' | 'network' | 'unknown';
+export type ExtractError =
+  'daily_limit' | 'not_configured' | 'consent_required' | 'busy' | 'network' | 'unknown';
 export type ExtractResult =
   | { kind: 'proposal'; fields: ExtractFields; remaining: number }
   | { kind: 'empty' }

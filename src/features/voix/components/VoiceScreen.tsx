@@ -4,10 +4,10 @@ import { Link } from 'react-router-dom';
 import { MedicalNotice } from '@/components/ui/MedicalNotice';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { useAuth } from '@/features/auth/AuthProvider';
+import { useFeatureConsent } from '@/features/consentements/hooks';
 import { executeOp, extractDay } from '../api';
 import { isEmpty, toDraft } from '../draft';
 import { useTodayIntakes } from '../hooks';
-import { setVoiceEnabled, voiceEnabled } from '../prefs';
 import type { Draft, ExtractResult, TodayIntake } from '../types';
 import { ProposalForm } from './ProposalForm';
 
@@ -22,7 +22,8 @@ export default function VoiceScreen() {
   const { t, i18n } = useTranslation();
   const { profile } = useAuth();
   const intakes = useTodayIntakes();
-  const [enabled, setEnabled] = useState(() => (profile ? voiceEnabled(profile.id) : false));
+  const consent = useFeatureConsent(profile?.id, 'day_extraction');
+  const enabled = consent.enabled;
   const [text, setText] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<ExtractResult | null>(null);
@@ -59,7 +60,11 @@ export default function VoiceScreen() {
       <ScreenHeader title={t('voice.title')} subtitle={t('voice.subtitle')} backTo="/patient/journal" />
       <MedicalNotice />
 
-      {!enabled ? (
+      {!consent.ready && !enabled ? (
+        <p role="status" aria-live="polite" className="p-4 text-center text-ink/70">
+          {t('common.loading')}
+        </p>
+      ) : !enabled ? (
         <section className="card flex flex-col gap-3" aria-labelledby="voice-consent">
           <h2 id="voice-consent">{t('voice.consentTitle')}</h2>
           {/* TODO(validation-médicale) : relire ce texte de consentement avec l'équipe soignante et un juriste (#69). */}
@@ -69,16 +74,14 @@ export default function VoiceScreen() {
             <li>{t('voice.consentKept')}</li>
             <li>{t('voice.consentKeyboard')}</li>
           </ul>
-          <button
-            type="button"
-            className="btn self-start"
-            onClick={() => {
-              setVoiceEnabled(profile.id, true);
-              setEnabled(true);
-            }}
-          >
+          <button type="button" className="btn self-start" onClick={() => void consent.set(true)}>
             {t('voice.accept')}
           </button>
+          {consent.error && (
+            <p role="alert" className="text-sm text-terracotta-dark">
+              {t('consent.saveError')}
+            </p>
+          )}
           {manual}
         </section>
       ) : !online ? (

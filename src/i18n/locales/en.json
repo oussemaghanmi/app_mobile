@@ -1122,7 +1122,8 @@
       "busy": "The service is busy. Try again in a moment.",
       "network": "No connection. Try again later.",
       "unknown": "Something went wrong. Try again.",
-      "not_found": "This treatment was not found."
+      "not_found": "This treatment was not found.",
+      "consent_required": "This feature needs your consent: turn it on in Settings, then try again."
     },
     "doctorButton": "Ask my doctor this question",
     "doctorTitle": "Question to ask my doctor",
@@ -1205,10 +1206,14 @@
       "not_configured": "This feature is not available right now. You can enter by hand.",
       "busy": "The service is busy. Try again in a moment, or enter by hand.",
       "network": "No connection. Try again later, or enter by hand.",
-      "unknown": "Something went wrong. Try again, or enter by hand."
+      "unknown": "Something went wrong. Try again, or enter by hand.",
+      "consent_required": "This feature needs your consent: turn it on in Settings, then try again."
     },
     "toggleTitle": "Tell us about your day",
     "toggleLabel": "Turn on “Tell us about your day”",
     "toggleHelp": "When on, the text of your sentence and the name and time of today's intakes not yet ticked are sent to an artificial intelligence service to suggest an entry that you check. Off by default."
+  },
+  "consent": {
+    "saveError": "Your consent could not be saved. Try again."
   }
 }
