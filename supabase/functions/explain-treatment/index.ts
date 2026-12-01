@@ -8,6 +8,7 @@
 // Secrets : ANTHROPIC_API_KEY (obligatoire), EXPLAIN_TREATMENT_MODEL (optionnel).
 import Anthropic from 'npm:@anthropic-ai/sdk@1.8.0';
 import { createClient } from 'npm:@supabase/supabase-js@2.119.0';
+import { consentStatus } from '../_shared/consent.ts';
 import { prepareText } from '../_shared/text.ts';
 import {
   classifyQuestion,
@@ -116,6 +117,11 @@ Deno.serve(async (req) => {
   // 5. Dose, oubli, arrêt : renvoi au médecin ; la prescription est AFFICHÉE telle qu'enregistrée, rien n'est calculé.
   if (kind === 'ask_doctor')
     return json(200, { kind: 'ask_doctor', message: messages.ask_doctor, prescription });
+
+  // Consentement de la personne, vérifié ici : sans lui, ni quota, ni modèle, ni lecture de profil.
+  const consent = await consentStatus(supabase, userData.user.id, 'treatment_explanation');
+  if (consent === 'unavailable') return json(500, { error: 'consent_unavailable' });
+  if (consent === 'refused') return json(403, { error: 'consent_required' });
 
   // 6. Service configuré ? Vérifié AVANT le quota : un service indisponible ne coûte aucun appel du jour.
   const apiKey = Deno.env.get('ANTHROPIC_API_KEY');

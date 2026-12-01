@@ -268,6 +268,7 @@ Notations : **soi** = `patient_id = auth.uid()` (ou `id`/`author_id`/`user_id = 
 | `drug_documents`, `drug_document_passages` (0028) | connecté | documents publiés (validés ou remplacés), jamais les brouillons | ✗ (service_role, `ingest_drug_document()`) | ✗ (publiés immuables, sauf validé → remplacé) | ✗ |
 | `medication_aliases` (0028) | connecté | tout | ✗ (service_role, après validation soignante) | ✗ | ✗ |
 | `drug_glossary` (0030) | toute personne connectée | les lignes validées ; un médecin lit aussi ses candidats | ✗ (import par l'administration ; candidats du médecin via `propose_medication()`, 0033) | ✗ (une ligne validée ne change pas sur place, sauf son compteur `usage_count`) | ✗ (candidats anciens non cités : `purge_stale_drug_candidates()`, service_role) |
+| `feature_consents` (0034) | la personne seule | sa ligne (`patient_id = auth.uid()`, rôle patient) | son propre `enabled` seulement (la date `changed_at` est posée par la base) ; pas de suppression directe (le retrait est un changement d'état) ; vérifié par les Edge Functions `extract-day` et `explain-treatment` |
 
 **Suggestions de médicaments (#211, ADR-0024)** : `suggest_medications(prefix, max)` (médecins seulement) propose les
 lignes validées du glossaire et les candidats du médecin dont le nom commence par les lettres tapées (sans casse ni

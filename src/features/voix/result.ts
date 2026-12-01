@@ -19,6 +19,7 @@ export function toResult(body: Body | null | undefined): ExtractResult {
 const ERRORS: Record<string, ExtractError> = {
   daily_limit: 'daily_limit',
   not_configured: 'not_configured',
+  consent_required: 'consent_required',
   busy: 'busy',
 };
 export const toError = (body: Body | null | undefined): ExtractResult => ({

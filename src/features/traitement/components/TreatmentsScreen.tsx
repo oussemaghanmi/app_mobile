@@ -4,8 +4,8 @@ import { AsyncView } from '@/components/AsyncView';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { MedicalNotice } from '@/components/ui/MedicalNotice';
 import { useAuth } from '@/features/auth/AuthProvider';
+import { useFeatureConsent } from '@/features/consentements/hooks';
 import { treatmentPath } from '../list';
-import { explainEnabled } from '../prefs';
 import { useNoticeAvailability, useTreatments } from '../hooks';
 import { useTreatmentFormat } from '../format';
 import type { Treatment } from '../types';
@@ -19,7 +19,7 @@ export default function TreatmentsScreen() {
   const { profile } = useAuth();
   const state = useTreatments(profile?.id);
   const availability = useNoticeAvailability(state.data);
-  const enabled = profile ? explainEnabled(profile.id) : false;
+  const enabled = useFeatureConsent(profile?.id, 'treatment_explanation').enabled;
   const { date, period, times } = useTreatmentFormat();
 
   const card = (x: Treatment) => {

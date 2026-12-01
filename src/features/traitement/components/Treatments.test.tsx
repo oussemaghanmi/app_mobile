@@ -21,7 +21,14 @@ const treat = (over: Partial<Treatment>): Treatment => ({
 });
 let lists: TreatmentLists;
 let availability: Record<string, boolean | null>;
-const { ask } = vi.hoisted(() => ({ ask: vi.fn() }));
+const { ask, consentState } = vi.hoisted(() => ({
+  ask: vi.fn(),
+  consentState: { on: false, set: vi.fn() },
+}));
+// Le vrai hook (base, copie locale, échecs) est testé dans consentements/hooks.test.tsx : ici, seulement son état.
+vi.mock('@/features/consentements/hooks', () => ({
+  useFeatureConsent: () => ({ enabled: consentState.on, ready: true, error: false, set: consentState.set }),
+}));
 vi.mock('../hooks', () => ({
   useTreatments: () => ok(lists),
   useNoticeAvailability: () => ok(availability),
@@ -72,6 +79,8 @@ const detail = (key: string) =>
 
 beforeEach(() => {
   localStorage.clear();
+  consentState.on = false;
+  consentState.set.mockReset();
   ask.mockReset();
   availability = {};
   lists = {
@@ -132,7 +141,7 @@ describe('<TreatmentsScreen />', () => {
   });
 
   it('fonction activée : pas de bandeau', () => {
-    localStorage.setItem('croncare.explain.p1.enabled', '1');
+    consentState.on = true;
     screenRender();
     expect(screen.queryByText(/Les explications sont désactivées/)).toBeNull();
   });
@@ -152,7 +161,9 @@ describe('<TreatmentsScreen />', () => {
 });
 
 describe('<TreatmentDetail />', () => {
-  const enable = () => localStorage.setItem('croncare.explain.p1.enabled', '1');
+  const enable = () => {
+    consentState.on = true;
+  };
 
   it('consentement refusé : valeurs visibles, aucune question possible, aucun appel', () => {
     detail('rx1');
@@ -305,14 +316,19 @@ describe('<TreatmentDetail />', () => {
 });
 
 describe('<ExplainToggle />', () => {
-  it('désactivé par défaut ; activé et mémorisé sur l’appareil', async () => {
+  it('désactivé par défaut ; un clic demande l’enregistrement du consentement (en base)', async () => {
     render(<ExplainToggle patientId="p1" />);
     const box = screen.getByRole('checkbox', { name: 'Activer les explications de la notice' });
     expect(box).not.toBeChecked();
     await userEvent.click(box);
+    expect(consentState.set).toHaveBeenCalledWith(true);
+  });
+  it('activé : décocher demande le retrait', async () => {
+    consentState.on = true;
+    render(<ExplainToggle patientId="p1" />);
+    const box = screen.getByRole('checkbox', { name: 'Activer les explications de la notice' });
     expect(box).toBeChecked();
-    expect(localStorage.getItem('croncare.explain.p1.enabled')).toBe('1');
     await userEvent.click(box);
-    expect(localStorage.getItem('croncare.explain.p1.enabled')).toBeNull();
+    expect(consentState.set).toHaveBeenCalledWith(false);
   });
 });

@@ -5,10 +5,10 @@ import { AsyncView } from '@/components/AsyncView';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { MedicalNotice } from '@/components/ui/MedicalNotice';
 import { useAuth } from '@/features/auth/AuthProvider';
+import { useFeatureConsent } from '@/features/consentements/hooks';
 import { askExplanation } from '../api';
 import { useTreatments } from '../hooks';
 import { findTreatment } from '../list';
-import { explainEnabled } from '../prefs';
 import { doctorQuestion } from '../result';
 import type { ExplainResult, Treatment } from '../types';
 import { ExplanationAnswer } from './ExplanationAnswer';
@@ -26,13 +26,14 @@ export default function TreatmentDetail() {
   const { t } = useTranslation();
   const { profile } = useAuth();
   const state = useTreatments(profile?.id);
+  const consent = useFeatureConsent(profile?.id, 'treatment_explanation');
   return (
     <div className="flex flex-col gap-4 p-4">
       <AsyncView state={state}>
         {(lists) => {
           const treatment = findTreatment(lists, id);
           return treatment ? (
-            <Content treatment={treatment} enabled={profile ? explainEnabled(profile.id) : false} />
+            <Content treatment={treatment} enabled={consent.enabled} />
           ) : (
             <>
               <ScreenHeader title={t('treatments.title')} backTo="/patient/treatments" />

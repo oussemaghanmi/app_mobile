@@ -1,10 +1,23 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import i18n from '@/i18n';
 import type { ExtractResult } from '../types';
 
-const { extractDay, executeOp } = vi.hoisted(() => ({ extractDay: vi.fn(), executeOp: vi.fn() }));
+const { extractDay, executeOp, consent } = vi.hoisted(() => ({
+  extractDay: vi.fn(),
+  executeOp: vi.fn(),
+  // état « en base » du consentement, et pannes simulées
+  consent: { value: null as boolean | null, failSave: false, saved: [] as boolean[] },
+}));
+vi.mock('@/features/consentements/api', () => ({
+  fetchConsent: async () => consent.value,
+  saveConsent: async (_p: string, _f: string, enabled: boolean) => {
+    if (consent.failSave) throw new Error('boom');
+    consent.value = enabled;
+    consent.saved.push(enabled);
+  },
+}));
 vi.mock('../api', () => ({ extractDay, executeOp }));
 const TODAY = [
   { id: 'i-matin', medication: 'Exemplium', time: '08:00' },
@@ -30,7 +43,9 @@ const proposal = (): ExtractResult => ({
     intakes: [{ intake_id: 'i-matin', status: 'taken', evidence: 'celui du matin' }],
   },
 });
-const enable = () => localStorage.setItem('croncare.voice.p1.enabled', '1');
+const enable = () => {
+  consent.value = true;
+};
 const open = () =>
   render(
     <MemoryRouter>
@@ -38,12 +53,13 @@ const open = () =>
     </MemoryRouter>,
   );
 const propose = async (text = SENTENCE) => {
-  await userEvent.type(screen.getByLabelText('Votre journée en une phrase'), text);
+  await userEvent.type(await screen.findByLabelText('Votre journée en une phrase'), text);
   await userEvent.click(screen.getByRole('button', { name: 'Proposer une saisie' }));
 };
 
 beforeEach(() => {
   localStorage.clear();
+  Object.assign(consent, { value: null, failSave: false, saved: [] });
   extractDay.mockReset().mockResolvedValue(proposal());
   executeOp.mockReset().mockResolvedValue(undefined);
 });
@@ -53,13 +69,13 @@ afterEach(async () => {
 });
 
 describe('<VoiceScreen /> — consentement', () => {
-  it('éteint par défaut : consentement affiché, aucun champ, aucun envoi ; saisie à la main proposée', () => {
+  it('éteint par défaut : consentement affiché, aucun champ, aucun envoi ; saisie à la main proposée', async () => {
     open();
-    const consent = screen.getByRole('region', { name: 'Avant de commencer' });
-    expect(consent).toHaveTextContent(
+    const consentCard = await screen.findByRole('region', { name: 'Avant de commencer' });
+    expect(consentCard).toHaveTextContent(
       'Jamais envoyés : votre nom, vos autres données de santé, votre journal privé.',
     );
-    expect(consent).toHaveTextContent('ne sont pas conservées');
+    expect(consentCard).toHaveTextContent('ne sont pas conservées');
     expect(screen.queryByLabelText('Votre journée en une phrase')).toBeNull();
     expect(screen.getByRole('link', { name: 'Saisir à la main' })).toHaveAttribute(
       'href',
@@ -67,32 +83,59 @@ describe('<VoiceScreen /> — consentement', () => {
     );
     expect(extractDay).not.toHaveBeenCalled();
   });
-  it('le texte de consentement ne parle PAS d’audio traité par le téléphone (non vérifié, essai #195)', () => {
+  it('le texte de consentement ne parle PAS d’audio traité par le téléphone (non vérifié, essai #195)', async () => {
     open();
-    const text = screen.getByRole('region', { name: 'Avant de commencer' }).textContent ?? '';
+    const text = (await screen.findByRole('region', { name: 'Avant de commencer' })).textContent ?? '';
     expect(text).not.toMatch(/audio|enregistrement vocal|ne quitte pas/i);
     expect(text).toMatch(/CronCare ne reçoit que le texte/);
   });
-  it('« J’accepte » active la fonction (mémorisé sur l’appareil) et montre le champ', async () => {
+  it('« J’accepte » est enregistré EN BASE, puis la fonction s’active et le champ apparaît', async () => {
     open();
-    await userEvent.click(screen.getByRole('button', { name: "J'accepte" }));
-    expect(screen.getByLabelText('Votre journée en une phrase')).toBeInTheDocument();
-    expect(localStorage.getItem('croncare.voice.p1.enabled')).toBe('1');
+    await userEvent.click(await screen.findByRole('button', { name: "J'accepte" }));
+    expect(await screen.findByLabelText('Votre journée en une phrase')).toBeInTheDocument();
+    expect(consent.saved).toEqual([true]);
+    expect(consent.value).toBe(true);
   });
-  it('interrupteur des Paramètres : éteint par défaut, révocable', async () => {
+  it('enregistrement du consentement impossible : la fonction RESTE éteinte, message, aucun champ', async () => {
+    consent.failSave = true;
+    open();
+    await userEvent.click(await screen.findByRole('button', { name: "J'accepte" }));
+    expect(await screen.findByRole('alert')).toHaveTextContent("consentement n'a pas pu être enregistré");
+    expect(screen.queryByLabelText('Votre journée en une phrase')).toBeNull();
+  });
+  it('un ancien réglage de l’appareil (« activé » sans ligne en base) n’est pas un consentement', async () => {
+    localStorage.setItem('croncare.consent.p1.day_extraction', '1');
+    consent.value = null;
+    open();
+    expect(await screen.findByRole('region', { name: 'Avant de commencer' })).toBeInTheDocument();
+    expect(screen.queryByLabelText('Votre journée en une phrase')).toBeNull();
+  });
+  it('interrupteur des Paramètres : éteint par défaut ; activer et retirer sont enregistrés en base', async () => {
     render(<VoiceToggle patientId="p1" />);
-    const box = screen.getByRole('checkbox', { name: 'Activer « Dites votre journée »' });
+    const box = await screen.findByRole('checkbox', { name: 'Activer « Dites votre journée »' });
+    await waitFor(() => expect(box).toBeEnabled());
     expect(box).not.toBeChecked();
     await userEvent.click(box);
-    expect(localStorage.getItem('croncare.voice.p1.enabled')).toBe('1');
+    await waitFor(() => expect(box).toBeChecked());
     await userEvent.click(box);
-    expect(localStorage.getItem('croncare.voice.p1.enabled')).toBeNull();
+    await waitFor(() => expect(box).not.toBeChecked());
+    expect(consent.saved).toEqual([true, false]);
   });
-  it('hors connexion : message et saisie à la main, aucun champ', () => {
+  it('retrait impossible à enregistrer : le réglage revient à « activé » et l’erreur est dite', async () => {
+    consent.value = true;
+    render(<VoiceToggle patientId="p1" />);
+    const box = await screen.findByRole('checkbox', { name: 'Activer « Dites votre journée »' });
+    await waitFor(() => expect(box).toBeChecked());
+    consent.failSave = true;
+    await userEvent.click(box);
+    expect(await screen.findByRole('alert')).toHaveTextContent("consentement n'a pas pu être enregistré");
+    expect(box).toBeChecked();
+  });
+  it('hors connexion : message et saisie à la main, aucun champ', async () => {
     enable();
     vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
     open();
-    expect(screen.getByText(/vous êtes hors connexion/i)).toBeInTheDocument();
+    expect(await screen.findByText(/vous êtes hors connexion/i)).toBeInTheDocument();
     expect(screen.queryByRole('textbox')).toBeNull();
     expect(screen.getByRole('link', { name: 'Saisir à la main' })).toBeInTheDocument();
   });
@@ -110,10 +153,10 @@ describe('<VoiceScreen /> — proposition', () => {
     await act(async () => release({ kind: 'empty' }));
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
-  it('bouton inactif tant que le champ est vide', () => {
+  it('bouton inactif tant que le champ est vide', async () => {
     enable();
     open();
-    expect(screen.getByRole('button', { name: 'Proposer une saisie' })).toBeDisabled();
+    expect(await screen.findByRole('button', { name: 'Proposer une saisie' })).toBeDisabled();
   });
   it('chaque valeur est montrée avec les mots de la phrase qui la justifient ; étiquette IA ; RIEN d’enregistré', async () => {
     enable();
@@ -270,7 +313,7 @@ describe('<VoiceScreen /> — proposition', () => {
       fields: { pain: { value: 4, evidence: 'ألم 4' } },
     });
     open();
-    await userEvent.type(screen.getByRole('textbox'), 'ألم 4');
+    await userEvent.type(await screen.findByRole('textbox'), 'ألم 4');
     await userEvent.click(screen.getByRole('button', { name: 'اقتراح إدخال' }));
     const q = await screen.findByText('ألم 4', { selector: 'q' });
     expect(q).toHaveAttribute('dir', 'auto');

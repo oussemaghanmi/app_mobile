@@ -614,6 +614,36 @@ export type Database = {
           },
         ];
       };
+      feature_consents: {
+        Row: {
+          changed_at: string;
+          enabled: boolean;
+          feature: string;
+          patient_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          changed_at?: string;
+          enabled?: boolean;
+          feature: string;
+          patient_id?: string;
+        };
+        Update: {
+          changed_at?: string;
+          enabled?: boolean;
+          feature?: string;
+          patient_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'feature_consents_patient_id_fkey';
+            columns: ['patient_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       health_devices: {
         Row: {
           connection: string;
