@@ -61,6 +61,7 @@ export function toResult(body: Body | null | undefined): ExplainResult {
 const ERRORS: Record<string, ExplainError> = {
   daily_limit: 'daily_limit',
   not_configured: 'not_configured',
+  consent_required: 'consent_required',
   busy: 'busy',
   not_found: 'not_found',
 };

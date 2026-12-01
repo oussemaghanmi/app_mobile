@@ -6,6 +6,7 @@
 // Secrets : ANTHROPIC_API_KEY (obligatoire), DAY_EXTRACTION_MODEL (optionnel).
 import Anthropic from 'npm:@anthropic-ai/sdk@1.8.0';
 import { createClient } from 'npm:@supabase/supabase-js@2.119.0';
+import { consentStatus } from '../_shared/consent.ts';
 import { parseBody, prepareText, validateOutput } from './guards.ts';
 import { RECORD_DAY_TOOL, SYSTEM_PROMPT } from './prompt.ts';
 
@@ -45,6 +46,11 @@ Deno.serve(async (req) => {
     payload = null;
   }
   if (!payload) return json(400, { error: 'invalid_request' });
+
+  // Consentement de la personne, vérifié ici : sans lui, ni quota, ni modèle, ni lecture de profil.
+  const consent = await consentStatus(supabase, userData.user.id, 'day_extraction');
+  if (consent === 'unavailable') return json(500, { error: 'consent_unavailable' });
+  if (consent === 'refused') return json(403, { error: 'consent_required' });
 
   // 3. Service configuré ? Vérifié AVANT le quota : un service indisponible ne coûte aucun appel du jour.
   const apiKey = Deno.env.get('ANTHROPIC_API_KEY');

@@ -41,7 +41,8 @@ export interface NoticeInfo {
   validatedAt: string | null;
 }
 
-export type ExplainError = 'daily_limit' | 'not_configured' | 'busy' | 'network' | 'not_found' | 'unknown';
+export type ExplainError =
+  'daily_limit' | 'not_configured' | 'consent_required' | 'busy' | 'network' | 'not_found' | 'unknown';
 
 export type ExplainResult =
   | {

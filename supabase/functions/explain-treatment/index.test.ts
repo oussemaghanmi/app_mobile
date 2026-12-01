@@ -57,6 +57,7 @@ const DOC = {
   is_exact: true,
 };
 
+const consentState = { value: 'granted' as 'granted' | 'off' | 'none' | 'error', reads: [] as string[] };
 const db = {
   quotaCalls: 0,
   quotaFails: false,
@@ -78,6 +79,12 @@ const fakeSupabase = Deno.serve({ port: 0, onListen() {} }, async (req) => {
       ? Response.json(USER)
       : Response.json({ msg: 'invalid JWT' }, { status: 401 });
   db.reads.push(`${url.pathname}?${url.searchParams}`);
+  if (url.pathname === '/rest/v1/feature_consents') {
+    consentState.reads.push(url.search);
+    if (consentState.value === 'error') return Response.json({ message: 'boom' }, { status: 500 });
+    if (consentState.value === 'none') return Response.json([]);
+    return Response.json([{ enabled: consentState.value === 'granted' }]);
+  }
   if (url.pathname === '/rest/v1/profiles')
     return Response.json([{ first_name: 'Amina', last_name: 'Ben Salah' }]);
   if (url.pathname === '/rest/v1/prescriptions') return Response.json(db.record ? [db.record] : []);
@@ -195,6 +202,8 @@ const reset = () => {
   });
   model.next = toolUse({ points: [goodPoint] });
   model.received = [];
+  consentState.value = 'granted';
+  consentState.reads = [];
   Deno.env.set('ANTHROPIC_API_KEY', 'cle-de-test');
 };
 const t = (name: string, fn: () => Promise<void> | void) =>
@@ -545,3 +554,37 @@ t('rien n’est écrit dans les journaux : ni question, ni passages, ni erreur d
   for (const secret of ['façon de prendre', 'Avalez', 'Exemplium', 'verre d'])
     assert.ok(!logged.includes(secret), `« ${secret} » journalisé : ${logged}`);
 });
+
+// ---------- Consentement vérifié par le serveur (0034) ----------
+for (const state of ['off', 'none', 'error'] as const)
+  t(
+    `consentement ${state === 'off' ? 'retiré' : state === 'none' ? 'jamais donné' : 'illisible'} : refus, ni modèle ni quota`,
+    async () => {
+      consentState.value = state;
+      const res = await call();
+      assert.equal(res.status, state === 'error' ? 500 : 403);
+      assert.equal((await res.json()).error, state === 'error' ? 'consent_unavailable' : 'consent_required');
+      nothingSpent();
+    },
+  );
+t('le consentement est lu pour LA personne connectée et pour CETTE fonction', async () => {
+  await call();
+  assert.equal(consentState.reads.length, 1);
+  assert.ok(consentState.reads[0].includes(`patient_id=eq.${USER.id}`), consentState.reads[0]);
+  assert.ok(consentState.reads[0].includes('feature=eq.treatment_explanation'));
+});
+t(
+  'sans consentement, l’alerte d’urgence et le renvoi au médecin restent servis (messages fixes, aucun modèle)',
+  async () => {
+    consentState.value = 'off';
+    assert.equal(
+      (await (await call({ body: { ...valid, question: "J'ai du sang dans les selles" } })).json()).kind,
+      'alert',
+    );
+    assert.equal(
+      (await (await call({ body: { ...valid, question: 'Puis-je arrêter ce médicament ?' } })).json()).kind,
+      'ask_doctor',
+    );
+    nothingSpent();
+  },
+);

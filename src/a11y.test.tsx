@@ -413,6 +413,15 @@ vi.mock('@/features/traitement/api', () => ({
       remaining: 5,
     }),
 }));
+const consent = vi.hoisted(() => ({ day_extraction: false, treatment_explanation: false }));
+vi.mock('@/features/consentements/hooks', () => ({
+  useFeatureConsent: (_id: string | undefined, feature: 'day_extraction' | 'treatment_explanation') => ({
+    enabled: consent[feature],
+    ready: true,
+    error: false,
+    set: () => Promise.resolve(),
+  }),
+}));
 vi.mock('@/features/voix/hooks', () => ({
   useTodayIntakes: () => ({
     data: [{ id: 'i-matin', medication: 'Exemplium', time: '08:00' }],
@@ -637,20 +646,20 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
   });
 
   it('Mes traitements (en cours et anciens, fonction éteinte)', async () => {
-    localStorage.removeItem('croncare.explain.p1.enabled');
+    consent.treatment_explanation = false;
     const { container } = inRouter(<TreatmentsScreen />);
     await screen.findByRole('region', { name: 'Anciens traitements' });
     expect(await seriousViolations(container)).toEqual([]);
   });
 
   it('Détail d’un traitement (réponse avec citation, explication dépliée)', async () => {
-    localStorage.setItem('croncare.explain.p1.enabled', '1');
+    consent.treatment_explanation = true;
     const { container } = inRouter(<TreatmentDetail />, '/patient/treatments/:id', '/patient/treatments/rx1');
     await userEvent.click(await screen.findByRole('button', { name: 'À quoi sert ce médicament ?' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Pourquoi je vois ça ?' }));
     expect(screen.getByRole('region', { name: 'Pourquoi je vois ça ?' })).toBeInTheDocument();
     expect(await seriousViolations(container)).toEqual([]);
-    localStorage.removeItem('croncare.explain.p1.enabled');
+    consent.treatment_explanation = false;
   });
 
   it('Mes mesures de santé (tension choisie, erreurs de saisie affichées)', async () => {
@@ -712,14 +721,14 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
   });
 
   it('Dites votre journée (consentement)', async () => {
-    localStorage.removeItem('croncare.voice.p1.enabled');
+    consent.day_extraction = false;
     const { container } = inRouter(<VoiceScreen />);
     await screen.findByRole('region', { name: 'Avant de commencer' });
     expect(await seriousViolations(container)).toEqual([]);
   });
 
   it('Dites votre journée (proposition à vérifier, explication dépliée)', async () => {
-    localStorage.setItem('croncare.voice.p1.enabled', '1');
+    consent.day_extraction = true;
     const { container } = inRouter(<VoiceScreen />);
     await userEvent.type(
       await screen.findByLabelText('Votre journée en une phrase'),
@@ -729,6 +738,6 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
     await userEvent.click(await screen.findByRole('button', { name: 'Pourquoi je vois ça ?' }));
     expect(screen.getByRole('region', { name: 'Pourquoi je vois ça ?' })).toBeInTheDocument();
     expect(await seriousViolations(container)).toEqual([]);
-    localStorage.removeItem('croncare.voice.p1.enabled');
+    consent.day_extraction = false;
   });
 });
