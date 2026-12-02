@@ -20,18 +20,44 @@ export function sameSecret(a: string, b: string): boolean {
   return diff === 0 && x.length > 0;
 }
 
+/**
+ * Rôle annoncé par un JWT, sans vérifier sa signature : elle est vérifiée par la passerelle (verify_jwt = true)
+ * puis à chaque appel par la base, où open_scheduled_checkins et process_missed_checkins ne sont exécutables
+ * que par service_role (0023, 0025). Sert aux projets récents, où SUPABASE_SERVICE_ROLE_KEY fournie à la
+ * fonction n'est plus la clé service_role « legacy » que la tâche planifiée envoie.
+ */
+export function jwtRole(token: string): string | null {
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  try {
+    const b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const payload = JSON.parse(atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4)));
+    return typeof payload?.role === 'string' ? payload.role : null;
+  } catch {
+    return null;
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return json(405, { error: 'method_not_allowed' });
-  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+  const envKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
   const bearer = (req.headers.get('Authorization') ?? '').replace(/^Bearer /, '');
-  if (!sameSecret(bearer, serviceKey)) return json(401, { error: 'unauthorized' });
+  // Clé admise : la clé de service fournie à la fonction, ou un JWT service_role (clé legacy du projet).
+  let serviceKey: string | null = null;
+  if (sameSecret(bearer, envKey)) serviceKey = envKey;
+  else if (jwtRole(bearer) === 'service_role') serviceKey = bearer;
+  if (!serviceKey) return json(401, { error: 'unauthorized' });
 
   const service = createClient(Deno.env.get('SUPABASE_URL')!, serviceKey, {
     auth: { persistSession: false },
   });
   // 1. Ouvre les vérifications du jour dont l'heure est arrivée (le téléphone n'a rien à enregistrer, 0025).
   const { data: opened, error: openError } = await service.rpc('open_scheduled_checkins');
-  if (openError) return json(500, { error: 'checkins_unavailable' });
+  // Un JWT refusé par la base (signature fausse, rôle sans droit) reste un appelant non autorisé.
+  if (openError) {
+    if (serviceKey !== envKey) return json(401, { error: 'unauthorized' });
+    return json(500, { error: 'checkins_unavailable' });
+  }
   // 2. Escalade des vérifications restées sans réponse.
   const { data: missed, error } = await service.rpc('process_missed_checkins');
   if (error) return json(500, { error: 'checkins_unavailable' });
