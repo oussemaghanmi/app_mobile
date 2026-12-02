@@ -19,6 +19,7 @@ const pkcs8 = new Uint8Array(await crypto.subtle.exportKey('pkcs8', keys.private
 const pem = `-----BEGIN PRIVATE KEY-----\n${btoa(String.fromCharCode(...pkcs8))}\n-----END PRIVATE KEY-----\n`;
 
 const state = {
+  rejectRpc: false,
   opened: 0,
   missed: [] as { checkin_id: string; patient_id: string; event_id: string }[],
   rpc: [] as { name: string; body: unknown; auth: string | null }[],
@@ -28,6 +29,7 @@ const fakeSupabase = Deno.serve({ port: 0, onListen() {} }, async (req) => {
   const name = new URL(req.url).pathname.split('/').pop()!;
   const body = await req.text();
   state.rpc.push({ name, body: body ? JSON.parse(body) : null, auth: req.headers.get('authorization') });
+  if (state.rejectRpc) return Response.json({ message: 'permission denied' }, { status: 401 });
   if (name === 'open_scheduled_checkins') return Response.json(state.opened);
   if (name === 'process_missed_checkins') return Response.json(state.missed);
   if (name === 'claim_alert_dispatch') return Response.json('ok');
@@ -71,7 +73,7 @@ const realServe = Deno.serve;
     addr: { port: 0 },
   };
 };
-const { sameSecret } = await import('./index.ts');
+const { sameSecret, jwtRole } = await import('./index.ts');
 (Deno as unknown as { serve: unknown }).serve = realServe;
 
 const call = (auth: string | null = SERVICE_KEY, method = 'POST') =>
@@ -87,6 +89,7 @@ const t = (name: string, fn: () => Promise<void> | void) =>
     sanitizeOps: false,
     sanitizeResources: false,
     fn: async () => {
+      state.rejectRpc = false;
       state.opened = 0;
       state.missed = [];
       state.rpc = [];
@@ -146,4 +149,39 @@ t("les vérifications du jour sont ouvertes avant l'escalade", async () => {
   const res = await call();
   assert.deepEqual(await res.json(), { opened: 3, escalated: 0, notified: 0 });
   assert.equal(state.rpc[0].name, 'open_scheduled_checkins');
+});
+
+// JWT non signé de test : seul le rôle compte ici (la signature est vérifiée par la passerelle et par la base).
+const fakeJwt = (payload: Record<string, unknown>) => {
+  const enc = (o: unknown) => btoa(JSON.stringify(o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `${enc({ alg: 'HS256', typ: 'JWT' })}.${enc(payload)}.signature`;
+};
+
+t('jwtRole : lit le rôle, refuse ce qui n\'est pas un JWT', () => {
+  assert.equal(jwtRole(fakeJwt({ role: 'service_role' })), 'service_role');
+  assert.equal(jwtRole(fakeJwt({ role: 'anon' })), 'anon');
+  assert.equal(jwtRole(fakeJwt({ sub: 'x' })), null);
+  assert.equal(jwtRole('pas-un-jwt'), null);
+  assert.equal(jwtRole('a.%%%.c'), null);
+});
+t('clé service_role legacy (JWT) différente de la clé fournie : admise et transmise à la base', async () => {
+  const legacy = fakeJwt({ role: 'service_role', iss: 'supabase' });
+  const res = await call(legacy);
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { opened: 0, escalated: 0, notified: 0 });
+  assert.ok(state.rpc.every((r) => r.auth === `Bearer ${legacy}`));
+});
+t("JWT d'un autre rôle : 401, rien n'est lu", async () => {
+  assert.equal((await call(fakeJwt({ role: 'anon' }))).status, 401);
+  assert.equal((await call(fakeJwt({ role: 'authenticated', sub: 'p1' }))).status, 401);
+  assert.equal(state.rpc.length, 0);
+});
+t('JWT service_role refusé par la base (signature fausse) : 401, aucune escalade', async () => {
+  state.rejectRpc = true;
+  const res = await call(fakeJwt({ role: 'service_role' }));
+  assert.equal(res.status, 401);
+  assert.deepEqual(
+    state.rpc.map((r) => r.name),
+    ['open_scheduled_checkins'],
+  );
 });
