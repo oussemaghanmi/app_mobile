@@ -1,10 +1,14 @@
-import { useState, type FormEvent } from 'react';
+import { lazy, Suspense, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as api from '../api';
+import { roundPosition } from '@/features/sos/location';
 import { getCurrentPosition } from '../position';
 import { MAX_RADIUS_M, MIN_RADIUS_M } from '../types';
 
-type Place = 'idle' | 'locating' | 'ok' | 'denied' | 'unavailable';
+type Place = 'idle' | 'locating' | 'ok' | 'picked' | 'denied' | 'unavailable';
+
+// Chargée à la demande : la bibliothèque de carte n'alourdit pas le reste de l'application.
+const ZoneMapPicker = lazy(() => import('./ZoneMapPicker'));
 
 interface Props {
   patientId: string;
@@ -15,7 +19,10 @@ interface Props {
 
 const PRESETS = [100, 200, 500, 1000];
 
-/** Définition d'une zone à partir de la position actuelle (#118). Les coordonnées restent en mémoire : jamais affichées ni journalisées. */
+/**
+ * Définition d'une zone (#118) à partir de la position actuelle ou d'un point choisi sur la carte (ADR-0026).
+ * Les coordonnées restent en mémoire : jamais affichées en chiffres ni journalisées.
+ */
 export function ZoneForm({ patientId, mode, onDone }: Props) {
   const { t } = useTranslation();
   const [name, setName] = useState('');
@@ -24,6 +31,7 @@ export function ZoneForm({ patientId, mode, onDone }: Props) {
   const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [showMap, setShowMap] = useState(false);
   const radiusM = Number(radius);
   const radiusOk = Number.isInteger(radiusM) && radiusM >= MIN_RADIUS_M && radiusM <= MAX_RADIUS_M;
   const range = { min: MIN_RADIUS_M, max: MAX_RADIUS_M };
@@ -39,6 +47,13 @@ export function ZoneForm({ patientId, mode, onDone }: Props) {
       setCoords(null);
       setPlace(e === 'denied' ? 'denied' : 'unavailable');
     }
+  };
+
+  const pickOnMap = (p: { lat: number; lng: number }) => {
+    const r = roundPosition(p.lat, p.lng, null);
+    setCoords({ lat: r.lat, lng: r.lng });
+    setPlace('picked');
+    setError(null);
   };
 
   const submit = async (e: FormEvent) => {
@@ -120,6 +135,28 @@ export function ZoneForm({ patientId, mode, onDone }: Props) {
       {place === 'ok' && (
         <p role="status" className="text-sm text-sage-dark">
           {t('zones.positionOk')}
+        </p>
+      )}
+      <button
+        type="button"
+        className="min-h-11 rounded-xl border border-sage-dark px-4 text-sage-dark"
+        aria-expanded={showMap}
+        onClick={() => setShowMap((v) => !v)}
+      >
+        {t(showMap ? 'zones.hideMap' : 'zones.pickOnMap')}
+      </button>
+      {showMap && (
+        <div className="flex flex-col gap-2">
+          <p className="text-sm text-ink/70">{t('zones.mapHelp')}</p>
+          <Suspense fallback={<p className="text-sm text-ink/70">{t('zones.mapLoading')}</p>}>
+            <ZoneMapPicker center={coords} radiusM={radiusOk ? radiusM : 0} onPick={pickOnMap} />
+          </Suspense>
+          <p className="text-xs text-ink/70">{t('zones.mapPrivacy')}</p>
+        </div>
+      )}
+      {place === 'picked' && (
+        <p role="status" className="text-sm text-sage-dark">
+          {t('zones.mapPicked')}
         </p>
       )}
       {failure && (
