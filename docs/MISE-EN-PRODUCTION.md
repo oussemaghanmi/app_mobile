@@ -100,6 +100,7 @@ Installer l'APK : section « Installer l'APK » de `docs/PIPELINE.md`. Puis coch
   - [ ] la notification arrive encore après fermeture de l'application, puis après redémarrage du téléphone ;
   - [ ] le mode économie de batterie ne la supprime pas (sinon, noter la marque et le modèle du téléphone).
 - [ ] Carte des magasins : la carte OpenStreetMap s'affiche.
+- [ ] Zones : « Choisir sur une carte » affiche la carte ; un toucher place le cercle ; la zone est créée à cet endroit (ADR-0026).
 - [ ] Bouton d'appel d'urgence : il ouvre bien le composeur avec le 190.
 - [ ] **Mot de passe oublié** (ADR-0009) : demander le lien depuis l'APK, l'ouvrir dans l'e-mail sur le téléphone ;
   l'application s'ouvre sur « Nouveau mot de passe » et le nouveau mot de passe permet de se connecter.

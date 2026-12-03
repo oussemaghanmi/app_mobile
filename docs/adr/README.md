@@ -30,3 +30,4 @@ nouveau qui le remplace (statut « Remplacé par ADR-XXXX »).
 | [0023](0023-glossaire-valide-des-noms-de-medicaments.md) | Glossaire validé des noms de médicaments : jamais de traduction ni de recherche web par l'application (provisoire) | Accepté (provisoire) |
 | [0024](0024-suggestions-de-medicaments-pour-le-medecin.md) | Suggestions de médicaments pour le médecin : préfixe, tri par usage, candidats privés (provisoire) | Accepté (provisoire) |
 | [0025](0025-source-des-notices.md) | « Mon traitement expliqué » : notices fournies et validées par l'équipe soignante (provisoire) | Accepté (provisoire) |
+| [0026](0026-carte-pour-placer-une-zone.md) | Carte pour placer une zone de sécurité (OpenStreetMap, à la demande) | Accepté |
