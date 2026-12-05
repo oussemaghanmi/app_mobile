@@ -5,6 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 import path from 'node:path';
 
 export default defineConfig({
+  // Version web sur GitHub Pages (ADR-0027) : servie sous /app_mobile/. APK, iOS et dev restent à la racine.
+  base: process.env.VITE_BASE_PATH || '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
