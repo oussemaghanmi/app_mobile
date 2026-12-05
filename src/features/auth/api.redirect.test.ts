@@ -26,4 +26,10 @@ describe('getResetPasswordRedirectUrl()', () => {
     vi.stubEnv('VITE_SITE_URL', '');
     expect(getResetPasswordRedirectUrl()).toBe(`${window.location.origin}/reset-password`);
   });
+
+  it('sur le web servi sous un chemin (GitHub Pages) : le chemin de base est gardé', () => {
+    vi.stubEnv('VITE_SITE_URL', '');
+    vi.stubEnv('BASE_URL', '/app_mobile/');
+    expect(getResetPasswordRedirectUrl()).toBe(`${window.location.origin}/app_mobile/reset-password`);
+  });
 });
