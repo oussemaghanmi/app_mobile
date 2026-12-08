@@ -115,7 +115,14 @@
       "noData": "No entries",
       "showValues": "Show values",
       "date": "Date",
-      "moodValue": "Mood"
+      "moodValue": "Mood",
+      "tabsLabel": "Patient record sections",
+      "tab": {
+        "summary": "Overview",
+        "treatment": "Treatment",
+        "followup": "Follow-up",
+        "safety": "Safety"
+      }
     },
     "rx": {
       "inactive": "stopped",
@@ -163,6 +170,110 @@
       "empty": "No appointment planned.",
       "confirmDelete": "Delete this appointment permanently?",
       "confirmDeleteTitle": "Delete appointment"
+    },
+    "nav": {
+      "patients": "Patients",
+      "agenda": "Schedule"
+    },
+    "dash": {
+      "helloDoctor": "Hello Dr {{name}}",
+      "helloNurse": "Hello {{name}}",
+      "roleDoctor": "Doctor",
+      "roleNurse": "Nurse",
+      "alertBanner": "Active alerts: {{count}} — see the patients concerned",
+      "statsTitle": "My patients' statistics",
+      "stat": {
+        "patients": "Patients followed",
+        "urgent": "Urgent",
+        "watch": "To watch",
+        "adherence": "Average adherence (7 d)",
+        "appointments": "Appointments this week",
+        "noZone": "No active zone"
+      },
+      "search": "Search for a patient",
+      "sortBy": "Sort by",
+      "sort": {
+        "urgency": "Urgency",
+        "name": "Name",
+        "activity": "Longest without news",
+        "adherence": "Lowest adherence"
+      },
+      "filters": "Filter patients",
+      "filter": {
+        "all": "All",
+        "urgent": "Urgent",
+        "watch": "To watch",
+        "alerts": "Active alert",
+        "adherence": "Low adherence",
+        "silent": "No news",
+        "appointments": "Appointment within 7 days",
+        "no_zone": "No zone"
+      },
+      "shown": "Patients shown: {{count}}",
+      "noMatch": "No patient matches these criteria.",
+      "lastActivity": "Last entry {{when}}",
+      "noActivity": "No recent entry",
+      "pain": "Pain",
+      "stools": "Stools/day",
+      "adherence7": "Adherence 7 d",
+      "mood7": "Mood 7 d",
+      "zones": "Active zones: {{count}}",
+      "noZone": "No active zone",
+      "zonesProposed": "proposed: {{count}}",
+      "lastNote": "Last observation {{when}}"
+    },
+    "triage": {
+      "title": "Follow-up level",
+      "nothing": "Nothing in particular to report over the last few days.",
+      "disclaimer": "This sorting helps organise the day and is computed from the patient's entries. It does not replace clinical judgement.",
+      "reasons": "Sorting reasons",
+      "level": {
+        "urgent": "Urgent",
+        "watch": "To watch",
+        "stable": "Stable"
+      },
+      "reason": {
+        "sos": "SOS in progress",
+        "zone_exit": "Left a zone",
+        "checkin_missed": "Unanswered check-in",
+        "zone_return": "Back in zone",
+        "pain_high": "Recent severe pain",
+        "pain": "Moderate pain",
+        "stools": "Frequent stools",
+        "adherence_low": "Low adherence",
+        "mood_low": "Low mood",
+        "silent": "No news for 7 days"
+      }
+    },
+    "safety": {
+      "title": "Safety and zones",
+      "intro": "Active alerts and safety zone coverage for your patients.",
+      "coverage": "Patients protected by at least one active zone",
+      "coverageLabel": "{{covered}} of {{total}} patients have an active zone",
+      "proposed": "Proposed zones awaiting acceptance: {{count}}",
+      "noAlert": "No active alert.",
+      "consentNote": "You only see a patient's alerts if they allowed alerts to caregivers, and their location only during an alert if they consented. Zone coordinates are never shown.",
+      "alertsTitle": "Active alerts",
+      "lastPosition": "Last shared location {{when}}",
+      "accuracy": "accuracy ± {{meters}} m",
+      "showMap": "Show the location on the map",
+      "hideMap": "Hide the map",
+      "mapLabel": "Map of the last shared location",
+      "noPosition": "No location shared for this alert.",
+      "acked": "You have acknowledged this alert.",
+      "ack": "I'm on it",
+      "zonesTitle": "Safety zones",
+      "noZones": "No zone for this patient.",
+      "zonesPrivacy": "Only the name, radius and status of zones are visible.",
+      "mapPrivacy": "The map comes from OpenStreetMap, which receives the region displayed. The location disappears as soon as the patient closes the alert."
+    },
+    "agenda": {
+      "title": "Schedule",
+      "subtitle": "Your patients' appointments over 14 days",
+      "empty": "No appointment in the next 14 days.",
+      "today": "Today",
+      "duration": "{{minutes}} min",
+      "mine": "with you"
     }
   },
   "common": {

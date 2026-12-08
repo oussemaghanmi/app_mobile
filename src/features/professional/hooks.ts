@@ -30,3 +30,27 @@ export function usePatientRecord(patientId: string) {
     appointments: useAsync(() => api.fetchAppointments(patientId, daysAgo(0)), [patientId]),
   };
 }
+
+/** Tableau de bord : patients affectés + données agrégées pour le tri (une requête par table). */
+export function usePanel(professionalId: string | undefined) {
+  return useAsync(async () => {
+    if (!professionalId) return { patients: [], data: await api.fetchPanel([]) };
+    const patients = await api.fetchAssignedPatients(professionalId);
+    return { patients, data: await api.fetchPanel(patients.map((p) => p.id)) };
+  }, [professionalId]);
+}
+
+/** Agenda : rendez-vous des patients affectés sur 14 jours, avec le nom du patient. */
+export function useAgenda(professionalId: string | undefined) {
+  return useAsync(async () => {
+    if (!professionalId) return [];
+    const patients = await api.fetchAssignedPatients(professionalId);
+    const byId = new Map(patients.map((p) => [p.id, p]));
+    const list = await api.fetchAgenda(patients.map((p) => p.id));
+    return list.map((a) => ({ ...a, patient: byId.get(a.patient_id) ?? null }));
+  }, [professionalId]);
+}
+
+export function useOpenAlerts(patientId: string, me: string | undefined) {
+  return useAsync(() => (me ? api.fetchOpenAlerts(patientId, me) : Promise.resolve([])), [patientId, me]);
+}

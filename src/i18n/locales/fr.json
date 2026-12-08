@@ -115,7 +115,14 @@
       "noData": "Aucune saisie",
       "showValues": "Voir les valeurs",
       "date": "Date",
-      "moodValue": "Humeur"
+      "moodValue": "Humeur",
+      "tabsLabel": "Sections de la fiche patient",
+      "tab": {
+        "summary": "Synthèse",
+        "treatment": "Traitement",
+        "followup": "Suivi",
+        "safety": "Sécurité"
+      }
     },
     "rx": {
       "inactive": "arrêtée",
@@ -163,6 +170,110 @@
       "empty": "Aucun rendez-vous prévu.",
       "confirmDelete": "Supprimer définitivement ce rendez-vous ?",
       "confirmDeleteTitle": "Supprimer le rendez-vous"
+    },
+    "nav": {
+      "patients": "Patients",
+      "agenda": "Agenda"
+    },
+    "dash": {
+      "helloDoctor": "Bonjour Dr {{name}}",
+      "helloNurse": "Bonjour {{name}}",
+      "roleDoctor": "Médecin",
+      "roleNurse": "Infirmier·e",
+      "alertBanner": "Alertes en cours : {{count}} — voir les patients concernés",
+      "statsTitle": "Statistiques de mes patients",
+      "stat": {
+        "patients": "Patients suivis",
+        "urgent": "Urgents",
+        "watch": "À surveiller",
+        "adherence": "Observance moyenne (7 j)",
+        "appointments": "RDV cette semaine",
+        "noZone": "Sans zone active"
+      },
+      "search": "Rechercher un patient",
+      "sortBy": "Trier par",
+      "sort": {
+        "urgency": "Urgence",
+        "name": "Nom",
+        "activity": "Sans nouvelles depuis longtemps",
+        "adherence": "Observance la plus faible"
+      },
+      "filters": "Filtrer les patients",
+      "filter": {
+        "all": "Tous",
+        "urgent": "Urgents",
+        "watch": "À surveiller",
+        "alerts": "Alerte en cours",
+        "adherence": "Observance faible",
+        "silent": "Sans nouvelles",
+        "appointments": "RDV sous 7 jours",
+        "no_zone": "Sans zone"
+      },
+      "shown": "Patients affichés : {{count}}",
+      "noMatch": "Aucun patient ne correspond à ces critères.",
+      "lastActivity": "Dernière saisie {{when}}",
+      "noActivity": "Aucune saisie récente",
+      "pain": "Douleur",
+      "stools": "Selles/j",
+      "adherence7": "Observance 7 j",
+      "mood7": "Humeur 7 j",
+      "zones": "Zones actives : {{count}}",
+      "noZone": "Aucune zone active",
+      "zonesProposed": "proposées : {{count}}",
+      "lastNote": "Dernière observation {{when}}"
+    },
+    "triage": {
+      "title": "Niveau de suivi",
+      "nothing": "Rien de particulier à signaler sur les derniers jours.",
+      "disclaimer": "Ce tri est une aide pour organiser la journée, calculé à partir des saisies du patient. Il ne remplace pas le jugement clinique.",
+      "reasons": "Raisons du tri",
+      "level": {
+        "urgent": "Urgent",
+        "watch": "À surveiller",
+        "stable": "Stable"
+      },
+      "reason": {
+        "sos": "SOS en cours",
+        "zone_exit": "Sortie de zone",
+        "checkin_missed": "Vérification sans réponse",
+        "zone_return": "Retour en zone",
+        "pain_high": "Douleur forte récente",
+        "pain": "Douleur modérée",
+        "stools": "Selles fréquentes",
+        "adherence_low": "Observance faible",
+        "mood_low": "Humeur basse",
+        "silent": "Sans nouvelles depuis 7 jours"
+      }
+    },
+    "safety": {
+      "title": "Sécurité et zones",
+      "intro": "Alertes en cours et couverture des zones de sécurité de vos patients.",
+      "coverage": "Patients protégés par au moins une zone active",
+      "coverageLabel": "{{covered}} patients sur {{total}} ont une zone active",
+      "proposed": "Zones proposées en attente d'acceptation : {{count}}",
+      "noAlert": "Aucune alerte en cours.",
+      "consentNote": "Vous ne voyez les alertes d'un patient que s'il a autorisé les alertes aux soignants, et sa position seulement pendant une alerte s'il y a consenti. Les coordonnées des zones ne sont jamais affichées.",
+      "alertsTitle": "Alertes en cours",
+      "lastPosition": "Dernière position partagée {{when}}",
+      "accuracy": "précision ± {{meters}} m",
+      "showMap": "Voir la position sur la carte",
+      "hideMap": "Masquer la carte",
+      "mapLabel": "Carte de la dernière position partagée",
+      "noPosition": "Aucune position partagée pour cette alerte.",
+      "acked": "Vous avez pris en compte cette alerte.",
+      "ack": "Je prends en compte",
+      "zonesTitle": "Zones de sécurité",
+      "noZones": "Aucune zone pour ce patient.",
+      "zonesPrivacy": "Seuls le nom, le rayon et le statut des zones sont visibles.",
+      "mapPrivacy": "La carte vient d'OpenStreetMap, qui reçoit la région affichée. La position disparaît dès que le patient ferme l'alerte."
+    },
+    "agenda": {
+      "title": "Agenda",
+      "subtitle": "Rendez-vous de vos patients sur 14 jours",
+      "empty": "Aucun rendez-vous dans les 14 prochains jours.",
+      "today": "Aujourd'hui",
+      "duration": "{{minutes}} min",
+      "mine": "avec vous"
     }
   },
   "common": {
