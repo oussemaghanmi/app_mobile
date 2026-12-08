@@ -181,7 +181,7 @@
       "roleDoctor": "طبيب",
       "roleNurse": "فرملي(ة)",
       "alertBanner": "تنبيهات ماشية: {{count}} — شوف المرضى المعنيين",
-      "statsTitle": "إحصائيات المرضى متاعي",
+      "statsTitle": "نظرة عامّة",
       "stat": {
         "patients": "المرضى اللي نتبّع فيهم",
         "urgent": "مستعجل",

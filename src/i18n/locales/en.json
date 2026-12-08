@@ -181,7 +181,7 @@
       "roleDoctor": "Doctor",
       "roleNurse": "Nurse",
       "alertBanner": "Active alerts: {{count}} — see the patients concerned",
-      "statsTitle": "My patients' statistics",
+      "statsTitle": "Overview",
       "stat": {
         "patients": "Patients followed",
         "urgent": "Urgent",

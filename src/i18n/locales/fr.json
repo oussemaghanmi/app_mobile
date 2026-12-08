@@ -181,7 +181,7 @@
       "roleDoctor": "Médecin",
       "roleNurse": "Infirmier·e",
       "alertBanner": "Alertes en cours : {{count}} — voir les patients concernés",
-      "statsTitle": "Statistiques de mes patients",
+      "statsTitle": "Vue d'ensemble",
       "stat": {
         "patients": "Patients suivis",
         "urgent": "Urgents",

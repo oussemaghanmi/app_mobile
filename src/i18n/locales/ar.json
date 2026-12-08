@@ -181,7 +181,7 @@
       "roleDoctor": "طبيب",
       "roleNurse": "ممرض(ة)",
       "alertBanner": "تنبيهات جارية: {{count}} — عرض المرضى المعنيين",
-      "statsTitle": "إحصائيات مرضاي",
+      "statsTitle": "نظرة عامة",
       "stat": {
         "patients": "المرضى المتابَعون",
         "urgent": "عاجل",
