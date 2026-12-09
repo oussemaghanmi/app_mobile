@@ -1,5 +1,5 @@
 import { supabase } from '@/lib/supabase';
-import { unwrap } from '@/lib/errors';
+import { ApiError, unwrap } from '@/lib/errors';
 import type {
   Appointment,
   AppointmentInput,
@@ -11,6 +11,7 @@ import type {
   PrescriptionWithAuthor,
   SymptomLog,
 } from './types';
+import type { AlertKind, PanelData } from './triage';
 
 // Toutes ces lectures sont filtrées par RLS : un soignant n'obtient que ses patients affectés.
 // Le journal privé (private_journal) n'est JAMAIS interrogé ici.
@@ -24,6 +25,139 @@ export async function fetchAssignedPatients(professionalId: string): Promise<Ass
       .eq('professional_id', professionalId),
   );
   return (rows ?? []).map((r) => r.patient).filter((p): p is AssignedPatient => p !== null);
+}
+
+const isoDaysAgo = (n: number) => new Date(Date.now() - n * 24 * 3600_000).toISOString();
+
+/**
+ * Données du tableau de bord pour tous les patients affectés, en quelques requêtes groupées (RLS : seuls les patients
+ * affectés). Les zones sont lues SANS leurs coordonnées ; les alertes ne remontent que si le patient a autorisé les
+ * alertes aux soignants (can_receive_alerts). Jamais le journal privé.
+ */
+export async function fetchPanel(patientIds: string[]): Promise<PanelData> {
+  if (!patientIds.length)
+    return { symptoms: [], moods: [], intakes: [], events: [], zones: [], appointments: [], notes: [] };
+  const since14 = isoDaysAgo(14);
+  const [symptoms, moods, intakes, events, zones, appointments, notes] = await Promise.all([
+    supabase
+      .from('symptom_logs')
+      .select('patient_id, logged_at, pain_level, stools_per_day')
+      .in('patient_id', patientIds)
+      .gte('logged_at', since14),
+    supabase
+      .from('mood_logs')
+      .select('patient_id, day, mood')
+      .in('patient_id', patientIds)
+      .gte('day', since14.slice(0, 10)),
+    supabase
+      .from('medication_intakes')
+      .select('patient_id, scheduled_at, status')
+      .in('patient_id', patientIds)
+      .gte('scheduled_at', isoDaysAgo(7))
+      .lte('scheduled_at', new Date().toISOString()),
+    supabase
+      .from('safety_events')
+      .select('id, patient_id, kind, created_at')
+      .in('patient_id', patientIds)
+      .eq('status', 'open'),
+    supabase.from('safe_zones').select('patient_id, status').in('patient_id', patientIds),
+    supabase
+      .from('appointments')
+      .select('patient_id, starts_at')
+      .in('patient_id', patientIds)
+      .gte('starts_at', new Date().toISOString()),
+    supabase
+      .from('nursing_notes')
+      .select('patient_id, created_at')
+      .in('patient_id', patientIds)
+      .gte('created_at', isoDaysAgo(90)),
+  ]);
+  return {
+    symptoms: unwrap(symptoms) ?? [],
+    moods: unwrap(moods) ?? [],
+    intakes: unwrap(intakes) ?? [],
+    events: (unwrap(events) ?? []).map((e) => ({ ...e, kind: e.kind as AlertKind })),
+    zones: (unwrap(zones) ?? []).map((z) => ({
+      ...z,
+      status: z.status as PanelData['zones'][number]['status'],
+    })),
+    appointments: unwrap(appointments) ?? [],
+    notes: unwrap(notes) ?? [],
+  };
+}
+
+/** Rendez-vous des patients affectés sur les `days` prochains jours (agenda du soignant). */
+export async function fetchAgenda(patientIds: string[], days = 14): Promise<Appointment[]> {
+  if (!patientIds.length) return [];
+  return (
+    unwrap(
+      await supabase
+        .from('appointments')
+        .select('*')
+        .in('patient_id', patientIds)
+        .gte('starts_at', new Date(new Date().setHours(0, 0, 0, 0)).toISOString())
+        .lt('starts_at', new Date(Date.now() + days * 24 * 3600_000).toISOString())
+        .order('starts_at'),
+    ) ?? []
+  );
+}
+
+export interface OpenAlert {
+  id: string;
+  kind: AlertKind;
+  createdAt: string;
+  zoneName: string | null;
+  /** Pris en compte par le soignant connecté. */
+  ackedByMe: boolean;
+  /** Dernière position partagée (seulement si le patient y a consenti, effacée à la fermeture de l'alerte). */
+  lastPosition: { lat: number; lng: number; accuracyM: number | null; recordedAt: string } | null;
+}
+
+/** Alertes ouvertes d'un patient (RLS : seulement si le patient a autorisé les alertes aux soignants). */
+export async function fetchOpenAlerts(patientId: string, me: string): Promise<OpenAlert[]> {
+  const events =
+    unwrap(
+      await supabase
+        .from('safety_events')
+        .select('id, kind, created_at, zone:safe_zones(name)')
+        .eq('patient_id', patientId)
+        .eq('status', 'open')
+        .neq('kind', 'zone_return')
+        .order('created_at', { ascending: false }),
+    ) ?? [];
+  if (!events.length) return [];
+  const ids = events.map((e) => e.id);
+  const [acks, positions] = await Promise.all([
+    supabase.from('safety_event_acks').select('event_id').in('event_id', ids).eq('member_id', me),
+    supabase
+      .from('live_locations')
+      .select('event_id, lat, lng, accuracy_m, recorded_at')
+      .in('event_id', ids)
+      .order('recorded_at', { ascending: false })
+      .limit(50),
+  ]);
+  const acked = new Set((unwrap(acks) ?? []).map((a) => a.event_id));
+  const pos = unwrap(positions) ?? [];
+  return events.map((e) => {
+    const p = pos.find((l) => l.event_id === e.id);
+    return {
+      id: e.id,
+      kind: e.kind as AlertKind,
+      createdAt: e.created_at,
+      zoneName: e.zone?.name ?? null,
+      ackedByMe: acked.has(e.id),
+      lastPosition: p
+        ? { lat: Number(p.lat), lng: Number(p.lng), accuracyM: p.accuracy_m, recordedAt: p.recorded_at }
+        : null,
+    };
+  });
+}
+
+/** « Pris en compte » : prévient les autres destinataires sans rien modifier de l'alerte (RLS sea_insert). */
+export async function ackAlert(eventId: string): Promise<void> {
+  const { error } = await supabase.from('safety_event_acks').insert({ event_id: eventId });
+  // Déjà pris en compte (clé primaire) : rien à faire.
+  if (error && error.code !== '23505') throw new ApiError(error.message, error.code);
 }
 
 export async function fetchPatient(id: string): Promise<AssignedPatient | null> {

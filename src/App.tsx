@@ -44,6 +44,8 @@ const CircleScreen = lazy(() => import('@/features/cercle/components/CircleScree
 const ZonesScreen = lazy(() => import('@/features/zones/components/ZonesScreen'));
 const ZoneProposalScreen = lazy(() => import('@/features/zones/components/ZoneProposalScreen'));
 const ProDashboard = lazy(() => import('@/features/professional/components/ProDashboard'));
+const ProLayout = lazy(() => import('@/features/professional/components/ProLayout'));
+const ProAgenda = lazy(() => import('@/features/professional/components/ProAgenda'));
 const PatientRecord = lazy(() => import('@/features/professional/components/PatientRecord'));
 
 export function ScreenFallback() {
@@ -129,16 +131,22 @@ export default function App() {
 
         {/* ----- Espace médecin ----- */}
         <Route element={<RequireRole roles={['doctor']} />}>
-          <Route path="/doctor" element={<ProDashboard />} />
-          <Route path="/doctor/patients/:id" element={<PatientRecord />} />
-          <Route path="/doctor/settings" element={<Settings />} />
+          <Route path="/doctor" element={<ProLayout />}>
+            <Route index element={<ProDashboard />} />
+            <Route path="patients/:id" element={<PatientRecord />} />
+            <Route path="agenda" element={<ProAgenda />} />
+            <Route path="settings" element={<Settings />} />
+          </Route>
         </Route>
 
         {/* ----- Espace infirmier ----- */}
         <Route element={<RequireRole roles={['nurse']} />}>
-          <Route path="/nurse" element={<ProDashboard />} />
-          <Route path="/nurse/patients/:id" element={<PatientRecord />} />
-          <Route path="/nurse/settings" element={<Settings />} />
+          <Route path="/nurse" element={<ProLayout />}>
+            <Route index element={<ProDashboard />} />
+            <Route path="patients/:id" element={<PatientRecord />} />
+            <Route path="agenda" element={<ProAgenda />} />
+            <Route path="settings" element={<Settings />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

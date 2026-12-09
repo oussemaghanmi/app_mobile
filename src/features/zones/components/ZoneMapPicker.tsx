@@ -65,7 +65,7 @@ export default function ZoneMapPicker({ center, radiusM, onPick }: Props) {
       dir="ltr"
       role="region"
       aria-label={t('zones.mapLabel')}
-      className="h-72 w-full overflow-hidden rounded-2xl border border-sage/40"
+      className="isolate h-72 w-full overflow-hidden rounded-2xl border border-sage/40"
     />
   );
 }

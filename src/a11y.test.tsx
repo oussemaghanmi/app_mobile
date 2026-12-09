@@ -19,6 +19,8 @@ import Settings from '@/features/settings/components/Settings';
 import CircleScreen from '@/features/cercle/components/CircleScreen';
 import ZonesScreen from '@/features/zones/components/ZonesScreen';
 import PatientRecord from '@/features/professional/components/PatientRecord';
+import ProDashboard from '@/features/professional/components/ProDashboard';
+import ProAgenda from '@/features/professional/components/ProAgenda';
 import TrackingScreen from '@/features/suivi/components/TrackingScreen';
 import ExperimentsScreen from '@/features/miniexperiences/components/ExperimentsScreen';
 import ExperimentDetail from '@/features/miniexperiences/components/ExperimentDetail';
@@ -33,7 +35,7 @@ const now = new Date();
 const iso = (hours: number) => new Date(now.getTime() + hours * 3_600_000).toISOString();
 const ok = <T,>(data: T): AsyncState<T> => ({ data, loading: false, error: null, reload: vi.fn() });
 
-const session = vi.hoisted(() => ({ loggedIn: true, role: 'patient' as 'patient' | 'doctor' }));
+const session = vi.hoisted(() => ({ loggedIn: true, role: 'patient' as 'patient' | 'doctor' | 'nurse' }));
 const profile = () => ({
   id: session.role === 'patient' ? 'p1' : 'd1',
   role: session.role,
@@ -444,6 +446,47 @@ vi.mock('@/features/voix/api', () => ({
   ),
 }));
 vi.mock('@/features/professional/hooks', () => ({
+  useOpenAlerts: () =>
+    ok([
+      {
+        id: 'e1',
+        kind: 'zone_exit',
+        createdAt: iso(-1),
+        zoneName: 'Domicile',
+        ackedByMe: false,
+        lastPosition: null,
+      },
+    ]),
+  usePanel: () =>
+    ok({
+      patients: [
+        { id: 'p1', first_name: 'Amina', last_name: 'B' },
+        { id: 'p2', first_name: 'Béchir', last_name: 'T' },
+      ],
+      data: {
+        symptoms: [{ patient_id: 'p1', logged_at: iso(-3), pain_level: 9, stools_per_day: 4 }],
+        moods: [{ patient_id: 'p2', day: iso(-24).slice(0, 10), mood: 4 }],
+        intakes: [{ patient_id: 'p2', scheduled_at: iso(-5), status: 'taken' }],
+        events: [{ id: 'e1', patient_id: 'p1', kind: 'zone_exit', created_at: iso(-1) }],
+        zones: [{ patient_id: 'p2', status: 'active' }],
+        appointments: [{ patient_id: 'p2', starts_at: iso(48) }],
+        notes: [{ patient_id: 'p1', created_at: iso(-30) }],
+      },
+    }),
+  useAgenda: () =>
+    ok([
+      {
+        id: 'a1',
+        patient_id: 'p1',
+        professional_id: 'd1',
+        starts_at: iso(72),
+        duration_minutes: 30,
+        location: 'Hôpital La Rabta',
+        notes: null,
+        created_at: iso(-10),
+        patient: { id: 'p1', first_name: 'Amina', last_name: 'B' },
+      },
+    ]),
   usePatientRecord: () => ({
     patient: ok({ id: 'p1', first_name: 'Amina', last_name: 'B' }),
     moods: ok([{ day: iso(-24).slice(0, 10), mood: 3 }]),
@@ -497,6 +540,7 @@ vi.mock('@/features/professional/api', () => ({
   createPrescription: vi.fn(),
   updatePrescription: vi.fn(),
   createNursingNote: vi.fn(),
+  ackAlert: vi.fn(),
   proposeMedication: vi.fn(() => Promise.resolve('cand-1')),
   suggestMedications: vi.fn(() =>
     Promise.resolve([
@@ -688,12 +732,42 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
 
   it('Fiche patient (médecin) : formulaire de prescription avec la note ouverte', async () => {
     session.role = 'doctor';
-    const { container } = inRouter(<PatientRecord />, '/doctor/patients/:id', '/doctor/patients/p1');
+    const { container } = inRouter(
+      <PatientRecord />,
+      '/doctor/patients/:id',
+      '/doctor/patients/p1?tab=treatment',
+    );
     await screen.findByRole('heading', { level: 1 });
     await userEvent.click(screen.getByRole('button', { name: 'Modifier' }));
     expect(screen.getByLabelText(/Que faire si le patient oublie une prise/)).toHaveValue(
       'Appeler le cabinet.',
     );
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Fiche patient (médecin) : onglet Sécurité (alerte en cours, zones)', async () => {
+    session.role = 'doctor';
+    const { container } = inRouter(
+      <PatientRecord />,
+      '/doctor/patients/:id',
+      '/doctor/patients/p1?tab=safety',
+    );
+    await screen.findByRole('heading', { name: 'Alertes en cours' });
+    expect(screen.getByRole('button', { name: 'Je prends en compte' })).toBeInTheDocument();
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Tableau de bord infirmier (statistiques, sécurité, liste triée)', async () => {
+    session.role = 'nurse';
+    const { container } = inRouter(<ProDashboard />, '/nurse', '/nurse');
+    await screen.findByRole('heading', { name: 'Sécurité et zones' });
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('Agenda du soignant', async () => {
+    session.role = 'doctor';
+    const { container } = inRouter(<ProAgenda />, '/doctor/agenda', '/doctor/agenda');
+    await screen.findByRole('heading', { level: 1, name: 'Agenda' });
     expect(await seriousViolations(container)).toEqual([]);
   });
 
@@ -709,7 +783,11 @@ describe('Accessibilité (axe) des écrans principaux : aucune violation sérieu
 
   it('Fiche patient (médecin) : champ « Médicament » avec la liste de suggestions ouverte', async () => {
     session.role = 'doctor';
-    const { container } = inRouter(<PatientRecord />, '/doctor/patients/:id', '/doctor/patients/p1');
+    const { container } = inRouter(
+      <PatientRecord />,
+      '/doctor/patients/:id',
+      '/doctor/patients/p1?tab=treatment',
+    );
     await screen.findByRole('heading', { level: 1 });
     await userEvent.click(screen.getByRole('button', { name: 'Modifier' }));
     const box = screen.getByRole('combobox', { name: 'Médicament' });
