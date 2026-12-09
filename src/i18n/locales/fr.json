@@ -408,7 +408,7 @@
     },
     "tobacco": {
       "title": "Arrêter le tabac et la chicha",
-      "intro": "C'est le geste qui a le plus d'effet sur l'évolution de la maladie de Crohn. Voici quatre étapes pour vous lancer.",
+      "intro": "C'est le geste qui a le plus d'effet sur l'évolution de la maladie de Crohn. Voici les étapes pour vous lancer.",
       "date": {
         "title": "Fixez une date",
         "text": "choisissez un jour calme, par exemple en début de semaine, et préparez-vous quelques jours avant."
@@ -423,9 +423,22 @@
       },
       "help": {
         "title": "Faites-vous aider",
-        "text": "votre médecin ou un tabacologue peut vous proposer un accompagnement et des substituts adaptés. Ne vous découragez pas en cas d'écart : recommencez."
+        "text": "votre médecin ou un tabacologue peut vous accompagner et, si besoin, vous prescrire une aide médicamenteuse."
       },
-      "more": "Pourquoi c'est important (Ma maladie)"
+      "more": "Pourquoi c'est important (Ma maladie)",
+      "why": "Le tabac augmente le risque de poussées et d'opération. Les gastro-entérologues considèrent l'arrêt comme une partie du traitement : il aide les médicaments à mieux agir.",
+      "substitutes": {
+        "title": "Pensez aux substituts nicotiniques",
+        "text": "patchs, gommes ou pastilles, vendus en pharmacie, réduisent l'envie de fumer. Demandez conseil à votre médecin ou à votre pharmacien pour choisir."
+      },
+      "gastro": {
+        "title": "Prévenez votre gastro-entérologue",
+        "text": "dites-lui que vous arrêtez : il pourra en tenir compte dans votre suivi."
+      },
+      "relapse": {
+        "title": "En cas de rechute, ne culpabilisez pas",
+        "text": "il faut souvent plusieurs essais avant d'arrêter pour de bon. Reprenez dès le lendemain."
+      }
     }
   },
   "community": {

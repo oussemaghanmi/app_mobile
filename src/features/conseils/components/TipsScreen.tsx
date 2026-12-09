@@ -18,8 +18,8 @@ const ICONS: Record<string, string> = {
   suivi: '🩺',
 };
 
-// TODO(validation-médicale) : textes tips.tobacco.* (carte prioritaire) à faire relire.
-const TOBACCO_STEPS = ['date', 'triggers', 'entourage', 'help'] as const;
+// TODO(validation-médicale) : textes tips.tobacco.* (carte prioritaire, insistance du médecin) à faire relire.
+const TOBACCO_STEPS = ['date', 'triggers', 'entourage', 'substitutes', 'help', 'gastro', 'relapse'] as const;
 
 /** Écran Conseils : carte prioritaire arrêt du tabac puis conseils de vie par thème. */
 export default function TipsScreen() {
@@ -39,6 +39,9 @@ export default function TipsScreen() {
           {t('tips.tobacco.title')}
         </h2>
         <p className="mt-1 leading-relaxed text-ink/80">{t('tips.tobacco.intro')}</p>
+        <p className="mt-3 rounded-xl bg-white/70 px-3 py-2 text-sm leading-relaxed">
+          <strong>{t('tips.tobacco.why')}</strong>
+        </p>
         <ol className="mt-3 flex flex-col gap-2">
           {TOBACCO_STEPS.map((k, i) => (
             <li key={k} className="flex gap-3">

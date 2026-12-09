@@ -408,7 +408,7 @@
     },
     "tobacco": {
       "title": "Quit cigarettes and shisha",
-      "intro": "It is the step with the biggest effect on how Crohn's disease evolves. Here are four steps to get started.",
+      "intro": "It is the step with the biggest effect on how Crohn's disease evolves. Here are the steps to get started.",
       "date": {
         "title": "Set a date",
         "text": "pick a calm day, for example early in the week, and prepare a few days before."
@@ -423,9 +423,22 @@
       },
       "help": {
         "title": "Get support",
-        "text": "your doctor or a smoking-cessation specialist can offer support and suitable nicotine replacement. Don't give up after a slip: start again."
+        "text": "your doctor or a smoking-cessation specialist can support you and, if needed, prescribe medication to help."
       },
-      "more": "Why it matters (My disease)"
+      "more": "Why it matters (My disease)",
+      "why": "Smoking increases the risk of flare-ups and surgery. Gastroenterologists consider quitting part of the treatment: it helps medicines work better.",
+      "substitutes": {
+        "title": "Consider nicotine replacement",
+        "text": "patches, gum or lozenges, sold in pharmacies, reduce cravings. Ask your doctor or pharmacist to help you choose."
+      },
+      "gastro": {
+        "title": "Tell your gastroenterologist",
+        "text": "let them know you are quitting: they can take it into account in your follow-up."
+      },
+      "relapse": {
+        "title": "If you slip, don't blame yourself",
+        "text": "it often takes several attempts to quit for good. Start again the next day."
+      }
     }
   },
   "community": {

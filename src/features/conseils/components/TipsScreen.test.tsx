@@ -41,7 +41,10 @@ describe('<TipsScreen />', () => {
       'Fixez une date',
       'Repérez les moments à risque',
       'Prévenez votre entourage',
+      'Pensez aux substituts nicotiniques',
       'Faites-vous aider',
+      'Prévenez votre gastro-entérologue',
+      'En cas de rechute, ne culpabilisez pas',
     ]) {
       expect(within(card).getByText(step)).toBeInTheDocument();
     }
