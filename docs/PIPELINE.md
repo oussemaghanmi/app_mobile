@@ -13,14 +13,15 @@ flowchart LR
   Develop -- "push" --> APK["android.yml<br/>APK debug → artefact croncare-debug-apk"]
   Develop -- "PR Release v0.X.0" --> Main["main"]
   Main -- "push" --> APK2["android.yml"]
-  Main -- "push (environment: production)" --> Deploy["deploy-supabase.yml<br/>link · db push · functions deploy (crohnbot, send-alert, process-checkins, zone-event)"]
+  Main -- "push (environment: production)" --> Deploy["deploy-supabase.yml<br/>link · db push · functions deploy (crohnbot, send-alert, process-checkins, zone-event, extract-day, explain-treatment)"]
   Main -- "tag v0.X.0" --> Release["GitHub Release + APK"]
 ```
 
 | Workflow | Déclencheur | Jobs | Bloquant pour la PR |
 |---|---|---|---|
 | `ci.yml` | `pull_request`, push sur `develop` / `main` | `quality`, `database`, `edge-functions`, `secrets-scan` | **Oui** (avec la protection de branche) |
-| `android.yml` | push sur `develop` / `main`, PR qui touchent `android/`, tag `v*`, manuel | `apk` → artefact `croncare-debug-apk` ; sur tag, `release` joint l'APK à la GitHub Release | Non |
+| `android.yml` | push sur `develop` / `main`, PR qui touchent `android/`, tag `v*`, manuel | `apk` → artefact `croncare-debug-apk` ; sur `develop`, `apk-develop` met l'APK à une adresse fixe ; sur tag, `release` joint l'APK à la GitHub Release | Non |
+| `pages.yml` | push sur `develop`, manuel | `build` puis `deploy` : version web sur GitHub Pages (ADR-0027) | Non |
 | `ios.yml` | push sur `develop` / `main`, PR touchant `ios/`, `src/`, `package.json`, manuel | `simulateur` (macOS) : compilation iOS sans signature + captures fr/ar → artefact `captures-ios` | Non (à rendre obligatoire une fois stable) |
 | `deploy-supabase.yml` | push sur `main`, manuel | `deploy` (environment `production`) | Non |
 | `dependabot.yml` | hebdomadaire | PR npm + GitHub Actions vers `develop` | — |
@@ -101,11 +102,26 @@ création des secrets ci-dessus en saisie masquée (`bash scripts/mise-en-ligne.
 
 ## Installer l'APK
 
+**Le plus simple, depuis le téléphone Android** : ouvrir
+`https://github.com/oussemaghanmi/app_mobile/releases/download/apk-develop/croncare-develop-debug.apk`. C'est le dernier
+APK construit depuis `develop` (pré-version `apk-develop`, ADR-0027), téléchargeable sans compte GitHub.
+
+Sinon :
+
 1. GitHub → onglet **Actions** → workflow **Android (APK debug)** → dernière exécution verte.
 2. En bas, section **Artifacts** → télécharger `croncare-debug-apk` (un zip contenant `app-debug.apk`).
    Pour les versions taguées, l'APK est aussi joint à la **Release**.
 3. Copier `app-debug.apk` sur le téléphone Android, l'ouvrir et autoriser l'installation depuis cette
    source (*Paramètres → Sécurité → Sources inconnues*).
+
+## Version web sur iPhone (GitHub Pages)
+
+`pages.yml` publie la version web à chaque push sur `develop` : `https://oussemaghanmi.github.io/app_mobile/`
+(ADR-0027, données de démonstration uniquement). Sur iPhone : ouvrir l'adresse dans **Safari** → bouton Partager →
+**« Sur l'écran d'accueil »**. Une fois par dépôt : **Settings → Pages → Source : GitHub Actions**. Pour le lien
+« mot de passe oublié », ajouter `https://oussemaghanmi.github.io/app_mobile/reset-password` aux Redirect URLs de
+Supabase. La version web ne surveille pas les zones, n'envoie pas de rappels application fermée et ne reçoit pas de
+notifications push : il faut l'application native pour cela.
 
 ## Lancer la CI en local
 
