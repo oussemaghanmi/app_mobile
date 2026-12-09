@@ -123,7 +123,7 @@ export function getResetPasswordRedirectUrl(): string {
     return `${customSiteUrl.replace(/\/+$/, '')}/reset-password`;
   }
   if (typeof window !== 'undefined') {
-    return `${window.location.origin}/reset-password`;
+    return `${window.location.origin}${import.meta.env.BASE_URL}reset-password`;
   }
   return 'http://localhost:5173/reset-password';
 }
