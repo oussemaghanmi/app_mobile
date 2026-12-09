@@ -1848,6 +1848,7 @@ export type Database = {
       };
       n1_normal_cdf: { Args: { x: number }; Returns: number };
       open_scheduled_checkins: { Args: Record<PropertyKey, never>; Returns: number };
+      open_scheduled_checkins_at: { Args: { p_now: string }; Returns: number };
       process_missed_checkins: {
         Args: Record<PropertyKey, never>;
         Returns: { checkin_id: string; event_id: string; patient_id: string }[];
