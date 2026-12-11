@@ -24,17 +24,17 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Build web (sous /app_mobile/)
-        run: npm run build
+      # Site vitrine à la racine, application sous app/ (ADR-0029) : même contenu que sur Render.
+      - name: Build site vitrine + version web
+        run: npm run build:site
         env:
-          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
-      # GitHub Pages ne connaît pas les routes de l'application : 404.html renvoie vers la même page.
-      - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: dist-site
 
   deploy:
     needs: build

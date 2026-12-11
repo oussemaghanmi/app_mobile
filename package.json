@@ -26,7 +26,9 @@
     "functions:check": "deno check --no-lock --node-modules-dir=none supabase/functions/crohnbot/index.ts supabase/functions/send-alert/index.ts supabase/functions/process-checkins/index.ts supabase/functions/extract-day/index.ts supabase/functions/explain-treatment/index.ts",
     "functions:test": "deno test --no-lock --node-modules-dir=none --allow-net --allow-env supabase/functions/",
     "assets:generate": "capacitor-assets generate --android --ios --iconBackgroundColor \"#FAF6EF\" --iconBackgroundColorDark \"#FAF6EF\" --splashBackgroundColor \"#FAF6EF\" --splashBackgroundColorDark \"#FAF6EF\" --logoSplashScale 0.3",
-    "cap:ios": "npm run cap:sync && cap open ios"
+    "cap:ios": "npm run cap:sync && cap open ios",
+    "build:site": "node scripts/build-site.mjs",
+    "check:site": "node scripts/check-site.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^7.0.0",

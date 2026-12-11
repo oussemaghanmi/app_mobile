@@ -29,6 +29,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run check:i18n
+      - run: npm run check:site
       - run: npm test
       - run: npm run build
 

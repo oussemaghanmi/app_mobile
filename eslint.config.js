@@ -14,7 +14,7 @@ const RTL_MESSAGE =
 
 export default tseslint.config(
   {
-    ignores: ['dist', 'android', 'ios', 'coverage', 'src/lib/database.types.ts', 'supabase/functions'],
+    ignores: ['dist', 'dist-site', 'android', 'ios', 'coverage', 'src/lib/database.types.ts', 'supabase/functions'],
   },
   {
     files: ['**/*.{ts,tsx}'],
