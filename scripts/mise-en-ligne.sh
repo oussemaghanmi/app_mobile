@@ -1,0 +1,195 @@
+#!/usr/bin/env bash
+# Mise en ligne (#42) : à lancer par la propriétaire du dépôt, DANS SON TERMINAL, une fois le projet Supabase créé
+# (région européenne la plus proche de Tunis, données de démonstration uniquement : ADR-0013).
+#
+#   bash scripts/mise-en-ligne.sh            # toutes les étapes, chacune demande confirmation
+#   bash scripts/mise-en-ligne.sh --dry-run  # affiche ce qui serait fait, sans rien envoyer
+#   bash scripts/mise-en-ligne.sh secrets protection   # seulement certaines étapes
+#
+# Étapes : secrets (5 secrets GitHub), crohnbot (clé du LLM dans les secrets Supabase), redirect (lien
+# « Mot de passe oublié » de l'APK, ADR-0009), protection (main et develop, 4 checks obligatoires), deploy
+# (migrations + Edge Function, sinon fait par deploy-supabase.yml au premier push sur main).
+#
+# Les secrets sont saisis masqués et transmis par l'entrée standard ou un fichier temporaire (droits 600, effacé
+# à la sortie) : ils n'apparaissent ni à l'écran, ni dans l'historique du terminal, ni dans Git.
+# Prérequis : gh authentifié en administrateur du dépôt (gh auth login), Node/npx, curl.
+set -euo pipefail
+
+REPO="oussemaghanmi/app_mobile"
+CHECKS='["quality", "database", "edge-functions", "secrets-scan"]'
+REDIRECT_URL="tn.croncare.app://reset-password"
+ALL_STEPS=(secrets crohnbot redirect protection deploy)
+
+DRY_RUN=0
+# Edge Functions déployées (même liste que .github/workflows/deploy-supabase.yml).
+EDGE_FUNCTIONS="crohnbot send-alert process-checkins zone-event extract-day explain-treatment"
+STEPS=()
+for arg in "$@"; do
+  case "$arg" in
+    --dry-run) DRY_RUN=1 ;;
+    -h | --help) sed -n '2,15p' "$0"; exit 0 ;;
+    secrets | crohnbot | redirect | protection | deploy) STEPS+=("$arg") ;;
+    *) echo "Argument inconnu : $arg (voir --help)" >&2; exit 2 ;;
+  esac
+done
+[ ${#STEPS[@]} -eq 0 ] && STEPS=("${ALL_STEPS[@]}")
+
+TMP_DIR="$(mktemp -d)"
+chmod 700 "$TMP_DIR"
+trap 'rm -rf "$TMP_DIR"' EXIT
+
+say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
+run() {
+  if [ "$DRY_RUN" -eq 1 ]; then printf '  [dry-run] %s\n' "$*"; else "$@"; fi
+}
+confirm() {
+  [ "$DRY_RUN" -eq 1 ] && return 0
+  local reply
+  read -r -p "$1 [o/N] " reply
+  [[ "$reply" =~ ^[oOyY]$ ]]
+}
+# Saisie masquée ; la valeur va dans la variable dont le nom est $1.
+ask_secret() {
+  local __var="$1" __prompt="$2" __value=""
+  if [ "$DRY_RUN" -eq 1 ]; then __value="dry-run-$__var"; else
+    while [ -z "$__value" ]; do read -r -s -p "$__prompt : " __value; echo; done
+  fi
+  printf -v "$__var" '%s' "$__value"
+}
+ask() {
+  local __var="$1" __prompt="$2" __value=""
+  if [ "$DRY_RUN" -eq 1 ]; then __value="dryrunref"; else
+    while [ -z "$__value" ]; do read -r -p "$__prompt : " __value; done
+  fi
+  printf -v "$__var" '%s' "$__value"
+}
+gh_secret() { # nom, valeur (passée par stdin)
+  if [ "$DRY_RUN" -eq 1 ]; then printf '  [dry-run] gh secret set %s --repo %s (valeur par stdin)\n' "$1" "$REPO"
+  else printf '%s' "$2" | gh secret set "$1" --repo "$REPO"; fi
+}
+need() { command -v "$1" > /dev/null || { echo "Commande manquante : $1" >&2; exit 1; }; }
+
+need gh
+need npx
+need curl
+need node
+if [ "$DRY_RUN" -eq 0 ]; then
+  gh auth status > /dev/null 2>&1 || { echo "gh n'est pas authentifié : lancez « gh auth login »." >&2; exit 1; }
+fi
+
+say "CronCare : mise en ligne de $REPO (étapes : ${STEPS[*]})"
+[ "$DRY_RUN" -eq 1 ] && echo "Mode --dry-run : rien n'est envoyé."
+ask PROJECT_REF "Reference ID du projet Supabase (Project Settings → General)"
+[[ "$PROJECT_REF" =~ ^[a-z0-9]{6,40}$ ]] || { echo "Reference ID invalide : $PROJECT_REF" >&2; exit 1; }
+SUPABASE_URL="https://$PROJECT_REF.supabase.co"
+ACCESS_TOKEN=""
+
+step_secrets() {
+  say "1. Secrets GitHub (docs/PIPELINE.md, « Secrets GitHub à créer »)"
+  confirm "Créer ou remplacer les 5 secrets GitHub ?" || { echo "  ignoré"; return; }
+  [ -z "$ACCESS_TOKEN" ] && ask_secret ACCESS_TOKEN "SUPABASE_ACCESS_TOKEN (Account → Access Tokens)"
+  local db_password anon_key
+  ask_secret db_password "SUPABASE_DB_PASSWORD (mot de passe de la base)"
+  ask_secret anon_key "VITE_SUPABASE_ANON_KEY (Project Settings → API → anon / public)"
+  gh_secret SUPABASE_ACCESS_TOKEN "$ACCESS_TOKEN"
+  gh_secret SUPABASE_PROJECT_REF "$PROJECT_REF"
+  gh_secret SUPABASE_DB_PASSWORD "$db_password"
+  gh_secret VITE_SUPABASE_URL "$SUPABASE_URL"
+  gh_secret VITE_SUPABASE_ANON_KEY "$anon_key"
+  echo "  OK : 5 secrets (VITE_SUPABASE_URL = $SUPABASE_URL)"
+}
+
+step_crohnbot() {
+  say "2. Clé de CrohnBot (secret Supabase, jamais dans GitHub ni dans le front)"
+  confirm "Enregistrer ANTHROPIC_API_KEY dans les secrets du projet Supabase ?" || { echo "  ignoré"; return; }
+  [ -z "$ACCESS_TOKEN" ] && ask_secret ACCESS_TOKEN "SUPABASE_ACCESS_TOKEN (Account → Access Tokens)"
+  local api_key env_file="$TMP_DIR/crohnbot.env"
+  ask_secret api_key "ANTHROPIC_API_KEY"
+  ( umask 077; printf 'ANTHROPIC_API_KEY=%s\n' "$api_key" > "$env_file" )
+  if [ "$DRY_RUN" -eq 1 ]; then
+    echo "  [dry-run] npx supabase secrets set --env-file <fichier temporaire> --project-ref $PROJECT_REF"
+  else
+    SUPABASE_ACCESS_TOKEN="$ACCESS_TOKEN" npx --yes supabase secrets set --env-file "$env_file" --project-ref "$PROJECT_REF"
+  fi
+  rm -f "$env_file"
+  echo "  OK : CrohnBot répondra après le déploiement de l'Edge Function (étape deploy)."
+}
+
+step_redirect() {
+  say "3. Lien « Mot de passe oublié » de l'APK (ADR-0009) : ajout de $REDIRECT_URL aux Redirect URLs"
+  confirm "Ajouter cette URL à la configuration Auth du projet ?" || { echo "  ignoré"; return; }
+  [ -z "$ACCESS_TOKEN" ] && ask_secret ACCESS_TOKEN "SUPABASE_ACCESS_TOKEN (Account → Access Tokens)"
+  local api="https://api.supabase.com/v1/projects/$PROJECT_REF/config/auth"
+  if [ "$DRY_RUN" -eq 1 ]; then
+    echo "  [dry-run] GET $api, puis PATCH uri_allow_list en ajoutant $REDIRECT_URL (liste existante conservée)"
+    return
+  fi
+  local hdr="$TMP_DIR/auth.hdr" current new_list
+  ( umask 077; printf 'Authorization: Bearer %s\n' "$ACCESS_TOKEN" > "$hdr" )
+  if ! current="$(curl -fsS -H @"$hdr" "$api")"; then
+    echo "  Échec de lecture de la configuration Auth : ajoutez l'URL à la main (Authentication → URL Configuration)."
+    return
+  fi
+  new_list="$(printf '%s' "$current" | REDIRECT_URL="$REDIRECT_URL" node -e '
+    let s = ""; process.stdin.on("data", (c) => (s += c)).on("end", () => {
+      const urls = String(JSON.parse(s).uri_allow_list || "").split(",").map((u) => u.trim()).filter(Boolean);
+      if (urls.includes(process.env.REDIRECT_URL)) { process.stdout.write(""); return; }
+      urls.push(process.env.REDIRECT_URL);
+      process.stdout.write(JSON.stringify({ uri_allow_list: urls.join(",") }));
+    });')"
+  if [ -z "$new_list" ]; then echo "  Déjà présente : rien à faire."; return; fi
+  if curl -fsS -X PATCH -H @"$hdr" -H 'Content-Type: application/json' -d "$new_list" "$api" > /dev/null; then
+    echo "  OK : $REDIRECT_URL ajoutée (les URL existantes sont conservées)."
+  else
+    echo "  Échec de la mise à jour : ajoutez l'URL à la main (Authentication → URL Configuration → Redirect URLs)."
+  fi
+}
+
+step_protection() {
+  say "4. Protection de main et develop (checks obligatoires : $CHECKS)"
+  confirm "Appliquer la protection des branches ?" || { echo "  ignoré"; return; }
+  local b body="$TMP_DIR/protection.json"
+  cat > "$body" << JSON
+{
+  "required_status_checks": { "strict": true, "contexts": $CHECKS },
+  "enforce_admins": false,
+  "required_pull_request_reviews": { "required_approving_review_count": 0 },
+  "restrictions": null,
+  "allow_force_pushes": false,
+  "allow_deletions": false
+}
+JSON
+  for b in develop main; do
+    run gh api -X PUT "repos/$REPO/branches/$b/protection" --input "$body" --silent
+    echo "  OK : $b"
+  done
+  run gh repo edit "$REPO" --default-branch develop
+}
+
+step_deploy() {
+  say "5. Déploiement de la base et des Edge Functions (sinon automatique au premier push sur main)"
+  confirm "Appliquer les migrations et déployer les Edge Functions maintenant ?" || { echo "  ignoré"; return; }
+  [ -z "$ACCESS_TOKEN" ] && ask_secret ACCESS_TOKEN "SUPABASE_ACCESS_TOKEN (Account → Access Tokens)"
+  local db_password
+  ask_secret db_password "SUPABASE_DB_PASSWORD (mot de passe de la base)"
+  if [ "$DRY_RUN" -eq 1 ]; then
+    echo "  [dry-run] npx supabase link / db push / functions deploy $EDGE_FUNCTIONS --project-ref $PROJECT_REF"
+    return
+  fi
+  export SUPABASE_ACCESS_TOKEN="$ACCESS_TOKEN" SUPABASE_DB_PASSWORD="$db_password"
+  npx --yes supabase link --project-ref "$PROJECT_REF"
+  npx --yes supabase db push
+  local fn
+  for fn in $EDGE_FUNCTIONS; do
+    npx --yes supabase functions deploy "$fn" --project-ref "$PROJECT_REF"
+  done
+  unset SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD
+  echo "  OK : base à jour et Edge Functions déployées ($EDGE_FUNCTIONS)."
+}
+
+for step in "${STEPS[@]}"; do "step_$step"; done
+
+say "Terminé. Reste à faire à la main (docs/MISE-EN-PRODUCTION.md) :"
+echo "  - noter la région du projet dans docs/QUESTIONS.md (question 3) ;"
+echo "  - créer les premiers comptes et affectations (docs/ADMIN.md) ;"
+echo "  - aucune donnée de vrai patient tant que les questions juridiques de #69 sont ouvertes (ADR-0013)."

@@ -19,7 +19,19 @@ Suivre `docs/BOARD.md` de l'étape 1 à 7. Vérification finale : assigner une i
 
 ## 2. Mise en ligne Supabase (#42)
 
-1. Créer le projet sur supabase.com. Région et conformité INPDP : question n°3 de `docs/QUESTIONS.md`.
+1. Créer le projet sur supabase.com, dans la **région européenne proposée la plus proche de Tunis** (ADR-0013), et
+   noter la région dans `docs/QUESTIONS.md` (question 3). **Aucune donnée de vrai patient** tant que les questions
+   juridiques de #69 n'ont pas de réponse : comptes de test et données de démonstration seulement.
+   **Raccourci pour les étapes 2 à 5 et 7** : une fois le projet créé, lancer dans votre terminal (avec `gh`
+   authentifié en administrateur du dépôt) :
+   ```bash
+   bash scripts/mise-en-ligne.sh
+   ```
+   Le script demande le Reference ID puis chaque secret en saisie masquée (rien ne s'affiche, rien n'est écrit dans
+   Git ni dans l'historique), et confirme avant chaque étape : secrets GitHub, clé CrohnBot, URL de redirection de
+   l'APK, protection des branches, déploiement. `--dry-run` montre ce qu'il ferait sans rien envoyer ; on peut aussi
+   ne lancer qu'une étape (`bash scripts/mise-en-ligne.sh protection`). Les étapes manuelles ci-dessous restent
+   valables si une étape échoue.
 2. Secrets GitHub : tableau « Secrets GitHub à créer » de `docs/PIPELINE.md`.
 3. Clé CrohnBot, **dans votre terminal** :
    ```bash
@@ -30,13 +42,17 @@ Suivre `docs/BOARD.md` de l'étape 1 à 7. Vérification finale : assigner une i
    ```bash
    npx supabase db push --project-ref <ref>
    ```
+   Puis chaque Edge Function (`crohnbot`, `send-alert`, `process-checkins`, `zone-event`, `extract-day`, `explain-treatment`), par exemple :
    ```bash
-   npx supabase functions deploy crohnbot --project-ref <ref>
+   npx supabase functions deploy zone-event --project-ref <ref>
    ```
 5. Protection de `main` et `develop` : section « Protection des branches » de `docs/PIPELINE.md`.
    **Quatre** checks obligatoires : `quality`, `database`, `edge-functions`, `secrets-scan`. Le check
    `edge-functions` a été ajouté par la PR #50, après la rédaction de l'issue.
 6. Premiers comptes et affectations : `docs/ADMIN.md`.
+7. **Mot de passe oublié dans l'APK** (ADR-0009) : dans **Supabase → Authentication → URL Configuration →
+   Redirect URLs**, ajouter `tn.croncare.app://reset-password`. Sans cela, le lien de l'e-mail n'ouvre pas
+   l'application.
 
 ## 3. Prototype Figma Make (#43) — abandonné
 
@@ -84,7 +100,10 @@ Installer l'APK : section « Installer l'APK » de `docs/PIPELINE.md`. Puis coch
   - [ ] la notification arrive encore après fermeture de l'application, puis après redémarrage du téléphone ;
   - [ ] le mode économie de batterie ne la supprime pas (sinon, noter la marque et le modèle du téléphone).
 - [ ] Carte des magasins : la carte OpenStreetMap s'affiche.
+- [ ] Zones : « Choisir sur une carte » affiche la carte ; un toucher place le cercle ; la zone est créée à cet endroit (ADR-0026).
 - [ ] Bouton d'appel d'urgence : il ouvre bien le composeur avec le 190.
+- [ ] **Mot de passe oublié** (ADR-0009) : demander le lien depuis l'APK, l'ouvrir dans l'e-mail sur le téléphone ;
+  l'application s'ouvre sur « Nouveau mot de passe » et le nouveau mot de passe permet de se connecter.
 - [ ] **CrohnBot** avec la vraie clé : une question simple dans chaque langue ; le compteur des 30 messages
   du jour diminue ; au 31ᵉ message, le message de limite s'affiche.
 

@@ -25,11 +25,24 @@ la session est celui qui s'assigne (un agent travaille sous le compte de la pers
   critères de fin cochés, par la personne qui pilote ou la propriétaire du dépôt) et signaler un défaut par un commentaire
   ou une issue `bug`. Pas de commit dans sa branche sans son accord écrit dans l'issue.
 
+## Travail en cours (limite)
+Prendre beaucoup d'issues à la fois bloque les autres, cache l'avancement réel et fait des PR trop grosses à relire.
+- Un compte a **au plus 4 issues « en cours »** à la fois. **En cours** = ouverte, assignée à ce compte, de code (hors labels
+  `humain`, `décision`, `plan`, `bloqué`, `incomplet`) et **sans PR** qui la cite (`Closes #n`) : dès qu'une PR est ouverte,
+  l'issue est « en revue » et ne compte plus ; une issue fusionnée se **ferme à la main** (elle ne se ferme pas toute seule
+  tant que la branche par défaut est `main`).
+- Pourquoi 4 et pas 1 : un même compte peut servir une personne **et** ses agents (par exemple Amal, Antigravity et Claude).
+  La limite se règle avec la variable de dépôt `WIP_LIMIT`.
+- **Ne pas réserver à l'avance** : on s'assigne une issue quand on la commence, pas pour « la mettre de côté ».
+- C'est **appliqué automatiquement** (`.github/workflows/wip-limit.yml`, logique testée dans `scripts/wip-limit.test.mjs`) :
+  une assignation qui dépasse la limite est retirée avec un commentaire qui liste les issues en cours.
+- Pour en prendre une de plus : ouvrir la PR d'une issue en cours, la terminer, ou se **désassigner** d'une issue non commencée.
+
 ## Cycle d'une tâche
 1. **Choisir** une issue au label `prêt` et au label de votre agent (`agent:claude` ou `agent:antigravity`),
    **sans assigné** (voir « Propriété d'une issue »). Une issue `bloqué` ou `humain` n'est pas pour un agent.
 2. **Annoncer** : vous **assigner** l'issue (la carte passe en « In progress ») et retirer le label `prêt`.
-   Rien n'est commencé avant cette étape.
+   Rien n'est commencé avant cette étape. Respecter la limite de « Travail en cours ».
 3. **Brancher** : `feature/<numéro>-<sujet>` depuis `develop` (ex. `feature/42-dialogue-confirmation`).
 4. **Travailler petit** : commits en Conventional Commits **en français** (`feat(journal): …`, `fix: …`, `test: …`).
 5. **Vérifier** avant chaque commit (voir « Définition de fini »).
@@ -65,7 +78,7 @@ qu'un filet : nouvelle issue → Todo, issue assignée → In progress, label `b
 | Zone | Agent par défaut |
 |---|---|
 | `src/components/`, `src/features/*/components/`, `src/i18n/`, `src/styles/` (interface) | `agent:antigravity` |
-| `supabase/` (migrations, tests, fonctions), `.github/`, `scripts/`, `e2e/`, `docs/` | `agent:claude` |
+| `supabase/` (migrations, tests, fonctions), `.github/`, `scripts/`, `e2e/`, `docs/`, code natif `android/` et `ios/` | `agent:claude` |
 | Projet Supabase, secrets, protection de branches, contenu médical, essais sur téléphone | `humain` |
 
 Une tâche ne modifie pas de fichiers hors de sa zone sans le dire dans la PR. Les fichiers partagés
@@ -83,6 +96,9 @@ npm run functions:check && npm run functions:test   # si une Edge Function chang
 - [ ] Classes Tailwind logiques (RTL) ; cibles tactiles ≥ 44 px ; `aria-label` sur les boutons icônes.
 - [ ] Toute nouvelle table : RLS + policies + tests pgTAP, dans une **nouvelle** migration ; `private_journal` jamais exposé.
 - [ ] Contenu médical : général, jamais de posologie inventée, marqué `// TODO(validation-médicale)`.
+- [ ] Code natif ou plugin Capacitor touché : **Android et iOS** vérifiés (CI `android.yml` et `ios.yml`) ; tout nouvel
+  accès protégé (position, caméra, santé, Bluetooth…) ajoute sa description d'usage dans `ios/App/App/Info.plist`
+  et sa permission Android, dans la même PR (ADR-0010).
 - [ ] Tests ajoutés ou mis à jour ; la CI est verte ; la PR dit ce qui n'a **pas** été fait.
 
 ## Quand on est bloqué

@@ -1,12 +1,13 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { Icon } from '@/components/ui/Icon';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Tabs } from '@/components/ui/Tabs';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { AsyncView } from '@/components/AsyncView';
 import { useAuth } from '@/features/auth/AuthProvider';
-import { intlLocale } from '@/lib/format';
+import { TIME_24H, intlLocale } from '@/lib/format';
 import * as api from '../api';
 import { usePrivateEntries, useSymptomLogs } from '../hooks';
 import { SymptomForm } from './SymptomForm';
@@ -28,8 +29,7 @@ export default function JournalScreen() {
       weekday: 'short',
       day: 'numeric',
       month: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
+      ...TIME_24H,
     });
 
   if (!profile) return null;
@@ -67,6 +67,10 @@ export default function JournalScreen() {
   return (
     <div className="flex flex-col gap-4 p-4">
       <ScreenHeader title={t('sections.journal')} />
+      <Link to="/patient/voice" className="card flex min-h-11 flex-col gap-0.5">
+        <span className="font-medium">{t('voice.link')}</span>
+        <span className="text-sm text-ink/70">{t('voice.linkHelp')}</span>
+      </Link>
       <Tabs
         label={t('journal.tabsLabel')}
         active={tab}

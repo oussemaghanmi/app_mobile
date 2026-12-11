@@ -51,6 +51,27 @@ select public.admin_set_role('<uuid>', 'nurse');                            -- c
 observations) sont conservées quand on change un rôle ou retire une affectation ; seul l'**accès** change :
 `is_assigned_to` ne compte que les affectations vers un compte qui est réellement médecin ou infirmier.
 
+## Un soignant quitte l'équipe (ADR-0012)
+Un médecin ou une infirmière qui a écrit des prescriptions ou des observations **ne peut pas supprimer son compte** :
+ces écritures font partie du dossier des patients (décision provisoire #66, en attente de l'avis sur la conformité, #69).
+L'administration lui retire tout accès :
+1. Lister ses affectations, puis les retirer une par une :
+   ```sql
+   select patient_id from public.care_assignments where professional_id = '<uuid du soignant>';
+   select public.admin_unassign('<uuid du patient>', '<uuid du soignant>');
+   ```
+2. Lui retirer son rôle de soignant (refusé tant qu'il reste une affectation) :
+   ```sql
+   select public.admin_set_role('<uuid du soignant>', 'patient');
+   ```
+Il ne voit alors plus aucun dossier ; ses prescriptions et observations restent visibles des soignants affectés au
+patient, avec leur auteur. **Ne jamais** supprimer ses écritures pour débloquer la suppression du compte.
+
+S'il tente de supprimer son compte (même après être repassé « patient »), `delete_my_account()` refuse avec le
+message `caregiver_has_history` (migration `0017_suppression_soignant.sql`) et rien n'est effacé. Un soignant qui
+n'a écrit aucune prescription ni observation peut, lui, supprimer son compte. Procédure et refus testés dans
+`supabase/tests/suppression_soignant.test.sql`.
+
 ## Modération de la communauté
 **Règle** : dès **3 signalements** de personnes différentes, une publication ou un commentaire est **masqué
 automatiquement** (déclencheur `auto_hide_reported`, migration 0006) ; son auteur le voit toujours, les autres non.
@@ -81,6 +102,29 @@ l'administration comme les précédentes (testé dans `supabase/tests/moderation
 
 La modération ne juge pas le contenu médical : en cas de doute sur une information de santé, demander l'avis de
 l'équipe soignante avant de restaurer.
+
+## Notices de médicaments (« Mon traitement expliqué », #199)
+Contenu de référence, écrit par `service_role` seulement (migration 0028). **Aucun vrai texte de notice avant la
+décision #198** ; aujourd'hui, seulement les documents inventés de `supabase/demo-notices/`.
+1. Préparer un fichier `.md` par notice (format : `supabase/demo-notices/README.md`) avec la source, la date du
+   document et la personne soignante qui l'a validé.
+2. Vérifier sans rien écrire :
+   ```bash
+   node scripts/ingest-notices.mjs <dossier> --dry-run
+   ```
+3. Publier (la clé `service_role` reste dans le terminal, jamais dans un fichier ni dans Git) :
+   ```bash
+   SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<clé> node scripts/ingest-notices.mjs <dossier>
+   ```
+   Chaque document devient une **nouvelle version** ; l'ancienne reste lisible (`superseded`). Un document identique à la
+   version publiée est ignoré. Un document publié ne se modifie ni ne se supprime.
+4. Relier un nom de prescription à un médicament documenté, **après vérification par une personne soignante**
+   (SQL Editor) :
+   ```sql
+   insert into public.medication_aliases (alias_key, medication_key, validated_by)
+   values (public.medication_key('Nom tel que prescrit'), public.medication_key('Nom du document'), 'Nom du validateur');
+   ```
+   Sans correspondance, l'application ne montre aucun document pour ce médicament.
 
 ## Environnement local
 `supabase start` puis `npm run db:reset` rejouent les migrations et `supabase/seed.sql`. Les mêmes fonctions

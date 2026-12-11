@@ -23,6 +23,30 @@ Issue d'un prototype Figma Make, réalisée en application fonctionnelle avec ge
 La sécurité est appliquée **dans la base** (policies RLS dans `supabase/migrations/`), pas seulement dans l'interface :
 même avec un client modifié, un patient ne peut lire que ses propres données.
 
+## Essayer l'application sur son téléphone, en une commande
+
+Sans compte en ligne : une base Supabase **locale** (Docker), des comptes et des données **fictifs**, et l'application
+ouverte dans le navigateur du téléphone (iPhone ou Android) branché sur le même réseau que le PC.
+
+```bash
+npm install
+```
+```bash
+npm run demo
+```
+
+Prérequis : Node 20 ou plus et **Docker Desktop démarré**. Le script installe la base, crée les comptes, écrit
+`.env.local` avec l'adresse du PC sur le réseau, lance l'application et affiche l'adresse et un **code QR** à scanner avec
+l'appareil photo du téléphone. Comptes (mot de passe affiché dans le terminal) : `patiente@demo.croncare`,
+`medecin@demo.croncare`, `infirmiere@demo.croncare`, `proche@demo.croncare`. `npm run demo -- --keep` relance sans
+effacer les données locales ; supprimer `.env.local` pour revenir au `.env` habituel.
+
+Pour le faire faire par Claude Code sur votre PC : [`docs/ESSAI-TELEPHONE-CLAUDE-LOCAL.md`](docs/ESSAI-TELEPHONE-CLAUDE-LOCAL.md)
+(instructions prêtes à copier).
+
+Dans le navigateur, les rappels, les notifications, la position du SOS et la caméra ne sont pas disponibles (ils
+demandent l'application installée ou HTTPS) ; tout le reste l'est.
+
 ## Démarrage
 
 ```bash
@@ -75,6 +99,11 @@ Le workflow `e2e.yml` rejoue ces tests à chaque PR.
 ### Application Android
 ```bash
 npm run cap:android         # build + sync + ouvre Android Studio
+```
+
+### Application iOS (macOS + Xcode, voir [`docs/IOS.md`](docs/IOS.md))
+```bash
+npm run cap:ios             # build + sync + ouvre Xcode
 ```
 
 ## Structure

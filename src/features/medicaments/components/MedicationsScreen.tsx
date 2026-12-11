@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Tabs } from '@/components/ui/Tabs';
 import { AsyncView } from '@/components/AsyncView';
@@ -35,6 +36,11 @@ export default function MedicationsScreen() {
           <p className="text-3xl font-bold text-sage-dark">{weekAdherence ?? '–'}%</p>
         </section>
       </div>
+
+      <Link to="/patient/treatments" className="card flex min-h-11 flex-col gap-0.5">
+        <span className="font-medium">{t('treatments.link')}</span>
+        <span className="text-sm text-ink/70">{t('treatments.linkHelp')}</span>
+      </Link>
 
       <Tabs
         label={t('meds.tabsLabel')}
@@ -87,6 +93,13 @@ export default function MedicationsScreen() {
                               }),
                             })}
                       </p>
+                      <div className="mt-2 rounded-lg bg-sage/10 px-3 py-2 text-sm">
+                        <p className="text-xs text-ink/70">{t('meds.missedNote.title')}</p>
+                        {/* Note du médecin telle quelle ; sans note : renvoi vers le médecin, aucune consigne par défaut. */}
+                        <p dir="auto" className="whitespace-pre-wrap">
+                          {p.missed_dose_note || t('meds.missedNote.none')}
+                        </p>
+                      </div>
                     </li>
                   ))}
                 </ul>

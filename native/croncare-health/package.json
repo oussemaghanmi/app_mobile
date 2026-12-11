@@ -1,0 +1,17 @@
+{
+  "name": "@croncare/health",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lecture des mesures d'Apple Santé (HealthKit) pour CronCare (#148) : extension Capacitor locale, iOS seulement.",
+  "license": "UNLICENSED",
+  "author": "CronCare",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oussemaghanmi/app_mobile"
+  },
+  "capacitor": {
+    "ios": {
+      "src": "ios"
+    }
+  }
+}

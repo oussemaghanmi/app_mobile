@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>CronCare — accompagner la maladie de Crohn au quotidien</title>
+    <meta
+      name="description"
+      content="CronCare aide les patients atteints de la maladie de Crohn en Tunisie à suivre traitements, symptômes et humeur, en lien avec leur médecin et leur infirmier. En français, arabe et darija."
+    />
+    <meta name="theme-color" content="#7A9E7E" />
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="canonical" href="{{SITE_URL}}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CronCare" />
+    <meta property="og:title" content="CronCare — accompagner la maladie de Crohn au quotidien" />
+    <meta
+      property="og:description"
+      content="Traitements, symptômes, humeur, conseils et lien avec l'équipe soignante. Application Android et version web."
+    />
+    <meta property="og:image" content="{{SITE_URL}}assets/og.png" />
+    <meta property="og:locale" content="fr_TN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:wght@500;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#contenu" data-i18n="skip">Aller au contenu</a>
+
+    <header class="topbar">
+      <div class="wrap topbar__inner">
+        <a class="brand" href="#" aria-label="CronCare">
+          <img src="assets/logo.svg" alt="" width="36" height="36" />
+          <span>CronCare</span>
+        </a>
+        <nav class="nav" id="nav" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
+          <a href="#fonctionnalites" data-i18n="nav.features">Fonctionnalités</a>
+          <a href="#tabac" data-i18n="nav.tobacco">Tabac</a>
+          <a href="#soignants" data-i18n="nav.pros">Soignants</a>
+          <a href="#confidentialite" data-i18n="nav.privacy">Confidentialité</a>
+          <a href="#installer" data-i18n="nav.install">Installer</a>
+          <a href="#faq" data-i18n="nav.faq">Questions</a>
+        </nav>
+        <div class="topbar__actions">
+          <div class="langs" role="group" aria-label="Langue" data-i18n-attr="aria-label:lang.label">
+            <button type="button" class="lang" data-lang="fr" lang="fr" aria-pressed="true">FR</button>
+            <button type="button" class="lang" data-lang="ar" lang="ar" aria-pressed="false">ع</button>
+            <button type="button" class="lang" data-lang="en" lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button
+            type="button"
+            class="menu"
+            aria-expanded="false"
+            aria-controls="nav"
+            aria-label="Ouvrir le menu"
+            data-i18n-attr="aria-label:nav.menu"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <!-- Accueil -->
+      <section class="hero">
+        <div class="wrap hero__grid">
+          <div class="hero__text">
+            <p class="eyebrow" data-i18n="hero.eyebrow">Maladie de Crohn · Tunisie</p>
+            <h1 data-i18n="hero.title">Vivre avec la maladie de Crohn, accompagné au quotidien.</h1>
+            <p class="lead" data-i18n="hero.lead">
+              CronCare aide les patients à suivre leurs traitements, leurs symptômes et leur humeur, et
+              partage ces informations utiles avec leur médecin et leur infirmier. En français, en arabe et en
+              darija.
+            </p>
+            <div class="cta">
+              <a class="btn btn--primary" href="{{APK_URL}}" data-download="android">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" />
+                </svg>
+                <span>
+                  <strong data-i18n="cta.android">Télécharger pour Android</strong>
+                  <small
+                    ><span data-i18n="cta.androidSub">Fichier .apk</span
+                    ><span class="apk-size" data-bytes="{{APK_BYTES}}"></span
+                  ></small>
+                </span>
+              </a>
+              <a class="btn btn--ghost" href="app/" data-webapp>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+                  <path d="M10.5 18.5h3" />
+                </svg>
+                <span>
+                  <strong data-i18n="cta.web">Ouvrir la version web</strong>
+                  <small data-i18n="cta.webSub">iPhone, tablette et ordinateur</small>
+                </span>
+              </a>
+            </div>
+            <p class="demo-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 8v5M12 16h.01" />
+              </svg>
+              <span data-i18n="hero.demo"
+                >Version de démonstration : utilisez uniquement des données fictives.</span
+              >
+            </p>
+          </div>
+          <div class="hero__visual" aria-hidden="true">
+            <div class="blob blob--sage"></div>
+            <div class="blob blob--terra"></div>
+            <figure class="phone phone--back">
+              <img src="assets/screens/patient-conseils.webp" alt="" width="600" height="1299" />
+            </figure>
+            <figure class="phone phone--front">
+              <img
+                src="assets/screens/patient-accueil.webp"
+                data-src-ar="assets/screens/patient-accueil-ar.webp"
+                alt=""
+                width="600"
+                height="1299"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chiffres clés -->
+      <section class="strip" aria-label="En bref" data-i18n-attr="aria-label:strip.label">
+        <div class="wrap strip__grid">
+          <div class="fact">
+            <strong>3</strong>
+            <span data-i18n="strip.spaces">espaces reliés : patient, médecin, infirmier</span>
+          </div>
+          <div class="fact">
+            <strong>4</strong>
+            <span data-i18n="strip.langs">langues, dont l'arabe et la darija</span>
+          </div>
+          <div class="fact">
+            <strong>0</strong>
+            <span data-i18n="strip.ads">publicité : un projet académique gratuit</span>
+          </div>
+          <div class="fact">
+            <strong>1</strong>
+            <span data-i18n="strip.journal">journal privé, lisible par vous seul</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fonctionnalités patient -->
+      <section id="fonctionnalites" class="section">
+        <div class="wrap">
+          <header class="section__head">
+            <p class="eyebrow" data-i18n="features.eyebrow">Pour le patient</p>
+            <h2 data-i18n="features.title">Tout ce qui compte, au même endroit</h2>
+            <p data-i18n="features.lead">
+              Quelques secondes par jour suffisent pour garder une trace fiable, à partager avec l'équipe qui
+              vous suit.
+            </p>
+          </header>
+          <ul class="cards">
+            <li class="card">
+              <span class="icon icon--sage"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7"
+                  /></svg
+              ></span>
+              <h3 data-i18n="f.meds.t">Médicaments et rappels</h3>
+              <p data-i18n="f.meds.d">
+                Les prises du jour, un rappel à l'heure et votre observance du mois, en un coup d'œil.
+              </p>
+            </li>
+            <li class="card">
+              <span class="icon icon--terra"
+                ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4" /></svg
+              ></span>
+              <h3 data-i18n="f.symptoms.t">Symptômes et humeur</h3>
+              <p data-i18n="f.symptoms.d">
+                Douleur, nombre de selles, humeur : un suivi simple qui aide à préparer la prochaine
+                consultation.
+              </p>
+            </li>
+            <li class="card">
+              <span class="icon icon--sage"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="3" width="6" height="11" rx="3" />
+                  <path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg
+              ></span>
+              <h3 data-i18n="f.voice.t">Racontez votre journée</h3>
+              <p data-i18n="f.voice.d">
+                Une phrase suffit : l'application prépare la saisie, vous vérifiez, puis vous enregistrez.
+              </p>
+            </li>
+            <li class="card">
+              <span class="icon icon--terra"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"
+                  /></svg
+              ></span>
+              <h3 data-i18n="f.learn.t">Comprendre sa maladie</h3>
+              <p data-i18n="f.learn.d">
+                La maladie expliquée simplement, des conseils, des recettes et vos traitements expliqués.
+              </p>
+            </li>
+            <li class="card">
+              <span class="icon icon--sage"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.2A8 8 0 1 1 21 12Z" />
+                  <path d="M8.5 11h.01M12 11h.01M15.5 11h.01" /></svg
+              ></span>
+              <h3 data-i18n="f.bot.t">CrohnBot, l'assistant</h3>
+              <p data-i18n="f.bot.d">
+                Des réponses générales à vos questions, qui renvoient toujours vers votre médecin. Il ne lit
+                jamais votre journal privé.
+              </p>
+            </li>
+            <li class="card">
+              <span class="icon icon--terra"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="9" cy="8" r="3.5" />
+                  <path
+                    d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"
+                  /></svg
+              ></span>
+              <h3 data-i18n="f.community.t">Communauté</h3>
+              <p data-i18n="f.community.d">
+                Un espace d'entraide pour échanger avec d'autres patients et se sentir moins seul.
+              </p>
+            </li>
+            <li class="card">
+              <span class="icon icon--sage"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+                  <circle cx="12" cy="9.5" r="2.5" /></svg
+              ></span>
+              <h3 data-i18n="f.zones.t">Zones de sécurité et SOS</h3>
+              <p data-i18n="f.zones.d">
+                Choisissez des lieux ; si vous en sortez, vos proches désignés sont prévenus. Votre position
+                n'est partagée que pendant une alerte.
+              </p>
+            </li>
+            <li class="card">
+              <span class="icon icon--terra"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4.5" width="18" height="16" rx="2.5" />
+                  <path d="M3 9.5h18M8 2.5v4M16 2.5v4" /></svg
+              ></span>
+              <h3 data-i18n="f.calendar.t">Calendrier et rendez-vous</h3>
+              <p data-i18n="f.calendar.d">
+                Vos rendez-vous et ceux fixés par l'équipe soignante, réunis dans un même calendrier.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Tabac -->
+      <section id="tabac" class="section section--tint">
+        <div class="wrap split">
+          <div class="split__text">
+            <p class="eyebrow eyebrow--terra" data-i18n="tobacco.eyebrow">Priorité des médecins</p>
+            <h2 data-i18n="tobacco.title">Arrêter le tabac et la chicha</h2>
+            <p class="lead" data-i18n="tobacco.lead">
+              Chez les personnes atteintes de la maladie de Crohn, le tabac est associé à davantage de
+              poussées et d'opérations. Les gastro-entérologues considèrent son arrêt comme une partie du
+              traitement : CronCare y consacre une fiche pas à pas.
+            </p>
+            <ol class="steps">
+              <li data-i18n="tobacco.s1">
+                Fixer une date, un jour calme, et s'y préparer quelques jours avant.
+              </li>
+              <li data-i18n="tobacco.s2">
+                Repérer les moments à risque : le café du matin, la chicha entre amis, la soirée après
+                l'iftar.
+              </li>
+              <li data-i18n="tobacco.s3">
+                Prévenir son entourage et lui demander de ne pas fumer près de soi.
+              </li>
+              <li data-i18n="tobacco.s4">
+                Parler des substituts nicotiniques avec son médecin ou son pharmacien.
+              </li>
+              <li data-i18n="tobacco.s5">
+                Se faire aider : le médecin, le pharmacien ou une consultation d'aide à l'arrêt.
+              </li>
+              <li data-i18n="tobacco.s6">Une rechute n'est pas un échec : c'est une étape, on recommence.</li>
+            </ol>
+            <p class="disclaimer" data-i18n="tobacco.disclaimer">
+              Ces repères sont généraux et ne remplacent pas l'avis de votre médecin.
+            </p>
+          </div>
+          <figure class="split__visual">
+            <div class="phone">
+              <img
+                src="assets/screens/patient-conseils.webp"
+                alt="Fiche « Arrêter le tabac et la chicha » dans l'application"
+                data-i18n-attr="alt:tobacco.alt"
+                width="600"
+                height="1299"
+                loading="lazy"
+              />
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Soignants -->
+      <section id="soignants" class="section">
+        <div class="wrap">
+          <header class="section__head">
+            <p class="eyebrow" data-i18n="pros.eyebrow">Pour l'équipe soignante</p>
+            <h2 data-i18n="pros.title">Voir d'abord les patients qui ont besoin de vous</h2>
+            <p data-i18n="pros.lead">
+              Le médecin et l'infirmier disposent d'un espace dédié, organisé pour une consultation rapide.
+            </p>
+          </header>
+          <div class="pros">
+            <article class="pro">
+              <span class="icon icon--sage"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 3v6a5 5 0 0 0 10 0V3M5 3h2M13 3h2M10 14v2a5 5 0 0 0 10 0v-2" />
+                  <circle cx="20" cy="11" r="2" /></svg
+              ></span>
+              <h3 data-i18n="pros.doctor.t">Médecin</h3>
+              <ul class="ticks">
+                <li data-i18n="pros.doctor.1">
+                  Tableau de bord trié par urgence : douleur forte, selles fréquentes, observance basse,
+                  patient silencieux.
+                </li>
+                <li data-i18n="pros.doctor.2">
+                  Fiche patient en onglets : synthèse, traitement, suivi, sécurité.
+                </li>
+                <li data-i18n="pros.doctor.3">
+                  Prescriptions et rendez-vous, directement dans l'application du patient.
+                </li>
+              </ul>
+            </article>
+            <article class="pro">
+              <span class="icon icon--terra"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M20.5 8.5c0 5.5-8.5 11-8.5 11s-8.5-5.5-8.5-11a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"
+                  />
+                  <path d="M12 9v5M9.5 11.5h5" /></svg
+              ></span>
+              <h3 data-i18n="pros.nurse.t">Infirmier ou infirmière</h3>
+              <ul class="ticks">
+                <li data-i18n="pros.nurse.1">
+                  Les alertes de sécurité en premier, prises en compte en un geste.
+                </li>
+                <li data-i18n="pros.nurse.2">Observations infirmières partagées avec le médecin.</li>
+                <li data-i18n="pros.nurse.3">Agenda des rendez-vous de la semaine.</li>
+              </ul>
+            </article>
+          </div>
+          <p class="note" data-i18n="pros.note">
+            Chaque soignant ne voit que les patients qui lui sont confiés. Le tri aide à organiser la journée
+            ; il ne remplace pas le jugement clinique.
+          </p>
+          <div class="shots">
+            <figure>
+              <img
+                src="assets/screens/medecin-tableau.webp"
+                alt="Tableau de bord du médecin"
+                data-i18n-attr="alt:shots.doctorDash"
+                width="600"
+                height="1299"
+                loading="lazy"
+              />
+              <figcaption data-i18n="shots.doctorDash">Tableau de bord du médecin</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="assets/screens/medecin-fiche.webp"
+                alt="Fiche patient"
+                data-i18n-attr="alt:shots.record"
+                width="600"
+                height="1299"
+                loading="lazy"
+              />
+              <figcaption data-i18n="shots.record">Fiche patient</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="assets/screens/infirmier-securite.webp"
+                alt="Alertes de sécurité côté infirmier"
+                data-i18n-attr="alt:shots.nurseSafety"
+                width="600"
+                height="1299"
+                loading="lazy"
+              />
+              <figcaption data-i18n="shots.nurseSafety">Alertes de sécurité côté infirmier</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Confidentialité -->
+      <section id="confidentialite" class="section section--dark">
+        <div class="wrap">
+          <header class="section__head">
+            <p class="eyebrow eyebrow--light" data-i18n="privacy.eyebrow">Confidentialité</p>
+            <h2 data-i18n="privacy.title">Vos données de santé restent les vôtres</h2>
+          </header>
+          <ul class="privacy">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4.5" y="10.5" width="15" height="10" rx="2" />
+                <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
+              </svg>
+              <h3 data-i18n="privacy.journal.t">Un journal vraiment privé</h3>
+              <p data-i18n="privacy.journal.d">
+                Votre journal privé n'est lisible que par vous : ni les soignants ni l'assistant n'y ont
+                accès.
+              </p>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.3 7.5 9.5 4.3-1.2 7.5-5 7.5-9.5V6Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              <h3 data-i18n="privacy.rls.t">Protégé dans la base de données</h3>
+              <p data-i18n="privacy.rls.d">
+                Les droits d'accès sont vérifiés par le serveur lui-même : chaque rôle ne voit que ce qui le
+                concerne.
+              </p>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"
+                />
+              </svg>
+              <h3 data-i18n="privacy.export.t">Export et suppression</h3>
+              <p data-i18n="privacy.export.d">
+                Depuis les paramètres, vous pouvez exporter vos données ou supprimer votre compte, après
+                confirmation.
+              </p>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+                <circle cx="12" cy="9.5" r="2.5" />
+              </svg>
+              <h3 data-i18n="privacy.location.t">Position partagée seulement en alerte</h3>
+              <p data-i18n="privacy.location.d">
+                Jamais de suivi en continu : la position n'est envoyée que pendant une alerte, et seulement si
+                vous l'avez accepté.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Langues et captures -->
+      <section id="captures" class="section">
+        <div class="wrap">
+          <header class="section__head">
+            <p class="eyebrow" data-i18n="gallery.eyebrow">Pensée pour la Tunisie</p>
+            <h2 data-i18n="gallery.title">Une interface claire, dans votre langue</h2>
+            <p data-i18n="gallery.lead">
+              Français, arabe, darija tunisienne et anglais, avec une mise en page de droite à gauche pour
+              l'arabe. Grands boutons et textes lisibles, pour les jours de fatigue aussi.
+            </p>
+          </header>
+          <div
+            class="gallery"
+            tabindex="0"
+            role="region"
+            aria-label="Captures d'écran"
+            data-i18n-attr="aria-label:gallery.label"
+          >
+            <figure>
+              <img
+                src="assets/screens/patient-accueil.webp"
+                alt="Accueil du patient"
+                data-i18n-attr="alt:shots.home"
+                width="600"
+                height="1299"
+                loading="lazy"
+              />
+              <figcaption data-i18n="shots.home">Accueil du patient</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="assets/screens/patient-medicaments.webp"
+                alt="Médicaments du jour"
+                data-i18n-attr="alt:shots.meds"
+                width="600"
+                height="1299"
+                loading="lazy"
+              />
+              <figcaption data-i18n="shots.meds">Médicaments du jour</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="assets/screens/patient-journal.webp"
+                alt="Journal des symptômes"
+                data-i18n-attr="alt:shots.journal"
+                width="600"
+                height="1299"
+                loading="lazy"
+              />
+              <figcaption data-i18n="shots.journal">Journal des symptômes</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="assets/screens/patient-zones.webp"
+                alt="Zones de sécurité"
+                data-i18n-attr="alt:shots.zones"
+                width="600"
+                height="1299"
+                loading="lazy"
+              />
+              <figcaption data-i18n="shots.zones">Zones de sécurité</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="assets/screens/patient-accueil-ar.webp"
+                alt="Accueil en arabe"
+                data-i18n-attr="alt:shots.arabic"
+                width="600"
+                height="1299"
+                loading="lazy"
+              />
+              <figcaption data-i18n="shots.arabic">Accueil en arabe</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="assets/screens/infirmier-tableau.webp"
+                alt="Tableau de bord infirmier"
+                data-i18n-attr="alt:shots.nurseDash"
+                width="600"
+                height="1299"
+                loading="lazy"
+              />
+              <figcaption data-i18n="shots.nurseDash">Tableau de bord infirmier</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Installation -->
+      <section id="installer" class="section section--tint">
+        <div class="wrap">
+          <header class="section__head">
+            <p class="eyebrow" data-i18n="install.eyebrow">Installation</p>
+            <h2 data-i18n="install.title">Installer CronCare en deux minutes</h2>
+          </header>
+          <div class="install">
+            <article class="install__card" data-platform="android">
+              <div class="install__head">
+                <span class="icon icon--sage"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M5 10.5a7 7 0 0 1 14 0V18a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 18ZM7.5 4.5 9 7M16.5 4.5 15 7"
+                    />
+                    <path d="M9.5 11h.01M14.5 11h.01" /></svg
+                ></span>
+                <h3>Android</h3>
+              </div>
+              <ol class="steps steps--small">
+                <li data-i18n="install.a1">Touchez « Télécharger pour Android ».</li>
+                <li data-i18n="install.a2">Ouvrez le fichier CronCare (.apk) depuis vos téléchargements.</li>
+                <li data-i18n="install.a3">
+                  Si Android le demande, autorisez l'installation depuis votre navigateur.
+                </li>
+                <li data-i18n="install.a4">
+                  Ouvrez CronCare et connectez-vous avec un compte de démonstration.
+                </li>
+              </ol>
+              <div class="install__foot">
+                <a class="btn btn--primary btn--small" href="{{APK_URL}}" data-download="android">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" />
+                  </svg>
+                  <span data-i18n="cta.androidShort">Télécharger l'APK</span>
+                </a>
+                <figure class="qr" data-qr="apk">
+                  <img
+                    src="assets/qr-apk.svg"
+                    alt="QR code du fichier APK"
+                    data-i18n-attr="alt:install.qrApk"
+                    width="112"
+                    height="112"
+                  />
+                  <figcaption data-i18n="install.qrHint">Scannez avec le téléphone</figcaption>
+                </figure>
+              </div>
+              <p class="note note--small" data-i18n="install.aNote">
+                Android peut afficher un avertissement parce que l'application n'est pas publiée sur Google
+                Play : c'est normal pour une version de démonstration.
+              </p>
+            </article>
+            <article class="install__card" data-platform="ios">
+              <div class="install__head">
+                <span class="icon icon--terra"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M15.5 3.5c-1.2.1-2.6.9-3.2 2-.6 1-.5 2.2-.5 2.2 1.3.1 2.6-.7 3.2-1.8.6-1 .5-2.4.5-2.4ZM12 8.3c-.9 0-2-.8-3.3-.8C6.6 7.5 4.5 9.2 4.5 12.6c0 3.9 2.8 8 4.6 8 1 0 1.6-.7 2.9-.7s1.8.7 2.9.7c1.4 0 2.8-2.4 3.6-4.5-1.8-.8-2.8-2.4-2.8-4.2 0-1.7.9-3 2.3-3.8-.8-1.2-2.1-1.8-3.4-1.8-1.3 0-2 .8-2.6.8Z"
+                    /></svg
+                ></span>
+                <h3 data-i18n="install.iosTitle">iPhone et iPad</h3>
+              </div>
+              <ol class="steps steps--small">
+                <li data-i18n="install.i1">Ouvrez la version web dans Safari.</li>
+                <li data-i18n="install.i2">Touchez le bouton Partager.</li>
+                <li data-i18n="install.i3">Choisissez « Sur l'écran d'accueil ».</li>
+                <li data-i18n="install.i4">
+                  Ouvrez CronCare depuis la nouvelle icône, comme une application.
+                </li>
+              </ol>
+              <div class="install__foot">
+                <a class="btn btn--ghost btn--small" href="app/" data-webapp>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+                    <path d="M10.5 18.5h3" />
+                  </svg>
+                  <span data-i18n="cta.webShort">Ouvrir la version web</span>
+                </a>
+                <figure class="qr" data-qr="web">
+                  <img
+                    src="assets/qr-web.svg"
+                    alt="QR code de la version web"
+                    data-i18n-attr="alt:install.qrWeb"
+                    width="112"
+                    height="112"
+                  />
+                  <figcaption data-i18n="install.qrHint">Scannez avec le téléphone</figcaption>
+                </figure>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Questions -->
+      <section id="faq" class="section">
+        <div class="wrap wrap--narrow">
+          <header class="section__head">
+            <p class="eyebrow" data-i18n="faq.eyebrow">Questions fréquentes</p>
+            <h2 data-i18n="faq.title">Vous vous demandez peut-être…</h2>
+          </header>
+          <div class="faq">
+            <details>
+              <summary data-i18n="faq.q1">CronCare remplace-t-il mon médecin ?</summary>
+              <p data-i18n="faq.a1">
+                Non. CronCare aide à suivre la maladie au quotidien et à préparer les consultations. Les
+                décisions de traitement restent celles de votre médecin.
+              </p>
+            </details>
+            <details>
+              <summary data-i18n="faq.q2">Est-ce gratuit ?</summary>
+              <p data-i18n="faq.a2">Oui. CronCare est un projet académique, gratuit et sans publicité.</p>
+            </details>
+            <details>
+              <summary data-i18n="faq.q3">
+                Pourquoi l'application n'est-elle pas sur Google Play ou l'App Store ?
+              </summary>
+              <p data-i18n="faq.a3">
+                C'est une version de démonstration issue d'un projet de fin d'études. Elle est distribuée
+                directement : fichier APK pour Android, version web pour iPhone.
+              </p>
+            </details>
+            <details>
+              <summary data-i18n="faq.q4">Puis-je y mettre mes vraies données de santé ?</summary>
+              <p data-i18n="faq.a4">
+                Pas pendant la démonstration : utilisez uniquement des données fictives.
+              </p>
+            </details>
+            <details>
+              <summary data-i18n="faq.q5">Qui peut voir mes informations ?</summary>
+              <p data-i18n="faq.a5">
+                Seuls le médecin et l'infirmier qui vous sont affectés voient vos informations de suivi. Votre
+                journal privé n'est visible que par vous.
+              </p>
+            </details>
+            <details>
+              <summary data-i18n="faq.q6">Comment obtenir un compte ?</summary>
+              <p data-i18n="faq.a6">
+                Pour la démonstration, des comptes de test sont fournis par l'équipe du projet.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- À propos -->
+      <section id="projet" class="section section--tint">
+        <div class="wrap wrap--narrow about">
+          <img src="assets/logo.svg" alt="" width="64" height="64" />
+          <h2 data-i18n="about.title">Un projet de fin d'études en soins infirmiers</h2>
+          <p data-i18n="about.text">
+            CronCare est né d'un projet de fin d'études en soins infirmiers en Tunisie : partir des besoins
+            réels des patients atteints de la maladie de Crohn et de leurs soignants, pour construire un outil
+            simple, sûr et accessible à tous.
+          </p>
+          <a class="link" href="https://github.com/oussemaghanmi/app_mobile" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"
+              />
+            </svg>
+            <span data-i18n="about.code">Code source sur GitHub</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <div class="brand brand--footer">
+          <img src="assets/logo.svg" alt="" width="28" height="28" />
+          <span>CronCare</span>
+        </div>
+        <p class="footer__warn" data-i18n="footer.warn">
+          CronCare ne remplace pas un avis médical. En cas d'urgence, appelez le SAMU au 190.
+        </p>
+        <p class="footer__meta">
+          <span data-i18n="footer.meta">Projet académique · version de démonstration</span> ·
+          <span class="version">{{APK_VERSION}}</span>
+        </p>
+      </div>
+    </footer>
+
+    <script src="i18n.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

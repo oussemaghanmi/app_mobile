@@ -1,0 +1,17 @@
+{
+  "name": "@croncare/zones",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Surveillance des zones de sécurité sur iOS pour CronCare (#147) : extension Capacitor locale, iOS seulement (Android : android/app/.../zones).",
+  "license": "UNLICENSED",
+  "author": "CronCare",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oussemaghanmi/app_mobile"
+  },
+  "capacitor": {
+    "ios": {
+      "src": "ios"
+    }
+  }
+}

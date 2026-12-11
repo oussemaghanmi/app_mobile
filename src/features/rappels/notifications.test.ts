@@ -13,10 +13,24 @@ describe('rappels', () => {
   });
 
   it('se dégrade proprement sur le web', async () => {
-    const { replaceReminders, checkPermission, cancelAllReminders } = await import('./notifications');
+    const { replacePlannedNotifications, checkPermission, cancelAllReminders } =
+      await import('./notifications');
     expect(await checkPermission()).toBe('unsupported');
+    const text = () => ({ title: 't', body: 'b' });
     expect(
-      await replaceReminders([{ intakeId: 'x', at: new Date(Date.now() + 1e6), title: 't', body: 'b' }]),
+      await replacePlannedNotifications(
+        [
+          {
+            id: 1,
+            kind: 'reminder',
+            intakeId: 'x',
+            at: new Date(Date.now() + 1e6),
+            medication: 'm',
+            dosage: 'd',
+          },
+        ],
+        { reminder: text, followUp: text, evening: text, taken: 'p', later: 'l' },
+      ),
     ).toBe(-1);
     await expect(cancelAllReminders()).resolves.toBeUndefined();
   });

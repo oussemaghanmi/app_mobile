@@ -22,7 +22,49 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- Lien « Mot de passe oublié » reçu par e-mail : rouvre l'application (#88, ADR-0009). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="tn.croncare.app" android:host="reset-password" />
+            </intent-filter>
+
         </activity>
+
+        <!-- Partage de position pendant une alerte SOS, écran verrouillé (#139) : démarré seulement par un geste de la
+             personne, application visible ; arrêté avec l'alerte. -->
+        <service
+            android:name=".sos.SosLocationService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+
+        <!-- Health Connect (#124) : écran que le système ouvre pour expliquer l'usage des données de santé (exigé à
+             partir d'Android 14 pour demander une autorisation de lecture). Il ouvre l'application. -->
+        <activity-alias
+            android:name="ViewPermissionUsageActivity"
+            android:exported="true"
+            android:targetActivity=".MainActivity"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Surveillance des zones (#119, ADR-0021) : transitions signalées par le système, application fermée ;
+             réenregistrement des zones après un redémarrage ou une mise à jour. -->
+        <receiver
+            android:name=".zones.GeofenceReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".zones.BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -41,4 +83,25 @@
     <!-- Rappels médicamenteux à l'heure exacte (Android 12+) ; sans cette autorisation, Android
          peut décaler légèrement la notification. POST_NOTIFICATIONS est déclarée par le plugin. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- SOS et partage de position à la demande (#139) : position PENDANT l'utilisation. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Service d'avant-plan de type position pendant une alerte SOS (#139) ; ne donne PAS la position en arrière-plan. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <!-- Zones de sécurité (#119) : « Toujours autoriser », exigé par les zones du système, demandé seulement après
+         l'écran d'information et le consentement. AVANT toute publication sur Google Play : déclaration de la
+         position en arrière-plan, vidéo et approbation (#140), sinon les mises à jour sont bloquées. -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Health Connect (#124) : LECTURE seulement, demandée type par type après l'écran d'information. Avant toute
+         publication : déclaration des types de données lus dans la Play Console (#140). -->
+    <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.READ_BLOOD_PRESSURE" />
+    <uses-permission android:name="android.permission.health.READ_BLOOD_GLUCOSE" />
+    <uses-permission android:name="android.permission.health.READ_OXYGEN_SATURATION" />
+    <uses-permission android:name="android.permission.health.READ_BODY_TEMPERATURE" />
+    <uses-permission android:name="android.permission.health.READ_WEIGHT" />
+    <!-- Lecture du code QR d'un appareil par la caméra de la vue web (#137) ; aucune image n'est conservée. -->
+    <uses-permission android:name="android.permission.CAMERA" />
 </manifest>

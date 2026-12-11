@@ -1,6 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { useAuth } from '@/features/auth/AuthProvider';
+import { AlertPushSection } from '@/features/alertes/components/AlertPushSection';
+import { CheckinSettingsSection } from '@/features/verification/components/CheckinSettingsSection';
+import { HabitChangeToggle } from '@/features/suivi/components/HabitChangeToggle';
+import { ExplainToggle } from '@/features/traitement/components/ExplainToggle';
+import { VoiceToggle } from '@/features/voix/components/VoiceToggle';
+import { ReliabilitySection } from '@/features/fiabilite/components/ReliabilitySection';
+import { FollowUpSetting } from '@/features/rappels/components/FollowUpSetting';
+import { ZoneMonitoringSection } from '@/features/surveillance/components/ZoneMonitoringSection';
 import * as api from '../api';
 import {
   checkPermission,
@@ -14,7 +23,7 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 
 /** Paramètres — cahier des charges §2 */
 export default function Settings() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { profile, refreshProfile, signOut } = useAuth();
   const [firstName, setFirstName] = useState(profile?.first_name ?? '');
   const [lastName, setLastName] = useState(profile?.last_name ?? '');
@@ -22,6 +31,7 @@ export default function Settings() {
   const [exportFailed, setExportFailed] = useState(false);
   const [permission, setPermission] = useState<ReminderPermission>('prompt');
   const [confirmAction, setConfirmAction] = useState<'journal' | 'account' | null>(null);
+  const [actionError, setActionError] = useState<'history' | 'generic' | null>(null);
   useEffect(() => {
     checkPermission().then(setPermission, () => setPermission('unsupported'));
   }, []);
@@ -81,11 +91,18 @@ export default function Settings() {
   };
 
   const handleConfirmAction = async () => {
-    if (confirmAction === 'journal') {
-      await api.deleteJournals(profile.id);
-      setMsg(t('settings.journalDeleted'));
-    } else if (confirmAction === 'account') {
-      if (await api.deleteMyAccount()) await signOut();
+    setActionError(null);
+    try {
+      if (confirmAction === 'journal') {
+        await api.deleteJournals(profile.id);
+        setMsg(t('settings.journalDeleted'));
+      } else if (confirmAction === 'account') {
+        const result = await api.deleteMyAccount();
+        if (result === 'deleted') await signOut();
+        else setActionError(result === 'caregiver_has_history' ? 'history' : 'generic');
+      }
+    } catch {
+      setActionError('generic');
     }
     setConfirmAction(null);
   };
@@ -121,8 +138,8 @@ export default function Settings() {
             <button
               key={l.code}
               onClick={() => changeLanguage(l.code)}
-              aria-pressed={profile.language === l.code}
-              className={`min-h-11 rounded-xl border px-3 py-2 ${profile.language === l.code ? 'border-sage bg-sage/10 font-bold' : 'border-black/10'}`}
+              aria-pressed={i18n.language === l.code}
+              className={`min-h-11 rounded-xl border px-3 py-2 ${i18n.language === l.code ? 'border-sage bg-sage/10 font-bold' : 'border-black/10'}`}
             >
               {l.label}
             </button>
@@ -150,7 +167,31 @@ export default function Settings() {
           </label>
         ))}
         {isPatient && reminderNote && <p className="text-sm text-ink/70">{t(reminderNote)}</p>}
+        {isPatient && profile.notif_meds && permission !== 'unsupported' && <FollowUpSetting />}
       </section>
+
+      <AlertPushSection />
+      {isPatient && (
+        <Link to="/patient/circle" className="card flex min-h-11 items-center justify-between font-medium">
+          {t('settings.circleLink')}
+        </Link>
+      )}
+      {isPatient && (
+        <Link to="/patient/zones" className="card flex min-h-11 items-center justify-between font-medium">
+          {t('settings.zonesLink')}
+        </Link>
+      )}
+      {isPatient && <CheckinSettingsSection patientId={profile.id} />}
+      {isPatient && <HabitChangeToggle patientId={profile.id} />}
+      {isPatient && <ExplainToggle patientId={profile.id} />}
+      {isPatient && <VoiceToggle patientId={profile.id} />}
+      {isPatient && <ZoneMonitoringSection patientId={profile.id} />}
+      {isPatient && (
+        <Link to="/patient/devices" className="card flex min-h-11 items-center justify-between font-medium">
+          {t('settings.devicesLink')}
+        </Link>
+      )}
+      {isPatient && <ReliabilitySection />}
 
       {isPatient && (
         <section className="card flex flex-col gap-2">
@@ -169,6 +210,11 @@ export default function Settings() {
           <button className="btn-danger" onClick={deleteAccount}>
             {t('settings.deleteAccount')}
           </button>
+          {actionError && (
+            <p role="alert" className="text-sm text-terracotta-dark">
+              {actionError === 'history' ? t('settings.deleteAccountHasHistory') : t('common.error')}
+            </p>
+          )}
         </section>
       )}
 

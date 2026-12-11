@@ -4,6 +4,9 @@ on:
   push:
     branches: [develop, main]
     tags: ['v*']
+  # Une PR qui touche le code natif Android doit prouver qu'il compile avant la fusion (#139).
+  pull_request:
+    paths: ['android/**', '.github/workflows/android.yml']
   workflow_dispatch:
 
 concurrency:
@@ -46,6 +49,33 @@ jobs:
           name: croncare-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+  # Sur develop : APK de démonstration à une adresse fixe, téléchargeable directement depuis un téléphone (ADR-0027) :
+  # https://github.com/<dépôt>/releases/download/apk-develop/croncare-develop-debug.apk
+  apk-develop:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    needs: apk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: croncare-debug-apk
+      - name: Pré-version « apk-develop » mise à jour
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+        run: |
+          mv app-debug.apk croncare-develop-debug.apk
+          if gh release view apk-develop --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload apk-develop croncare-develop-debug.apk --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit apk-develop --notes "APK de démonstration construit depuis develop ($SHA). Données de démonstration uniquement." --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create apk-develop croncare-develop-debug.apk --repo "$GITHUB_REPOSITORY" --prerelease \
+              --target "$SHA" --title "APK de démonstration (develop)" \
+              --notes "APK de démonstration construit depuis develop ($SHA). Données de démonstration uniquement."
+          fi
 
   # Sur un tag v0.x.0 : crée la GitHub Release et y joint l'APK (voir docs/MISE-EN-PRODUCTION.md).
   release:

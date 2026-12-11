@@ -13,14 +13,16 @@ flowchart LR
   Develop -- "push" --> APK["android.yml<br/>APK debug → artefact croncare-debug-apk"]
   Develop -- "PR Release v0.X.0" --> Main["main"]
   Main -- "push" --> APK2["android.yml"]
-  Main -- "push (environment: production)" --> Deploy["deploy-supabase.yml<br/>link · db push · functions deploy crohnbot"]
+  Main -- "push (environment: production)" --> Deploy["deploy-supabase.yml<br/>link · db push · functions deploy (crohnbot, send-alert, process-checkins, zone-event, extract-day, explain-treatment)"]
   Main -- "tag v0.X.0" --> Release["GitHub Release + APK"]
 ```
 
 | Workflow | Déclencheur | Jobs | Bloquant pour la PR |
 |---|---|---|---|
 | `ci.yml` | `pull_request`, push sur `develop` / `main` | `quality`, `database`, `edge-functions`, `secrets-scan` | **Oui** (avec la protection de branche) |
-| `android.yml` | push sur `develop` / `main`, tag `v*`, manuel | `apk` → artefact `croncare-debug-apk` ; sur tag, `release` joint l'APK à la GitHub Release | Non |
+| `android.yml` | push sur `develop` / `main`, PR qui touchent `android/`, tag `v*`, manuel | `apk` → artefact `croncare-debug-apk` ; sur `develop`, `apk-develop` met l'APK à une adresse fixe ; sur tag, `release` joint l'APK à la GitHub Release | Non |
+| `pages.yml` | push sur `develop`, manuel | `build` puis `deploy` : version web sur GitHub Pages (ADR-0027) | Non |
+| `ios.yml` | push sur `develop` / `main`, PR touchant `ios/`, `src/`, `package.json`, manuel | `simulateur` (macOS) : compilation iOS sans signature + captures fr/ar → artefact `captures-ios` | Non (à rendre obligatoire une fois stable) |
 | `deploy-supabase.yml` | push sur `main`, manuel | `deploy` (environment `production`) | Non |
 | `dependabot.yml` | hebdomadaire | PR npm + GitHub Actions vers `develop` | — |
 
@@ -45,7 +47,24 @@ Secrets **Supabase**, pas GitHub, pour CrohnBot :
 ```bash
 npx supabase secrets set ANTHROPIC_API_KEY=sk-ant-... --project-ref <ref>
 npx supabase secrets set CROHNBOT_MODEL=claude-haiku-5-5 --project-ref <ref>   # optionnel
+npx supabase secrets set DAY_EXTRACTION_MODEL=claude-haiku-5-5 --project-ref <ref>   # optionnel : « Dites votre journée » (#196)
+npx supabase secrets set EXPLAIN_TREATMENT_MODEL=claude-haiku-5-5 --project-ref <ref>   # optionnel : « Mon traitement expliqué » (#200)
 ```
+
+Secret **Supabase** pour les alertes push (`send-alert`, #116), une fois le projet Firebase créé (#110) : le fichier JSON
+du compte de service Firebase (*Paramètres du projet → Comptes de service → Générer une nouvelle clé privée*), passé
+**depuis un fichier**, jamais collé dans un chat ni commité :
+```bash
+npx supabase secrets set FCM_SERVICE_ACCOUNT="$(cat chemin/vers/compte-de-service.json)" --project-ref <ref>
+```
+Sans lui, `send-alert` répond `503 not_configured` et ne consomme pas la diffusion de l'événement.
+`SUPABASE_SERVICE_ROLE_KEY` est fournie automatiquement aux Edge Functions par Supabase.
+
+**Tâche planifiée « Allez-vous bien ? »** (#120, ADR-0016) : l'escalade sans réponse est faite par le serveur, même si
+le téléphone s'est éteint. Une fois `process-checkins` déployée, créer **une fois** une tâche qui l'appelle chaque
+minute : **Supabase → Integrations → Cron → Create job** (intitulés de l'interface à vérifier au moment de le faire), type *Supabase Edge Function*, fonction `process-checkins`,
+méthode `POST`, planification `* * * * *`, en-tête `Authorization: Bearer <service_role>` (la clé reste dans Supabase,
+jamais dans Git). Sans cette tâche, les vérifications sans réponse ne déclenchent aucune alerte.
 
 ## Protection des branches
 
@@ -78,7 +97,16 @@ done
 gh repo edit oussemaghanmi/app_mobile --default-branch develop
 ```
 
+Le script `scripts/mise-en-ligne.sh` fait la même chose (`bash scripts/mise-en-ligne.sh protection`), ainsi que la
+création des secrets ci-dessus en saisie masquée (`bash scripts/mise-en-ligne.sh secrets`).
+
 ## Installer l'APK
+
+**Le plus simple, depuis le téléphone Android** : ouvrir
+`https://github.com/oussemaghanmi/app_mobile/releases/download/apk-develop/croncare-develop-debug.apk`. C'est le dernier
+APK construit depuis `develop` (pré-version `apk-develop`, ADR-0027), téléchargeable sans compte GitHub.
+
+Sinon :
 
 1. GitHub → onglet **Actions** → workflow **Android (APK debug)** → dernière exécution verte.
 2. En bas, section **Artifacts** → télécharger `croncare-debug-apk` (un zip contenant `app-debug.apk`).
@@ -86,9 +114,29 @@ gh repo edit oussemaghanmi/app_mobile --default-branch develop
 3. Copier `app-debug.apk` sur le téléphone Android, l'ouvrir et autoriser l'installation depuis cette
    source (*Paramètres → Sécurité → Sources inconnues*).
 
+## Site vitrine et version web (Render, GitHub Pages)
+
+`npm run build:site` construit `dist-site/` : le site vitrine (FR/AR/EN, bouton APK, QR codes) à la racine et la
+version web de l'application sous `app/` (ADR-0029). Données de démonstration uniquement.
+
+**Render (adresse principale, branche `main`)** — une seule fois :
+1. Créer un compte sur render.com (connexion avec GitHub) → **New → Blueprint** → choisir le dépôt `app_mobile`.
+2. Render lit `render.yaml` et demande deux valeurs : `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` (les mêmes que
+   dans `.env`, clé publique « anon » seulement). Les saisir dans Render, puis **Apply**.
+3. Le site est publié à `https://<nom>.onrender.com/` et republié à chaque push sur `main`.
+4. Supabase → Authentication → URL Configuration → Redirect URLs : ajouter `https://<nom>.onrender.com/app/reset-password`.
+
+**GitHub Pages (secours, branche `develop`)** : `pages.yml` publie le même contenu à
+`https://oussemaghanmi.github.io/app_mobile/` (application sous `…/app_mobile/app/`). Une fois par dépôt :
+**Settings → Pages → Source : GitHub Actions** ; Redirect URL : `https://oussemaghanmi.github.io/app_mobile/app/reset-password`.
+
+Sur iPhone : ouvrir la version web dans **Safari** → bouton Partager → **« Sur l'écran d'accueil »**. La version web ne
+surveille pas les zones, n'envoie pas de rappels application fermée et ne reçoit pas de notifications push : il faut
+l'application native pour cela.
+
 ## Lancer la CI en local
 
 ```bash
-npm run lint && npm run typecheck && npm run check:i18n && npm test && npm run build
+npm run lint && npm run typecheck && npm run check:i18n && npm run check:site && npm test && npm run build
 npm run db:start && npm run db:reset && npm run db:test
 ```

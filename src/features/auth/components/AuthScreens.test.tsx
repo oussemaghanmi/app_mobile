@@ -252,7 +252,8 @@ describe('Auth screens', () => {
     });
 
     it('affiche une erreur traduite si le lien URL contient error_code=otp_expired', () => {
-      window.location.hash = '#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired';
+      window.location.hash =
+        '#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired';
       vi.mocked(api.authErrorKey).mockReturnValueOnce('auth.errors.linkExpired');
 
       render(

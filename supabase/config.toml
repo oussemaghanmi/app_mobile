@@ -166,6 +166,8 @@ additional_redirect_urls = [
   "http://localhost:5173/**",
   "http://127.0.0.1:3000/**",
   "http://localhost:3000/**",
+  # Lien « Mot de passe oublié » qui rouvre l'application Android (#88, ADR-0009).
+  "tn.croncare.app://reset-password",
 ]
 # How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
 jwt_expiry = 3600
@@ -423,4 +425,31 @@ enabled = true
 [functions.crohnbot]
 enabled = true
 # Le JWT est vérifié par la passerelle puis par la fonction (auth.getUser).
+verify_jwt = true
+
+[functions.send-alert]
+enabled = true
+# Alerte de sécurité (#116) : JWT vérifié par la passerelle puis par la fonction ; service_role utilisée ensuite.
+verify_jwt = true
+
+[functions.process-checkins]
+enabled = true
+# Escalade « Allez-vous bien ? » (#120) : appelée par la tâche planifiée avec la clé service_role (vérifiée aussi
+# par la fonction, en temps constant).
+verify_jwt = true
+
+[functions.zone-event]
+enabled = true
+# Sortie ou retour de zone signalés par le téléphone, souvent application fermée (#119, ADR-0021) : la passerelle exige
+# un JWT (la clé anon suffit) ; l'autorisation réelle est la clé de surveillance, vérifiée par zone_transition.
+verify_jwt = true
+
+[functions.extract-day]
+enabled = true
+# « Dites votre journée » (#196) : JWT vérifié par la passerelle puis par la fonction (auth.getUser).
+verify_jwt = true
+
+[functions.explain-treatment]
+enabled = true
+# « Mon traitement expliqué » (#200) : JWT vérifié par la passerelle puis par la fonction (auth.getUser).
 verify_jwt = true

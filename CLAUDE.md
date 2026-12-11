@@ -12,7 +12,7 @@ conçue directement dans le code, en gardant son thème et sa navigation.
 
 ## Stack (déjà en place — ne pas changer sans demander)
 - React 18 + TypeScript + Vite 5 + Tailwind CSS v4 (`@tailwindcss/vite`)
-- Capacitor 7 (cible principale : Android)
+- Capacitor 7 (cibles : **Android et iOS** ; le projet iOS est ajouté par la tâche #145 : toute tâche qui touche du code natif traite les deux plateformes)
 - Supabase : Auth, PostgreSQL, Row Level Security, Edge Functions
 - i18next : `fr` (défaut), `en`, `ar`, `tn` (darija tunisienne) — `ar` et `tn` sont en RTL
 - Thème : sauge `#7A9E7E`, terracotta `#C8775A`, crème `#FAF6EF`, polices Lora (titres) + DM Sans
@@ -30,6 +30,7 @@ supabase/migrations/  0001_init_rbac.sql (schéma + RLS) ; nouvelles migrations 
 supabase/tests/       tests pgTAP des policies RLS (`supabase test db`)
 supabase/functions/   Edge Functions (CrohnBot)
 docs/                 ARCHITECTURE.md, adr/, PIPELINE.md, QUESTIONS.md
+site/                 site vitrine statique (FR/AR/EN, ADR-0029) ; render.yaml = hébergement Render
 ```
 Conventions détaillées : `docs/ARCHITECTURE.md` §5.
 
@@ -73,7 +74,9 @@ Conventions détaillées : `docs/ARCHITECTURE.md` §5.
 
 ## Pipeline CI/CD (`.github/workflows/`)
 - `ci.yml` : sur chaque PR → lint, typecheck, check i18n, tests, build, tests RLS (Supabase local).
-- `android.yml` : sur `develop`/`main` → APK debug en artefact téléchargeable.
+- `android.yml` : sur `develop`/`main` et les PR qui touchent `android/` → APK debug en artefact téléchargeable.
+- `ios.yml` : sur `develop`/`main` et les PR qui touchent `ios/`, `src/` ou `package.json` → compilation pour le
+  simulateur iOS, sans signature, et captures fr/ar (artefact `captures-ios`).
 - `deploy-supabase.yml` : sur `main` → migrations + Edge Functions vers le projet Supabase.
 - Secrets GitHub attendus : `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF`, `SUPABASE_DB_PASSWORD`,
   `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`.
@@ -90,9 +93,12 @@ npm run typecheck
 npm run check:i18n   # mêmes clés dans fr/en/ar/tn
 npm test             # Vitest
 npm run build        # typecheck + build (doit passer avant tout commit)
+npm run build:site   # site vitrine + version web sous app/ → dist-site/ (Render, Pages)
+npm run check:site   # traductions ar/en du site vitrine
 npm run db:start     # Supabase local (Docker)
 npm run db:reset     # rejoue migrations + seed.sql
 npm run db:test      # tests pgTAP RLS
 npm run db:types     # régénère src/lib/database.types.ts après une migration
-npm run cap:android
+npm run cap:android  # build + sync + Android Studio
+npm run cap:ios      # build + sync + Xcode (macOS ; voir docs/IOS.md)
 ```

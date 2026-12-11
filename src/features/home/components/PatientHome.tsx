@@ -5,6 +5,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { usePatientContext } from '@/components/PatientLayout';
 import { usePatientHome } from '../hooks';
 import { Icon, type IconName } from '@/components/ui/Icon';
+import { formatTime, intlLocale } from '@/lib/format';
 
 const MOODS = ['😣', '🙁', '😐', '🙂', '😄'];
 const QUICK: { to: string; key: string; icon: IconName; warm?: boolean }[] = [
@@ -14,7 +15,9 @@ const QUICK: { to: string; key: string; icon: IconName; warm?: boolean }[] = [
   { to: 'community', key: 'sections.community', icon: 'community', warm: true },
   { to: 'journal', key: 'sections.journal', icon: 'journal' },
   { to: 'calendar', key: 'sections.calendar', icon: 'calendar', warm: true },
+  { to: 'tracking', key: 'sections.tracking', icon: 'chart' },
   { to: 'assistant', key: 'sections.bot', icon: 'bot' },
+  { to: 'sos', key: 'sections.sos', icon: 'alert', warm: true },
 ];
 /** Écran d'accueil — cahier des charges §1 */
 export default function PatientHome() {
@@ -42,9 +45,8 @@ export default function PatientHome() {
       setMarking(false);
     }
   };
-  const locale = i18n.language === 'tn' ? 'ar-TN' : i18n.language;
-  const fmtTime = (iso: string) =>
-    new Date(iso).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+  const locale = intlLocale(i18n.language);
+  const fmtTime = (iso: string) => formatTime(iso, locale);
 
   return (
     <div className="flex flex-col gap-4 p-4">
@@ -95,7 +97,7 @@ export default function PatientHome() {
             <p className="text-lg font-medium">
               {next.prescriptions?.medication} {next.prescriptions?.dosage} — {fmtTime(next.scheduled_at)}
               {isLate && (
-                <span className="ms-2 rounded-full bg-terracotta/10 px-2 py-0.5 text-xs text-terracotta-dark">
+                <span className="ms-2 inline-block whitespace-nowrap rounded-full bg-terracotta/10 px-2 py-0.5 text-xs text-terracotta-dark">
                   {t('home.late')}
                 </span>
               )}

@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import userEvent from '@testing-library/user-event';
 import Settings from './Settings';
 import * as api from '../api';
@@ -54,7 +55,7 @@ afterEach(() => click.mockRestore());
 describe('Export des données (Paramètres)', () => {
   it('télécharge le JSON renvoyé par export_my_data', async () => {
     vi.mocked(api.exportMyData).mockResolvedValueOnce({ profiles: [{ id: 'p1' }], mood_logs: [] });
-    render(<Settings />);
+    render(<Settings />, { wrapper: MemoryRouter });
     await userEvent.click(screen.getByRole('button', { name: 'Exporter mes données' }));
 
     expect(api.exportMyData).toHaveBeenCalledTimes(1);
@@ -66,7 +67,7 @@ describe('Export des données (Paramètres)', () => {
 
   it('affiche une alerte et ne télécharge rien si l’export échoue', async () => {
     vi.mocked(api.exportMyData).mockRejectedValueOnce(new Error('boom'));
-    render(<Settings />);
+    render(<Settings />, { wrapper: MemoryRouter });
     await userEvent.click(screen.getByRole('button', { name: 'Exporter mes données' }));
 
     const alert = await screen.findByRole('alert');
@@ -77,7 +78,7 @@ describe('Export des données (Paramètres)', () => {
 
   it('n’affiche pas le bouton d’export à un médecin', () => {
     role = 'doctor';
-    render(<Settings />);
+    render(<Settings />, { wrapper: MemoryRouter });
     expect(screen.queryByRole('button', { name: 'Exporter mes données' })).not.toBeInTheDocument();
   });
 });

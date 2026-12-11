@@ -2,15 +2,20 @@ import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/ui/Icon';
 import { todayInTunis } from '@/lib/dates';
+import { proposeMedication } from '../api';
 import type { PrescriptionInput } from '../types';
+import { MedicationCombobox } from './MedicationCombobox';
 
 const today = () => todayInTunis();
+/** Longueur maximale de la note (contrainte de la base, migration 0027). */
+const MISSED_NOTE_MAX = 500;
 const emptyPrescription = (): PrescriptionInput => ({
   medication: '',
   dosage: '',
   times_of_day: ['08:00'],
   start_date: today(),
   end_date: '',
+  missed_dose_note: '',
 });
 
 interface Props {
@@ -37,7 +42,19 @@ export function PrescriptionForm({ initial, onSubmit, onCancel }: Props) {
     if (value.end_date && value.end_date < value.start_date) return setStatus('dates');
     setStatus('busy');
     try {
-      await onSubmit(value);
+      // Nom libre : proposé à l'équipe comme candidat (visible de ce seul médecin). Refus ou panne : la prescription
+      // s'enregistre quand même avec le nom écrit, sans lien (le médecin n'est jamais bloqué).
+      let glossary_id = value.glossary_id ?? null;
+      // Modification sans changer le nom : rien à proposer (lier une ancienne ordonnance créerait une version inutile).
+      const renamed = !initial || value.medication.trim() !== initial.medication.trim();
+      if (glossary_id === null && renamed) {
+        try {
+          glossary_id = await proposeMedication(value.medication);
+        } catch {
+          glossary_id = null;
+        }
+      }
+      await onSubmit({ ...value, glossary_id });
     } catch {
       setStatus('error');
     }
@@ -45,16 +62,12 @@ export function PrescriptionForm({ initial, onSubmit, onCancel }: Props) {
 
   return (
     <form onSubmit={submit} className="mt-3 flex flex-col gap-2 rounded-xl bg-cream p-3">
-      <label className="text-sm">
-        {t('pro.rx.medication')}
-        <input
-          required
-          maxLength={120}
-          className="input mt-1 min-h-11"
-          value={value.medication}
-          onChange={(e) => set('medication', e.target.value)}
-        />
-      </label>
+      <MedicationCombobox
+        label={t('pro.rx.medication')}
+        value={value.medication}
+        glossaryId={value.glossary_id ?? null}
+        onChange={(name, glossary_id) => setValue((s) => ({ ...s, medication: name, glossary_id }))}
+      />
       <label className="text-sm">
         {t('pro.rx.dosage')}
         <input
@@ -129,6 +142,24 @@ export function PrescriptionForm({ initial, onSubmit, onCancel }: Props) {
           />
         </label>
       </div>
+      <label className="text-sm">
+        {t('pro.rx.missedNote')}
+        <textarea
+          maxLength={MISSED_NOTE_MAX}
+          rows={3}
+          dir="auto"
+          className="input mt-1 min-h-11"
+          aria-describedby="rx-missed-help"
+          value={value.missed_dose_note}
+          onChange={(e) => set('missed_dose_note', e.target.value)}
+        />
+      </label>
+      <p id="rx-missed-help" className="text-xs text-ink/70">
+        {t('pro.rx.missedNoteHelp')}
+      </p>
+      <p className="text-xs text-ink/70">
+        {t('pro.rx.missedNoteCount', { used: value.missed_dose_note.length, max: MISSED_NOTE_MAX })}
+      </p>
       {status === 'dates' && (
         <p role="alert" className="text-sm text-terracotta-dark">
           {t('pro.rx.datesError')}
