@@ -30,6 +30,7 @@ supabase/migrations/  0001_init_rbac.sql (schéma + RLS) ; nouvelles migrations 
 supabase/tests/       tests pgTAP des policies RLS (`supabase test db`)
 supabase/functions/   Edge Functions (CrohnBot)
 docs/                 ARCHITECTURE.md, adr/, PIPELINE.md, QUESTIONS.md
+site/                 site vitrine statique (FR/AR/EN, ADR-0029) ; render.yaml = hébergement Render
 ```
 Conventions détaillées : `docs/ARCHITECTURE.md` §5.
 
@@ -92,6 +93,8 @@ npm run typecheck
 npm run check:i18n   # mêmes clés dans fr/en/ar/tn
 npm test             # Vitest
 npm run build        # typecheck + build (doit passer avant tout commit)
+npm run build:site   # site vitrine + version web sous app/ → dist-site/ (Render, Pages)
+npm run check:site   # traductions ar/en du site vitrine
 npm run db:start     # Supabase local (Docker)
 npm run db:reset     # rejoue migrations + seed.sql
 npm run db:test      # tests pgTAP RLS

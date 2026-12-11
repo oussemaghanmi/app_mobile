@@ -114,18 +114,29 @@ Sinon :
 3. Copier `app-debug.apk` sur le téléphone Android, l'ouvrir et autoriser l'installation depuis cette
    source (*Paramètres → Sécurité → Sources inconnues*).
 
-## Version web sur iPhone (GitHub Pages)
+## Site vitrine et version web (Render, GitHub Pages)
 
-`pages.yml` publie la version web à chaque push sur `develop` : `https://oussemaghanmi.github.io/app_mobile/`
-(ADR-0027, données de démonstration uniquement). Sur iPhone : ouvrir l'adresse dans **Safari** → bouton Partager →
-**« Sur l'écran d'accueil »**. Une fois par dépôt : **Settings → Pages → Source : GitHub Actions**. Pour le lien
-« mot de passe oublié », ajouter `https://oussemaghanmi.github.io/app_mobile/reset-password` aux Redirect URLs de
-Supabase. La version web ne surveille pas les zones, n'envoie pas de rappels application fermée et ne reçoit pas de
-notifications push : il faut l'application native pour cela.
+`npm run build:site` construit `dist-site/` : le site vitrine (FR/AR/EN, bouton APK, QR codes) à la racine et la
+version web de l'application sous `app/` (ADR-0029). Données de démonstration uniquement.
+
+**Render (adresse principale, branche `main`)** — une seule fois :
+1. Créer un compte sur render.com (connexion avec GitHub) → **New → Blueprint** → choisir le dépôt `app_mobile`.
+2. Render lit `render.yaml` et demande deux valeurs : `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` (les mêmes que
+   dans `.env`, clé publique « anon » seulement). Les saisir dans Render, puis **Apply**.
+3. Le site est publié à `https://<nom>.onrender.com/` et republié à chaque push sur `main`.
+4. Supabase → Authentication → URL Configuration → Redirect URLs : ajouter `https://<nom>.onrender.com/app/reset-password`.
+
+**GitHub Pages (secours, branche `develop`)** : `pages.yml` publie le même contenu à
+`https://oussemaghanmi.github.io/app_mobile/` (application sous `…/app_mobile/app/`). Une fois par dépôt :
+**Settings → Pages → Source : GitHub Actions** ; Redirect URL : `https://oussemaghanmi.github.io/app_mobile/app/reset-password`.
+
+Sur iPhone : ouvrir la version web dans **Safari** → bouton Partager → **« Sur l'écran d'accueil »**. La version web ne
+surveille pas les zones, n'envoie pas de rappels application fermée et ne reçoit pas de notifications push : il faut
+l'application native pour cela.
 
 ## Lancer la CI en local
 
 ```bash
-npm run lint && npm run typecheck && npm run check:i18n && npm test && npm run build
+npm run lint && npm run typecheck && npm run check:i18n && npm run check:site && npm test && npm run build
 npm run db:start && npm run db:reset && npm run db:test
 ```
