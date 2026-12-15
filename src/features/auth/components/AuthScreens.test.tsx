@@ -115,7 +115,7 @@ describe('Auth screens', () => {
 
       expect(api.signUp).toHaveBeenCalledWith('sarah@test.com', 'password123', 'Sarah');
       const status = await screen.findByRole('status');
-      expect(status).toHaveTextContent('Compte créé ! Vérifiez votre boîte de réception');
+      expect(status).toHaveTextContent("Compte créé ! Ouvrez l'e-mail de confirmation");
     });
 
     it('traduit l’erreur en cas d’e-mail déjà enregistré', async () => {

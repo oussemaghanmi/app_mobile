@@ -13,7 +13,7 @@
     "firstName": "First name",
     "passwordRules": "At least 6 characters",
     "createAccount": "Create account",
-    "signupSuccess": "Account created! Please check your email to confirm your account.",
+    "signupSuccess": "Account created! Open the confirmation email on this phone (check your spam folder too), then tap the link: the app opens and signs you in.",
     "alreadyHaveAccount": "Already have an account? Sign in",
     "noAccount": "Don't have an account? Sign up",
     "forgotPasswordLink": "Forgot password?",

@@ -19,7 +19,9 @@ set -euo pipefail
 
 REPO="oussemaghanmi/app_mobile"
 CHECKS='["quality", "database", "edge-functions", "secrets-scan"]'
-REDIRECT_URL="tn.croncare.app://reset-password"
+# Adresses où Supabase Auth peut renvoyer après un lien reçu par e-mail : APK (mot de passe oublié,
+# confirmation de l'inscription) et version web (Render, GitHub Pages ; ADR-0009, ADR-0029).
+REDIRECT_URLS="tn.croncare.app://reset-password,tn.croncare.app://login,https://crohncare.onrender.com/app/**,https://oussemaghanmi.github.io/app_mobile/app/**"
 ALL_STEPS=(secrets crohnbot redirect protection deploy)
 
 DRY_RUN=0
@@ -124,32 +126,33 @@ step_crohnbot() {
 }
 
 step_redirect() {
-  say "3. Lien « Mot de passe oublié » de l'APK (ADR-0009) : ajout de $REDIRECT_URL aux Redirect URLs"
-  confirm "Ajouter cette URL à la configuration Auth du projet ?" || { echo "  ignoré"; return; }
+  say "3. Liens reçus par e-mail (mot de passe oublié, confirmation d'inscription) : Redirect URLs"
+  echo "  $REDIRECT_URLS" | tr ',' '\n' | sed 's/^ */  - /'
+  confirm "Ajouter ces URL à la configuration Auth du projet ?" || { echo "  ignoré"; return; }
   [ -z "$ACCESS_TOKEN" ] && ask_secret ACCESS_TOKEN "SUPABASE_ACCESS_TOKEN (Account → Access Tokens)"
   local api="https://api.supabase.com/v1/projects/$PROJECT_REF/config/auth"
   if [ "$DRY_RUN" -eq 1 ]; then
-    echo "  [dry-run] GET $api, puis PATCH uri_allow_list en ajoutant $REDIRECT_URL (liste existante conservée)"
+    echo "  [dry-run] GET $api, puis PATCH uri_allow_list en ajoutant les URL manquantes (liste existante conservée)"
     return
   fi
   local hdr="$TMP_DIR/auth.hdr" current new_list
   ( umask 077; printf 'Authorization: Bearer %s\n' "$ACCESS_TOKEN" > "$hdr" )
   if ! current="$(curl -fsS -H @"$hdr" "$api")"; then
-    echo "  Échec de lecture de la configuration Auth : ajoutez l'URL à la main (Authentication → URL Configuration)."
+    echo "  Échec de lecture de la configuration Auth : ajoutez les URL à la main (Authentication → URL Configuration)."
     return
   fi
-  new_list="$(printf '%s' "$current" | REDIRECT_URL="$REDIRECT_URL" node -e '
+  new_list="$(printf '%s' "$current" | REDIRECT_URLS="$REDIRECT_URLS" node -e '
     let s = ""; process.stdin.on("data", (c) => (s += c)).on("end", () => {
       const urls = String(JSON.parse(s).uri_allow_list || "").split(",").map((u) => u.trim()).filter(Boolean);
-      if (urls.includes(process.env.REDIRECT_URL)) { process.stdout.write(""); return; }
-      urls.push(process.env.REDIRECT_URL);
-      process.stdout.write(JSON.stringify({ uri_allow_list: urls.join(",") }));
+      const missing = process.env.REDIRECT_URLS.split(",").filter((u) => !urls.includes(u));
+      if (!missing.length) { process.stdout.write(""); return; }
+      process.stdout.write(JSON.stringify({ uri_allow_list: [...urls, ...missing].join(",") }));
     });')"
-  if [ -z "$new_list" ]; then echo "  Déjà présente : rien à faire."; return; fi
+  if [ -z "$new_list" ]; then echo "  Déjà présentes : rien à faire."; return; fi
   if curl -fsS -X PATCH -H @"$hdr" -H 'Content-Type: application/json' -d "$new_list" "$api" > /dev/null; then
-    echo "  OK : $REDIRECT_URL ajoutée (les URL existantes sont conservées)."
+    echo "  OK : URL ajoutées (les URL existantes sont conservées)."
   else
-    echo "  Échec de la mise à jour : ajoutez l'URL à la main (Authentication → URL Configuration → Redirect URLs)."
+    echo "  Échec de la mise à jour : ajoutez les URL à la main (Authentication → URL Configuration → Redirect URLs)."
   fi
 }
 

@@ -1,6 +1,6 @@
 import type { AuthError, Session } from '@supabase/supabase-js';
 import { Capacitor } from '@capacitor/core';
-import { APP_RESET_URL, type RecoveryLink } from './deepLink';
+import { APP_LOGIN_URL, APP_RESET_URL, type RecoveryLink } from './deepLink';
 import { supabase } from '@/lib/supabase';
 import { unwrap } from '@/lib/errors';
 import type { Profile } from './types';
@@ -101,6 +101,9 @@ export async function signUp(email: string, password: string, firstName: string)
     password,
     options: {
       data: { first_name: firstName },
+      // Sans cette adresse, le lien de confirmation renvoie vers la « Site URL » du projet (localhost),
+      // injoignable depuis un téléphone.
+      emailRedirectTo: getSignupRedirectUrl(),
     },
   });
   if (error) {
@@ -126,6 +129,18 @@ export function getResetPasswordRedirectUrl(): string {
     return `${window.location.origin}${import.meta.env.BASE_URL}reset-password`;
   }
   return 'http://localhost:5173/reset-password';
+}
+
+/**
+ * Adresse ouverte par le lien de confirmation de l'inscription : l'application elle-même dans l'APK,
+ * sinon l'écran de connexion de la version web (Render, Pages, local), qui lit la session du lien.
+ */
+export function getSignupRedirectUrl(): string {
+  if (Capacitor.isNativePlatform()) return APP_LOGIN_URL;
+  const customSiteUrl = import.meta.env.VITE_SITE_URL as string | undefined;
+  if (customSiteUrl) return `${customSiteUrl.replace(/\/+$/, '')}/login`;
+  if (typeof window !== 'undefined') return `${window.location.origin}${import.meta.env.BASE_URL}login`;
+  return 'http://localhost:5173/login';
 }
 
 /** Demande de réinitialisation de mot de passe envoyée par e-mail. */
