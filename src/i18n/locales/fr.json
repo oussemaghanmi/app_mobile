@@ -13,7 +13,7 @@
     "firstName": "Prénom",
     "passwordRules": "Au moins 6 caractères",
     "createAccount": "Créer mon compte",
-    "signupSuccess": "Compte créé ! Vérifiez votre boîte de réception pour confirmer votre adresse e-mail.",
+    "signupSuccess": "Compte créé ! Ouvrez l'e-mail de confirmation sur ce téléphone (pensez aux courriers indésirables), puis touchez le lien : l'application s'ouvre et vous connecte.",
     "alreadyHaveAccount": "Déjà un compte ? Se connecter",
     "noAccount": "Pas encore de compte ? S'inscrire",
     "forgotPasswordLink": "Mot de passe oublié ?",

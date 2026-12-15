@@ -21,6 +21,7 @@ function Harness() {
   useRecoveryDeepLink();
   return (
     <Routes>
+      <Route path="/" element={<p>accueil</p>} />
       <Route path="/login" element={<p>écran de connexion</p>} />
       <Route path="/reset-password" element={<p>nouveau mot de passe</p>} />
     </Routes>
@@ -79,5 +80,27 @@ describe('useRecoveryDeepLink()', () => {
     native.value = false;
     renderAt();
     expect(native.listener).toBeNull();
+  });
+
+  it('confirmation d’inscription : ouvre la session du nouveau compte puis l’accueil', async () => {
+    renderAt();
+    await act(async () => {
+      native.listener?.({ url: 'tn.croncare.app://login#access_token=AT&refresh_token=RT&type=signup' });
+    });
+    expect(completeRecoveryFromLink).toHaveBeenCalledWith({
+      kind: 'tokens',
+      accessToken: 'AT',
+      refreshToken: 'RT',
+    });
+    expect(await screen.findByText('accueil')).toBeInTheDocument();
+  });
+
+  it('confirmation d’inscription expirée : reste sur la connexion, sans session', async () => {
+    renderAt();
+    await act(async () => {
+      native.listener?.({ url: 'tn.croncare.app://login#error=access_denied&error_code=otp_expired' });
+    });
+    expect(completeRecoveryFromLink).not.toHaveBeenCalled();
+    expect(await screen.findByText('écran de connexion')).toBeInTheDocument();
   });
 });

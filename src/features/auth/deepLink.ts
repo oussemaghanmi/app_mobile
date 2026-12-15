@@ -6,6 +6,8 @@
  */
 export const APP_SCHEME = 'tn.croncare.app';
 export const APP_RESET_URL = `${APP_SCHEME}://reset-password`;
+/** Lien de confirmation de l'inscription : rouvre l'application et connecte le nouveau compte. */
+export const APP_LOGIN_URL = `${APP_SCHEME}://login`;
 
 export type RecoveryLink =
   | { kind: 'tokens'; accessToken: string; refreshToken: string }
@@ -13,10 +15,13 @@ export type RecoveryLink =
   /** Lien expiré ou refusé : le fragment est transmis tel quel à l'écran, qui l'affiche déjà. */
   | { kind: 'error'; fragment: string };
 
-/** Lit un lien `tn.croncare.app://reset-password…` ; renvoie null pour tout autre lien. */
-export function parseRecoveryLink(url: string): RecoveryLink | null {
-  if (!url.startsWith(`${APP_RESET_URL}`)) return null;
-  const rest = url.slice(APP_RESET_URL.length);
+/**
+ * Lit un lien `tn.croncare.app://reset-password…` (ou, avec `base`, `tn.croncare.app://login…`) ;
+ * renvoie null pour tout autre lien.
+ */
+export function parseRecoveryLink(url: string, base: string = APP_RESET_URL): RecoveryLink | null {
+  if (!url.startsWith(base)) return null;
+  const rest = url.slice(base.length);
   if (rest && !/^[?#/]/.test(rest)) return null;
   const hashIndex = rest.indexOf('#');
   const fragment = hashIndex >= 0 ? rest.slice(hashIndex + 1) : '';

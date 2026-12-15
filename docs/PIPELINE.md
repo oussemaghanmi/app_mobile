@@ -129,7 +129,17 @@ version web de l'application sous `app/` (ADR-0029). Données de démonstration 
 2. Render lit `render.yaml` et demande deux valeurs : `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` (les mêmes que
    dans `.env`, clé publique « anon » seulement). Les saisir dans Render, puis **Apply**.
 3. Le site est publié à `https://<nom>.onrender.com/` et republié à chaque push sur `main`.
-4. Supabase → Authentication → URL Configuration → Redirect URLs : ajouter `https://<nom>.onrender.com/app/reset-password`.
+4. Supabase → Authentication → URL Configuration : **Site URL** = `https://<nom>.onrender.com/app/` (jamais
+   `localhost`, sinon les liens reçus par e-mail ne s'ouvrent pas sur un téléphone) ; **Redirect URLs** :
+   `https://<nom>.onrender.com/app/**`, `tn.croncare.app://reset-password` et `tn.croncare.app://login`
+   (`bash scripts/mise-en-ligne.sh redirect` les ajoute).
+
+**Inscription depuis le téléphone.** Le service d'e-mail intégré de Supabase n'envoie qu'aux membres de
+l'organisation et quelques e-mails par heure : un compte créé depuis l'application ne reçoit souvent jamais son
+e-mail de confirmation. Pour la démonstration, désactiver **Authentication → Sign In / Providers → Email → Confirm
+email** : l'inscription connecte alors directement. Avec la confirmation activée, il faut un SMTP personnalisé
+(Authentication → Emails → SMTP Settings) ; le lien de confirmation rouvre l'application (`tn.croncare.app://login`)
+ou la version web (`…/app/login`).
 
 **GitHub Pages (secours, branche `develop`)** : `pages.yml` publie le même contenu à
 `https://oussemaghanmi.github.io/app_mobile/` (application sous `…/app_mobile/app/`). Une fois par dépôt :

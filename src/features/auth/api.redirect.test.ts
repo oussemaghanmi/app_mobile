@@ -3,7 +3,7 @@ const native = vi.hoisted(() => ({ value: false }));
 vi.mock('@capacitor/core', () => ({ Capacitor: { isNativePlatform: () => native.value } }));
 vi.mock('@/lib/supabase', () => ({ supabase: {} }));
 
-import { getResetPasswordRedirectUrl } from './api';
+import { getResetPasswordRedirectUrl, getSignupRedirectUrl } from './api';
 
 describe('getResetPasswordRedirectUrl()', () => {
   afterEach(() => {
@@ -31,5 +31,30 @@ describe('getResetPasswordRedirectUrl()', () => {
     vi.stubEnv('VITE_SITE_URL', '');
     vi.stubEnv('BASE_URL', '/app_mobile/');
     expect(getResetPasswordRedirectUrl()).toBe(`${window.location.origin}/app_mobile/reset-password`);
+  });
+});
+
+// Lien de confirmation de l'inscription : jamais la « Site URL » localhost, injoignable depuis un téléphone.
+describe('getSignupRedirectUrl()', () => {
+  afterEach(() => {
+    native.value = false;
+    vi.unstubAllEnvs();
+  });
+
+  it("dans l'APK : lien qui rouvre l'application", () => {
+    native.value = true;
+    vi.stubEnv('VITE_SITE_URL', 'https://croncare.example');
+    expect(getSignupRedirectUrl()).toBe('tn.croncare.app://login');
+  });
+
+  it('sur le web : VITE_SITE_URL si défini', () => {
+    vi.stubEnv('VITE_SITE_URL', 'https://croncare.example/');
+    expect(getSignupRedirectUrl()).toBe('https://croncare.example/login');
+  });
+
+  it('sur le web servi sous app/ (Render) : le chemin de base est gardé', () => {
+    vi.stubEnv('VITE_SITE_URL', '');
+    vi.stubEnv('BASE_URL', '/app/');
+    expect(getSignupRedirectUrl()).toBe(`${window.location.origin}/app/login`);
   });
 });
