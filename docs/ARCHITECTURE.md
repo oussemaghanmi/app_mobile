@@ -42,9 +42,9 @@ flowchart LR
 | App (Capacitor) | Interface, navigation, cache d'affichage | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (publics par nature) |
 | Supabase Auth | Comptes, sessions, JWT (`sub` = id du profil) | — |
 | PostgreSQL + RLS | Données + **contrôle d'accès** (rôle lu dans `profiles.role`, affectations dans `care_assignments`) | — |
-| Edge Function `crohnbot` | Vérifie le JWT, applique le quota, appelle l'API Anthropic | `ANTHROPIC_API_KEY` |
-| Edge Function `extract-day` | « Dites votre journée » (#196) : vérifie le JWT, applique son propre quota (20 par jour), retire les identifiants, demande une **proposition** de saisie au modèle et ne garde que ce que la phrase prouve ; n'enregistre rien | `ANTHROPIC_API_KEY` (partagée), `DAY_EXTRACTION_MODEL` (optionnel) |
-| Edge Function `explain-treatment` | « Mon traitement expliqué » (#200) : vérifie le JWT, retrouve la prescription de la personne (ou sa version) et la notice de l'époque, applique son propre quota (20 par jour), ne demande au modèle que des points **cités** dans les passages fournis et vérifie tout par code ; alerte, dose, oubli et arrêt : réponse fixe sans modèle ; n'enregistre rien | `ANTHROPIC_API_KEY` (partagée), `EXPLAIN_TREATMENT_MODEL` (optionnel) |
+| Edge Function `crohnbot` | Vérifie le JWT, applique le quota, appelle le modèle (`_shared/llm.ts` : Anthropic par défaut, Groq avec `LLM_PROVIDER=groq`, ADR-0030) | `ANTHROPIC_API_KEY` ou `GROQ_API_KEY` + `LLM_PROVIDER` |
+| Edge Function `extract-day` | « Dites votre journée » (#196) : vérifie le JWT, applique son propre quota (20 par jour), retire les identifiants, demande une **proposition** de saisie au modèle et ne garde que ce que la phrase prouve ; n'enregistre rien | clé du fournisseur (partagée), `DAY_EXTRACTION_MODEL` (optionnel) |
+| Edge Function `explain-treatment` | « Mon traitement expliqué » (#200) : vérifie le JWT, retrouve la prescription de la personne (ou sa version) et la notice de l'époque, applique son propre quota (20 par jour), ne demande au modèle que des points **cités** dans les passages fournis et vérifie tout par code ; alerte, dose, oubli et arrêt : réponse fixe sans modèle ; n'enregistre rien | clé du fournisseur (partagée), `EXPLAIN_TREATMENT_MODEL` (optionnel) |
 
 ## 2. Modèle de données
 

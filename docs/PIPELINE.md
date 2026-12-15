@@ -50,6 +50,11 @@ npx supabase secrets set CROHNBOT_MODEL=claude-haiku-5-5 --project-ref <ref>   #
 npx supabase secrets set DAY_EXTRACTION_MODEL=claude-haiku-5-5 --project-ref <ref>   # optionnel : « Dites votre journée » (#196)
 npx supabase secrets set EXPLAIN_TREATMENT_MODEL=claude-haiku-5-5 --project-ref <ref>   # optionnel : « Mon traitement expliqué » (#200)
 ```
+Sans rien acheter (démonstration seulement, ADR-0030) : une clé **Groq** à la place, saisie dans votre terminal :
+```bash
+LLM_PROVIDER=groq bash scripts/mise-en-ligne.sh crohnbot   # enregistre GROQ_API_KEY et LLM_PROVIDER=groq
+```
+Offre gratuite : environ 100 requêtes par jour pour tous (mesuré le 2026-12-15, voir `docs/IA.md`).
 
 Secret **Supabase** pour les alertes push (`send-alert`, #116), une fois le projet Firebase créé (#110) : le fichier JSON
 du compte de service Firebase (*Paramètres du projet → Comptes de service → Générer une nouvelle clé privée*), passé
