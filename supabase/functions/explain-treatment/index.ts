@@ -5,10 +5,10 @@
 // passages de notice. Jamais de nom, d'identifiant, d'historique de santé, ni de journal privé. N'enregistre RIEN.
 // Rien n'est journalisé (ni question, ni passages, ni erreurs du fournisseur).
 // Questions d'alerte, de dose, d'oubli ou d'arrêt : réponse fixe, sans modèle et sans quota.
-// Secrets : ANTHROPIC_API_KEY (obligatoire), EXPLAIN_TREATMENT_MODEL (optionnel).
-import Anthropic from 'npm:@anthropic-ai/sdk@1.8.0';
+// Secrets : ANTHROPIC_API_KEY (ou GROQ_API_KEY avec LLM_PROVIDER=groq, #270), EXPLAIN_TREATMENT_MODEL (optionnel).
 import { createClient } from 'npm:@supabase/supabase-js@2.119.0';
 import { consentStatus } from '../_shared/consent.ts';
+import { LlmError, complete, llmApiKey, modelFor } from '../_shared/llm.ts';
 import { prepareText } from '../_shared/text.ts';
 import {
   classifyQuestion,
@@ -22,7 +22,8 @@ import {
 } from './guards.ts';
 import { EXPLAIN_TOOL, systemPrompt } from './prompt.ts';
 
-const MODEL = () => Deno.env.get('EXPLAIN_TREATMENT_MODEL') || 'claude-haiku-5-5';
+const MODEL = () =>
+  modelFor('EXPLAIN_TREATMENT_MODEL', { anthropic: 'claude-haiku-5-5', groq: 'qwen/qwen3.8-27b' });
 /** Plafond d'appels par jour : réglage de coût, pas une valeur médicale (docs/IA.md). La base accepte de 1 à 50. */
 const DAILY_LIMIT = 20;
 
@@ -124,7 +125,7 @@ Deno.serve(async (req) => {
   if (consent === 'refused') return json(403, { error: 'consent_required' });
 
   // 6. Service configuré ? Vérifié AVANT le quota : un service indisponible ne coûte aucun appel du jour.
-  const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
+  const apiKey = llmApiKey();
   if (!apiKey) return json(503, { error: 'not_configured' });
 
   // 7. Notice valable à la date de la prescription (correspondance explicite obligatoire) et ses passages.
@@ -196,17 +197,15 @@ Deno.serve(async (req) => {
   if (remaining === -1) return json(429, { error: 'daily_limit', remaining: 0 });
 
   // 11. Appel du modèle : appel d'outil forcé ; uniquement question nettoyée, nom du médicament et passages.
-  const anthropic = new Anthropic({ apiKey, maxRetries: 2, timeout: 60_000 });
   const passageData = JSON.stringify(
     passages.map((p) => ({ passage_id: p.id, section: p.section, text: p.body })),
   );
   try {
-    const response = await anthropic.messages.create({
+    const result = await complete(apiKey, {
       model: MODEL(),
-      max_tokens: 1200,
+      maxTokens: 1200,
       system: systemPrompt(payload.lang),
-      tools: [EXPLAIN_TOOL],
-      tool_choice: { type: 'tool', name: EXPLAIN_TOOL.name },
+      tool: EXPLAIN_TOOL,
       messages: [
         {
           role: 'user',
@@ -214,8 +213,7 @@ Deno.serve(async (req) => {
         },
       ],
     });
-    const call = response.content.find((b) => b.type === 'tool_use' && b.name === EXPLAIN_TOOL.name);
-    const raw = call && call.type === 'tool_use' ? call.input : null;
+    const raw = result.toolInput;
     // 12. On ne croit pas le modèle : seuls les points PROUVÉS par la notice sortent.
     const { points } = validatePoints(raw, { lang: payload.lang, names, passages });
     if (points.length === 0)
@@ -245,8 +243,8 @@ Deno.serve(async (req) => {
     });
   } catch (error) {
     // Aucun message du fournisseur n'est journalisé ni renvoyé : il pourrait contenir la question.
-    if (error instanceof Anthropic.RateLimitError) return json(503, { error: 'busy', remaining });
-    if (error instanceof Anthropic.AuthenticationError)
+    if (error instanceof LlmError && error.kind === 'busy') return json(503, { error: 'busy', remaining });
+    if (error instanceof LlmError && error.kind === 'auth')
       return json(503, { error: 'not_configured', remaining });
     return json(502, { error: 'upstream', remaining });
   }

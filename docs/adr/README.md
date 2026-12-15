@@ -34,3 +34,4 @@ nouveau qui le remplace (statut « Remplacé par ADR-XXXX »).
 | [0027](0027-version-web-iphone-et-apk-direct.md) | Version web pour iPhone (GitHub Pages) et APK à une adresse fixe (démonstration) | Accepté (provisoire) |
 | [0028](0028-tableau-de-bord-soignant-tri-par-urgence.md) | Tableau de bord soignant : tri par urgence, filtres, sécurité et agenda | Accepté |
 | [0029](0029-site-vitrine-et-hebergement-render.md) | Site vitrine (FR/AR/EN) et hébergement sur Render, version web sous /app/ | Accepté |
+| [0030](0030-fournisseur-de-modele-groq-en-option.md) | Un second fournisseur de modèle (Groq), en option, pour la démonstration | Accepté (provisoire) |

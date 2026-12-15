@@ -79,6 +79,7 @@ npx supabase secrets set ANTHROPIC_API_KEY=sk-ant-... --project-ref <ref>
 npx supabase secrets set CROHNBOT_MODEL=claude-haiku-5-5 --project-ref <ref>   # optionnel (valeur par défaut)
 npx supabase functions deploy crohnbot --project-ref <ref>                     # fait aussi par deploy-supabase.yml
 ```
+En démonstration, sans achat : `LLM_PROVIDER=groq bash scripts/mise-en-ligne.sh crohnbot` (clé Groq, ADR-0030).
 Limites : 30 messages par utilisateur et par jour (`chatbot_usage`). Seule la conversation est envoyée au modèle :
 aucune donnée de santé, jamais le journal privé. Les signes d'alerte renvoient vers le **190 (SAMU)**.
 

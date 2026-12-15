@@ -3,14 +3,15 @@
 // N'enregistre RIEN (l'application enregistre après confirmation de la personne). N'envoie au modèle que le texte
 // nettoyé et la liste des prises du jour (identifiant opaque, médicament, heure) : jamais l'audio, jamais le journal privé.
 // Rien n'est journalisé de la phrase, des valeurs ni des erreurs du fournisseur.
-// Secrets : ANTHROPIC_API_KEY (obligatoire), DAY_EXTRACTION_MODEL (optionnel).
-import Anthropic from 'npm:@anthropic-ai/sdk@1.8.0';
+// Secrets : ANTHROPIC_API_KEY (ou GROQ_API_KEY avec LLM_PROVIDER=groq, #270), DAY_EXTRACTION_MODEL (optionnel).
 import { createClient } from 'npm:@supabase/supabase-js@2.119.0';
 import { consentStatus } from '../_shared/consent.ts';
+import { LlmError, complete, llmApiKey, modelFor } from '../_shared/llm.ts';
 import { parseBody, prepareText, validateOutput } from './guards.ts';
 import { RECORD_DAY_TOOL, SYSTEM_PROMPT } from './prompt.ts';
 
-const MODEL = () => Deno.env.get('DAY_EXTRACTION_MODEL') || 'claude-haiku-5-5';
+const MODEL = () =>
+  modelFor('DAY_EXTRACTION_MODEL', { anthropic: 'claude-haiku-5-5', groq: 'qwen/qwen3.8-27b' });
 /** Plafond d'appels par jour : réglage de coût, pas une valeur médicale (docs/IA.md). La base accepte de 1 à 50. */
 const DAILY_LIMIT = 20;
 
@@ -53,7 +54,7 @@ Deno.serve(async (req) => {
   if (consent === 'refused') return json(403, { error: 'consent_required' });
 
   // 3. Service configuré ? Vérifié AVANT le quota : un service indisponible ne coûte aucun appel du jour.
-  const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
+  const apiKey = llmApiKey();
   if (!apiKey) return json(503, { error: 'not_configured' });
 
   // 4. Identifiants retirés du texte (téléphone, e-mail, prénom et nom du compte). Profil illisible : on continue sans.
@@ -83,17 +84,15 @@ Deno.serve(async (req) => {
   if (remaining === -1) return json(429, { error: 'daily_limit', remaining: 0 });
 
   // 6. Appel du modèle : appel d'outil forcé ; uniquement le texte nettoyé et la liste des prises.
-  const anthropic = new Anthropic({ apiKey, maxRetries: 2, timeout: 60_000 });
   const intakes = JSON.stringify(
     payload.intakes.map((i) => ({ id: i.id, medication: i.medication, time: i.time })),
   );
   try {
-    const response = await anthropic.messages.create({
+    const result = await complete(apiKey, {
       model: MODEL(),
-      max_tokens: 600,
+      maxTokens: 600,
       system: SYSTEM_PROMPT,
-      tools: [RECORD_DAY_TOOL],
-      tool_choice: { type: 'tool', name: RECORD_DAY_TOOL.name },
+      tool: RECORD_DAY_TOOL,
       messages: [
         {
           role: 'user',
@@ -101,15 +100,14 @@ Deno.serve(async (req) => {
         },
       ],
     });
-    const call = response.content.find((b) => b.type === 'tool_use' && b.name === RECORD_DAY_TOOL.name);
-    const raw = call && call.type === 'tool_use' ? call.input : null;
+    const raw = result.toolInput;
     // 7. On ne croit pas le modèle : seules les valeurs PROUVÉES par la phrase sortent, sans aucun texte libre.
     const { fields } = validateOutput(raw, text, new Set(payload.intakes.map((i) => i.id)));
     return json(200, { empty: Object.keys(fields).length === 0, fields, remaining });
   } catch (error) {
     // Aucun message du fournisseur n'est journalisé ni renvoyé : il pourrait contenir la phrase.
-    if (error instanceof Anthropic.RateLimitError) return json(503, { error: 'busy', remaining });
-    if (error instanceof Anthropic.AuthenticationError)
+    if (error instanceof LlmError && error.kind === 'busy') return json(503, { error: 'busy', remaining });
+    if (error instanceof LlmError && error.kind === 'auth')
       return json(503, { error: 'not_configured', remaining });
     return json(502, { error: 'upstream', remaining });
   }
