@@ -23,6 +23,12 @@ export type Database = {
   };
   public: {
     Tables: {
+      admins: {
+        Row: { created_at: string; granted_by: string | null; user_id: string };
+        Insert: { created_at?: string; granted_by?: string | null; user_id: string };
+        Update: { created_at?: string; granted_by?: string | null; user_id?: string };
+        Relationships: [];
+      };
       appointments: {
         Row: {
           created_at: string;
@@ -1870,7 +1876,25 @@ export type Database = {
         };
         Returns: string;
       };
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_assigned_to: { Args: { p_patient: string }; Returns: boolean };
+      manage_change_role: {
+        Args: { p_role: Database['public']['Enums']['app_role']; p_user: string };
+        Returns: undefined;
+      };
+      manage_list_users: {
+        Args: { p_search?: string };
+        Returns: {
+          created_at: string;
+          email: string;
+          first_name: string;
+          id: string;
+          is_admin: boolean;
+          last_name: string;
+          role: Database['public']['Enums']['app_role'];
+        }[];
+      };
+      manage_set_admin: { Args: { p_admin: boolean; p_user: string }; Returns: undefined };
       medication_key: { Args: { p_name: string }; Returns: string };
       monthly_adherence: { Args: { p_month?: string }; Returns: number };
       my_habit_changes: {

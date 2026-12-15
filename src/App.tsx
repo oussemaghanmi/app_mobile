@@ -12,6 +12,7 @@ import { RequireRole } from '@/features/auth/components/RequireRole';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { homePathFor } from '@/features/auth/permissions';
 import PatientLayout from '@/components/PatientLayout';
+import { RequireAdmin } from '@/features/admin/components/RequireAdmin';
 
 // Chargement différé des écrans par espace et par écran
 const Login = lazy(() => import('@/features/auth/components/Login'));
@@ -47,6 +48,7 @@ const ProDashboard = lazy(() => import('@/features/professional/components/ProDa
 const ProLayout = lazy(() => import('@/features/professional/components/ProLayout'));
 const ProAgenda = lazy(() => import('@/features/professional/components/ProAgenda'));
 const PatientRecord = lazy(() => import('@/features/professional/components/PatientRecord'));
+const AdminScreen = lazy(() => import('@/features/admin/components/AdminScreen'));
 
 export function ScreenFallback() {
   const { t } = useTranslation();
@@ -148,6 +150,16 @@ export default function App() {
             <Route path="settings" element={<Settings />} />
           </Route>
         </Route>
+
+        {/* ----- Administration (droit en plus du rôle, ADR-0032) ----- */}
+        <Route
+          path="/admin"
+          element={
+            <RequireAdmin>
+              <AdminScreen />
+            </RequireAdmin>
+          }
+        />
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
