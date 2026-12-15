@@ -84,7 +84,7 @@ if [ "$DRY_RUN" -eq 0 ]; then
   gh auth status > /dev/null 2>&1 || { echo "gh n'est pas authentifié : lancez « gh auth login »." >&2; exit 1; }
 fi
 
-say "CronCare : mise en ligne de $REPO (étapes : ${STEPS[*]})"
+say "CrohnCare : mise en ligne de $REPO (étapes : ${STEPS[*]})"
 [ "$DRY_RUN" -eq 1 ] && echo "Mode --dry-run : rien n'est envoyé."
 ask PROJECT_REF "Reference ID du projet Supabase (Project Settings → General)"
 [[ "$PROJECT_REF" =~ ^[a-z0-9]{6,40}$ ]] || { echo "Reference ID invalide : $PROJECT_REF" >&2; exit 1; }

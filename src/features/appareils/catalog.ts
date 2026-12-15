@@ -1,5 +1,5 @@
 // Modèles d'appareils RECONNUS par leur QR d'emballage (#137, ADR-0017). Seuls des modèles que l'équipe a
-// réellement testés avec CronCare y figurent : aucun pour l'instant (liste à fournir, docs/QUESTIONS.md n° 14).
+// réellement testés avec CrohnCare y figurent : aucun pour l'instant (liste à fournir, docs/QUESTIONS.md n° 14).
 // Un modèle absent n'est pas « interdit » : l'application propose alors la saisie manuelle ou la lecture de l'écran.
 import type { QrContent } from './qr';
 

@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'tn.croncare.app',
-  appName: 'CronCare',
+  appName: 'CrohnCare',
   webDir: 'dist',
   plugins: {
     LocalNotifications: {

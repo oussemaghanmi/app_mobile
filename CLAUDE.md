@@ -1,11 +1,11 @@
-# CLAUDE.md — Contexte permanent du projet CronCare
+# CLAUDE.md — Contexte permanent du projet CrohnCare
 
 > Ce fichier est lu automatiquement par Claude Code à chaque session. Le processus de travail commun à tous
 > les agents (tâches, branches, zones, définition de fini) est dans [`AGENTS.md`](AGENTS.md). Il décrit le projet,
 > les règles non négociables et la manière de travailler.
 
 ## Le projet
-CronCare (aussi écrit CrohnCare) est une application mobile d'accompagnement des patients atteints
+CrohnCare (anciennement écrit CronCare dans les premiers documents) est une application mobile d'accompagnement des patients atteints
 de la **maladie de Crohn** en Tunisie, issue d'un projet de fin d'études en soins infirmiers.
 Un prototype a été esquissé dans **Figma Make** ; son export n'est pas utilisé (ADR-0008) : l'interface est
 conçue directement dans le code, en gardant son thème et sa navigation.

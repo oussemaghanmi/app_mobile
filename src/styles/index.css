@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* Jetons du thème CronCare (ADR-0008, docs/DESIGN.md) : sauge, terracotta, crème, Lora + DM Sans */
+/* Jetons du thème CrohnCare (ADR-0008, docs/DESIGN.md) : sauge, terracotta, crème, Lora + DM Sans */
 @theme {
   /* Couleurs de marque : surfaces, bordures, décor (contraste ≥ 3:1, pas pour du petit texte). */
   --color-sage: #7a9e7e;

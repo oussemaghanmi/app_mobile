@@ -1,4 +1,4 @@
-// Lecture des QR d'appareils (#137) : inscription CronCare, identifiant GS1 (UDI), adresses jamais ouvertes.
+// Lecture des QR d'appareils (#137) : inscription CrohnCare, identifiant GS1 (UDI), adresses jamais ouvertes.
 import { enrollmentPayload, isValidGtin, parseQr } from './qr';
 import { FALLBACK_CONNECTIONS, identifyDevice, type DeviceModel } from './catalog';
 
@@ -6,7 +6,7 @@ const TOKEN = 'ABCDEFGHJKMNPQRSTUVWXYZ234567892';
 // GTIN d'exemple des documents GS1 (clé de contrôle valide)
 const GTIN = '09506000134352';
 
-describe("QR d'inscription CronCare", () => {
+describe("QR d'inscription CrohnCare", () => {
   it("relit le jeton du QR qu'il produit", () => {
     expect(parseQr(enrollmentPayload(TOKEN))).toEqual({ kind: 'enrollment', token: TOKEN });
   });

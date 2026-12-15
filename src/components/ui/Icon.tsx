@@ -1,5 +1,5 @@
 /**
- * Jeu d'icônes CronCare (traits 24×24, épaisseur 2, coins arrondis), dessiné pour l'application.
+ * Jeu d'icônes CrohnCare (traits 24×24, épaisseur 2, coins arrondis), dessiné pour l'application.
  * Les icônes sont décoratives (`aria-hidden`) : le libellé visible ou l'`aria-label` du bouton porte le sens.
  * `flip` retourne l'icône en RTL (flèches de direction).
  */
