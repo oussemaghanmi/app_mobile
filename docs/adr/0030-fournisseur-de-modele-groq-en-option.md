@@ -34,4 +34,4 @@ le SDK Anthropic : il fallait un module commun, pas un simple changement de secr
 - **Qualité** : un seul modèle mesuré, sur le corpus **inventé** de `eval/voix` (voir `docs/IA.md`). `openai/gpt-oss-120b`
   a manqué des valeurs en arabe et en darija sur 4 phrases d'essai : il n'est pas le défaut. Les identifiants de modèles Groq
   peuvent être retirés ou renommés sans préavis.
-- **Pas de mesure** de `explain-treatment` ni de CrohnBot avec Groq au-delà d'un essai manuel (#248).
+- **`explain-treatment` mesuré en français et en arabe seulement** (notice inventée, une exécution, décision « inconcluant ») : 1 refus à tort en arabe, 0 réponse à tort, 0 citation non conforme. **Pas de mesure** de CrohnBot au-delà d'un essai manuel, ni de l'anglais (#248).
