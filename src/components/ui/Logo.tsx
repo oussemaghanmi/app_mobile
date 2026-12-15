@@ -1,5 +1,5 @@
 /**
- * Logo CronCare : deux feuilles (sauge et terracotta) qui forment un cœur, sur fond crème.
+ * Logo CrohnCare : deux feuilles (sauge et terracotta) qui forment un cœur, sur fond crème.
  * Décoratif : le nom de l'application est toujours écrit à côté.
  */
 export function Logo({ className = 'h-16 w-16' }: { className?: string }) {

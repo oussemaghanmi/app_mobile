@@ -90,7 +90,7 @@ describe('<VoiceScreen /> — consentement', () => {
     open();
     const text = (await screen.findByRole('region', { name: 'Avant de commencer' })).textContent ?? '';
     expect(text).not.toMatch(/audio|enregistrement vocal|ne quitte pas/i);
-    expect(text).toMatch(/CronCare ne reçoit que le texte/);
+    expect(text).toMatch(/CrohnCare ne reçoit que le texte/);
   });
   it('« J’accepte » est enregistré EN BASE, puis la fonction s’active et le champ apparaît', async () => {
     open();

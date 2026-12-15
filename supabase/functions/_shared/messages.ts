@@ -5,7 +5,7 @@ export type Lang = 'fr' | 'en' | 'ar' | 'tn';
 
 const TEXTS: Record<Lang, { title: string; fallbackName: string } & Record<AlertKind, string>> = {
   fr: {
-    title: 'Alerte CronCare',
+    title: 'Alerte CrohnCare',
     fallbackName: 'votre proche',
     sos: 'Alerte SOS de {name}.',
     zone_exit: 'Alerte de sortie de zone pour {name}.',
@@ -13,7 +13,7 @@ const TEXTS: Record<Lang, { title: string; fallbackName: string } & Record<Alert
     checkin_missed: 'Pas de réponse à la vérification : {name}.',
   },
   en: {
-    title: 'CronCare alert',
+    title: 'CrohnCare alert',
     fallbackName: 'your relative',
     sos: 'SOS alert from {name}.',
     zone_exit: 'Zone exit alert for {name}.',

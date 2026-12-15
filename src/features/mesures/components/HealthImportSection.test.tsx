@@ -78,7 +78,7 @@ describe('HealthImportSection (#124)', () => {
     await userEvent.click(screen.getByRole('button', { name: "Configurer l'import" }));
     await userEvent.click(screen.getByRole('button', { name: "J'ai compris, autoriser la lecture" }));
     expect(
-      await screen.findByText(/Santé → Accès aux données que CronCare est autorisée/),
+      await screen.findByText(/Santé → Accès aux données que CrohnCare est autorisée/),
     ).toBeInTheDocument();
   });
 
