@@ -56,7 +56,7 @@ public final class ZoneRegionMonitor: NSObject, CLLocationManagerDelegate {
 
     // MARK: Régions
 
-    /// Remplace les régions surveillées par CronCare (les plus proches d'abord, choisies par l'application).
+    /// Remplace les régions surveillées par CrohnCare (les plus proches d'abord, choisies par l'application).
     func register(_ list: [[String: Any]]) -> Int {
         stopAll()
         var count = 0

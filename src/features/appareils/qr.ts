@@ -1,6 +1,6 @@
 // Lecture des codes QR d'appareils (#137, ADR-0017). Fonctions pures : aucune lecture caméra ici.
 // Deux usages, sans supposer de norme d'appairage médicale :
-//   1. QR d'inscription CronCare « CRONCARE-ENROLL:1:<jeton> » créé par un soignant (migration 0020) ;
+//   1. QR d'inscription CrohnCare « CRONCARE-ENROLL:1:<jeton> » créé par un soignant (migration 0020) ;
 //   2. QR de l'emballage : seul l'identifiant d'appareil GS1 (UDI : GTIN en (01), numéro de série en (21)) est lu,
 //      pour reconnaître un modèle de la liste testée par l'équipe. Tout autre contenu est « inconnu ».
 // Une adresse lue dans un QR n'est JAMAIS ouverte ni chargée : elle est seulement renvoyée pour être affichée.

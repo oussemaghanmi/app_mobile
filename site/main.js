@@ -1,4 +1,4 @@
-/* Site vitrine CronCare : langue, menu mobile, taille de l'APK, plateforme du visiteur. Sans dépendance. */
+/* Site vitrine CrohnCare : langue, menu mobile, taille de l'APK, plateforme du visiteur. Sans dépendance. */
 (function () {
   'use strict';
   var dict = window.CRONCARE_I18N || {};

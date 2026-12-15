@@ -146,7 +146,7 @@ describe('<Settings /> — suppressions confirmées', () => {
     await confirmAccountDeletion();
     const alert = await screen.findByRole('alert');
     expect(alert).toHaveTextContent('prescriptions ou des observations');
-    expect(alert).toHaveTextContent('Contactez l’équipe CronCare');
+    expect(alert).toHaveTextContent('Contactez l’équipe CrohnCare');
     expect(auth.signOut).not.toHaveBeenCalled();
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
   });

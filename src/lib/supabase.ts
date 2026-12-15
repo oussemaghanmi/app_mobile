@@ -6,7 +6,7 @@ const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
 if (!url || !anonKey) {
   console.warn(
-    '[CronCare] VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY manquants — copier .env.example en .env',
+    '[CrohnCare] VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY manquants — copier .env.example en .env',
   );
 }
 

@@ -1,4 +1,4 @@
-# CronCare 🌿
+# CrohnCare 🌿
 
 Application mobile d'accompagnement des patients atteints de la **maladie de Crohn** en Tunisie.
 Issue d'un prototype Figma Make, réalisée en application fonctionnelle avec gestion des accès par rôles (RBAC).

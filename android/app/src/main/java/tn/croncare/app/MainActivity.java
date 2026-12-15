@@ -11,7 +11,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        // Extensions natives propres à CronCare, enregistrées avant l'initialisation du pont.
+        // Extensions natives propres à CrohnCare, enregistrées avant l'initialisation du pont.
         registerPlugin(SosLocationPlugin.class);
         registerPlugin(ReliabilityPlugin.class);
         registerPlugin(ZoneMonitorPlugin.class);
