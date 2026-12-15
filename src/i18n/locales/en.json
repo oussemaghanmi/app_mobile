@@ -1393,5 +1393,44 @@
       "tooMany": "You already have 20 active codes: revoke one or wait until they are used.",
       "generic": "Something went wrong. Please try again."
     }
+  },
+  "admin": {
+    "title": "Administration",
+    "subtitle": "Give the doctor, nurse or patient role",
+    "entryText": "You are an administrator: you give the doctor and nurse roles to accounts created in the app.",
+    "open": "Open administration",
+    "howTitle": "How it works",
+    "how1": "The person creates their own account in the app (it starts as a patient account).",
+    "how2": "Find them here by name or email address.",
+    "how3": "Tap the role to give them, then confirm. They see their new space the next time they open the app.",
+    "search": "Search for an account",
+    "searchPlaceholder": "Name or email address",
+    "loading": "Loading…",
+    "empty": "No account found.",
+    "you": "(you)",
+    "adminBadge": "Administrator",
+    "roleFor": "Role of {{name}}",
+    "role": {
+      "patient": "Patient",
+      "nurse": "Nurse",
+      "doctor": "Doctor"
+    },
+    "grantAdmin": "Make administrator",
+    "revokeAdmin": "Remove administrator rights",
+    "confirm": "Confirm",
+    "confirmRoleTitle": "Change the role?",
+    "confirmRoleText": "{{name}} will have the “{{role}}” role. Current care-team links that no longer fit this role will be removed.",
+    "confirmGrantTitle": "Make administrator?",
+    "confirmGrantText": "{{name}} will be able to give roles and appoint other administrators.",
+    "confirmRevokeTitle": "Remove administrator rights?",
+    "confirmRevokeText": "{{name}} will no longer be able to manage roles.",
+    "roleDone": "{{name}} now has the “{{role}}” role.",
+    "adminGranted": "{{name}} is now an administrator.",
+    "adminRevoked": "{{name}} is no longer an administrator.",
+    "errors": {
+      "load": "Could not load accounts. Check your connection.",
+      "generic": "The change could not be saved. Please try again.",
+      "self": "You cannot remove your own administrator access."
+    }
   }
 }
