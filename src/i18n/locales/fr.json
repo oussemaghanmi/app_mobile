@@ -1353,5 +1353,45 @@
   },
   "consent": {
     "saveError": "Le consentement n'a pas pu être enregistré. Réessayez."
+  },
+  "invite": {
+    "title": "Inviter",
+    "introDoctor": "Créez un code pour qu'un patient vous rejoigne, ou pour qu'un infirmier ou un médecin ouvre son espace soignant.",
+    "introNurse": "Créez un code pour qu'un patient vous rejoigne : il le saisit dans ses paramètres.",
+    "forWho": "Pour qui ?",
+    "kind": {
+      "patient": "Un patient",
+      "nurse": "Un infirmier ou une infirmière",
+      "doctor": "Un médecin"
+    },
+    "sharePatients": "Lui confier aussi mes patients",
+    "create": "Créer un code",
+    "codeFor": "Code créé ({{role}}) :",
+    "codeHelp": "Valable 7 jours, une seule fois. La personne l'entre dans CrohnCare → Paramètres → « J'ai un code d'invitation ». Il ne sera plus affiché ensuite.",
+    "copy": "Copier le code",
+    "copied": "Code copié",
+    "share": "Partager",
+    "shareText": "Votre code CrohnCare ({{role}}) : {{code}}. Ouvrez CrohnCare → Paramètres → « J'ai un code d'invitation ». Valable 7 jours.",
+    "recent": "Mes derniers codes",
+    "status": {
+      "active": "Actif",
+      "used": "Utilisé",
+      "expired": "Expiré"
+    },
+    "revoke": "Retirer",
+    "revokeTitle": "Retirer ce code ?",
+    "revokeText": "Il ne pourra plus être utilisé. Vous pourrez en créer un autre.",
+    "redeemTitle": "J'ai un code d'invitation",
+    "redeemIntro": "Votre médecin, votre infirmier ou l'équipe du projet vous a donné un code : entrez-le ici.",
+    "codeLabel": "Code d'invitation",
+    "redeem": "Valider le code",
+    "linked": "C’est fait : votre soignant peut maintenant suivre votre dossier.",
+    "errors": {
+      "invalid": "Code inconnu, expiré ou déjà utilisé. Demandez un nouveau code.",
+      "wrongRole": "Ce code est réservé à un compte patient.",
+      "hasCareTeam": "Ce compte est déjà suivi par des soignants : il ne peut pas devenir un compte soignant. Créez un autre compte avec une autre adresse e-mail.",
+      "tooMany": "Vous avez déjà 20 codes actifs : retirez-en un ou attendez qu’ils servent.",
+      "generic": "Une erreur est survenue. Réessayez."
+    }
   }
 }

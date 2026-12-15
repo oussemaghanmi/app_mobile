@@ -10,6 +10,8 @@ import { VoiceToggle } from '@/features/voix/components/VoiceToggle';
 import { ReliabilitySection } from '@/features/fiabilite/components/ReliabilitySection';
 import { FollowUpSetting } from '@/features/rappels/components/FollowUpSetting';
 import { ZoneMonitoringSection } from '@/features/surveillance/components/ZoneMonitoringSection';
+import { InviteSection } from '@/features/invitations/components/InviteSection';
+import { RedeemInvitationSection } from '@/features/invitations/components/RedeemInvitationSection';
 import * as api from '../api';
 import {
   checkPermission,
@@ -131,6 +133,8 @@ export default function Settings() {
         </button>
       </section>
 
+      {profile.role !== 'patient' && <InviteSection userRole={profile.role} />}
+
       <section className="card">
         <h2 className="mb-2">{t('settings.language')}</h2>
         <div className="grid grid-cols-2 gap-2">
@@ -181,6 +185,7 @@ export default function Settings() {
           {t('settings.zonesLink')}
         </Link>
       )}
+      {isPatient && <RedeemInvitationSection />}
       {isPatient && <CheckinSettingsSection patientId={profile.id} />}
       {isPatient && <HabitChangeToggle patientId={profile.id} />}
       {isPatient && <ExplainToggle patientId={profile.id} />}
