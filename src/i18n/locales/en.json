@@ -1353,5 +1353,45 @@
   },
   "consent": {
     "saveError": "Your consent could not be saved. Try again."
+  },
+  "invite": {
+    "title": "Invite",
+    "introDoctor": "Create a code so a patient can join you, or so a nurse or doctor can open their care team space.",
+    "introNurse": "Create a code so a patient can join you: they enter it in their settings.",
+    "forWho": "For whom?",
+    "kind": {
+      "patient": "A patient",
+      "nurse": "A nurse",
+      "doctor": "A doctor"
+    },
+    "sharePatients": "Also give them access to my patients",
+    "create": "Create a code",
+    "codeFor": "Code created ({{role}}):",
+    "codeHelp": "Valid for 7 days, single use. The person enters it in CrohnCare → Settings → \"I have an invitation code\". It will not be shown again.",
+    "copy": "Copy code",
+    "copied": "Code copied",
+    "share": "Share",
+    "shareText": "Your CrohnCare code ({{role}}): {{code}}. Open CrohnCare → Settings → \"I have an invitation code\". Valid for 7 days.",
+    "recent": "My recent codes",
+    "status": {
+      "active": "Active",
+      "used": "Used",
+      "expired": "Expired"
+    },
+    "revoke": "Revoke",
+    "revokeTitle": "Revoke this code?",
+    "revokeText": "It can no longer be used. You can create another one.",
+    "redeemTitle": "I have an invitation code",
+    "redeemIntro": "Your doctor, your nurse or the project team gave you a code: enter it here.",
+    "codeLabel": "Invitation code",
+    "redeem": "Confirm code",
+    "linked": "Done: your care professional can now follow your record.",
+    "errors": {
+      "invalid": "Unknown, expired or already used code. Ask for a new one.",
+      "wrongRole": "This code is for a patient account only.",
+      "hasCareTeam": "This account is already followed by a care team, so it cannot become a professional account. Create another account with a different email address.",
+      "tooMany": "You already have 20 active codes: revoke one or wait until they are used.",
+      "generic": "Something went wrong. Please try again."
+    }
   }
 }
