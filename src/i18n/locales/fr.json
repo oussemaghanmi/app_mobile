@@ -1393,5 +1393,44 @@
       "tooMany": "Vous avez déjà 20 codes actifs : retirez-en un ou attendez qu’ils servent.",
       "generic": "Une erreur est survenue. Réessayez."
     }
+  },
+  "admin": {
+    "title": "Administration",
+    "subtitle": "Donner les rôles médecin, infirmier ou patient",
+    "entryText": "Vous êtes administrateur : vous donnez les rôles médecin et infirmier aux comptes créés dans l'application.",
+    "open": "Ouvrir l'administration",
+    "howTitle": "Comment faire",
+    "how1": "La personne crée elle-même son compte dans l'application (elle est d'abord patient).",
+    "how2": "Cherchez-la ici par son nom ou son adresse e-mail.",
+    "how3": "Touchez le rôle à lui donner, puis confirmez. Elle voit son nouvel espace à sa prochaine ouverture de l'application.",
+    "search": "Rechercher un compte",
+    "searchPlaceholder": "Nom ou adresse e-mail",
+    "loading": "Chargement…",
+    "empty": "Aucun compte trouvé.",
+    "you": "(vous)",
+    "adminBadge": "Administrateur",
+    "roleFor": "Rôle de {{name}}",
+    "role": {
+      "patient": "Patient",
+      "nurse": "Infirmier",
+      "doctor": "Médecin"
+    },
+    "grantAdmin": "Nommer administrateur",
+    "revokeAdmin": "Retirer l'administration",
+    "confirm": "Confirmer",
+    "confirmRoleTitle": "Changer le rôle ?",
+    "confirmRoleText": "{{name}} aura le rôle « {{role}} ». Ses liens actuels avec l'équipe soignante qui ne correspondent plus à ce rôle seront retirés.",
+    "confirmGrantTitle": "Nommer administrateur ?",
+    "confirmGrantText": "{{name}} pourra donner les rôles et nommer d'autres administrateurs.",
+    "confirmRevokeTitle": "Retirer l'administration ?",
+    "confirmRevokeText": "{{name}} ne pourra plus gérer les rôles.",
+    "roleDone": "{{name}} a maintenant le rôle « {{role}} ».",
+    "adminGranted": "{{name}} est maintenant administrateur.",
+    "adminRevoked": "{{name}} n'est plus administrateur.",
+    "errors": {
+      "load": "Impossible de charger les comptes. Vérifiez la connexion.",
+      "generic": "Le changement n'a pas pu être enregistré. Réessayez.",
+      "self": "Vous ne pouvez pas retirer votre propre accès administrateur."
+    }
   }
 }

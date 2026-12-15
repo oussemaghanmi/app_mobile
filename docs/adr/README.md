@@ -36,3 +36,4 @@ nouveau qui le remplace (statut « Remplacé par ADR-XXXX »).
 | [0029](0029-site-vitrine-et-hebergement-render.md) | Site vitrine (FR/AR/EN) et hébergement sur Render, version web sous /app/ | Accepté |
 | [0030](0030-fournisseur-de-modele-groq-en-option.md) | Un second fournisseur de modèle (Groq), en option, pour la démonstration | Accepté (provisoire) |
 | [0031](0031-codes-invitation-soignants-et-patients.md) | Codes d'invitation : comptes soignants et affectations depuis l'application | Accepté |
+| [0032](0032-role-administrateur.md) | Rôle administrateur : donner les rôles depuis l'application | Accepté |

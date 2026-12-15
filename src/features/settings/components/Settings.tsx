@@ -11,6 +11,7 @@ import { ReliabilitySection } from '@/features/fiabilite/components/ReliabilityS
 import { FollowUpSetting } from '@/features/rappels/components/FollowUpSetting';
 import { ZoneMonitoringSection } from '@/features/surveillance/components/ZoneMonitoringSection';
 import { InviteSection } from '@/features/invitations/components/InviteSection';
+import { AdminEntry } from '@/features/admin/components/AdminEntry';
 import { RedeemInvitationSection } from '@/features/invitations/components/RedeemInvitationSection';
 import * as api from '../api';
 import {
@@ -132,6 +133,8 @@ export default function Settings() {
           {t('settings.save')}
         </button>
       </section>
+
+      <AdminEntry />
 
       {profile.role !== 'patient' && <InviteSection userRole={profile.role} />}
 
