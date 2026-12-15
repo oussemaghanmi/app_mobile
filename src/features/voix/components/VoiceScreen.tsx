@@ -16,7 +16,7 @@ const MAX_TEXT = 2000;
 
 /**
  * « Dites votre journée » (#197), première tranche : la personne ÉCRIT sa journée (le micro du clavier du téléphone
- * convient) ; le micro de CronCare et le choix des langues de dictée attendent l'essai sur téléphones (#195). Consentement
+ * convient) ; le micro de CrohnCare et le choix des langues de dictée attendent l'essai sur téléphones (#195). Consentement
  * d'abord (éteint par défaut). La fonction ne fait que PROPOSER ; rien n'est enregistré avant la confirmation.
  */
 export default function VoiceScreen() {

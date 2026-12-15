@@ -5,8 +5,10 @@
 #   bash scripts/mise-en-ligne.sh            # toutes les étapes, chacune demande confirmation
 #   bash scripts/mise-en-ligne.sh --dry-run  # affiche ce qui serait fait, sans rien envoyer
 #   bash scripts/mise-en-ligne.sh secrets protection   # seulement certaines étapes
+#   LLM_PROVIDER=groq bash scripts/mise-en-ligne.sh crohnbot   # clé Groq au lieu d'Anthropic (#270, démonstration)
 #
-# Étapes : secrets (5 secrets GitHub), crohnbot (clé du LLM dans les secrets Supabase), redirect (lien
+# Étapes : secrets (5 secrets GitHub), crohnbot (clé du LLM dans les secrets Supabase ; fournisseur : anthropic par défaut,
+# ou groq avec LLM_PROVIDER=groq), redirect (lien
 # « Mot de passe oublié » de l'APK, ADR-0009), protection (main et develop, 4 checks obligatoires), deploy
 # (migrations + Edge Function, sinon fait par deploy-supabase.yml au premier push sur main).
 #
@@ -17,7 +19,9 @@ set -euo pipefail
 
 REPO="oussemaghanmi/app_mobile"
 CHECKS='["quality", "database", "edge-functions", "secrets-scan"]'
-REDIRECT_URL="tn.croncare.app://reset-password"
+# Adresses où Supabase Auth peut renvoyer après un lien reçu par e-mail : APK (mot de passe oublié,
+# confirmation de l'inscription) et version web (Render, GitHub Pages ; ADR-0009, ADR-0029).
+REDIRECT_URLS="tn.croncare.app://reset-password,tn.croncare.app://login,https://crohncare.onrender.com/app/**,https://oussemaghanmi.github.io/app_mobile/app/**"
 ALL_STEPS=(secrets crohnbot redirect protection deploy)
 
 DRY_RUN=0
@@ -27,12 +31,15 @@ STEPS=()
 for arg in "$@"; do
   case "$arg" in
     --dry-run) DRY_RUN=1 ;;
-    -h | --help) sed -n '2,15p' "$0"; exit 0 ;;
+    -h | --help) sed -n '2,17p' "$0"; exit 0 ;;
     secrets | crohnbot | redirect | protection | deploy) STEPS+=("$arg") ;;
     *) echo "Argument inconnu : $arg (voir --help)" >&2; exit 2 ;;
   esac
 done
 [ ${#STEPS[@]} -eq 0 ] && STEPS=("${ALL_STEPS[@]}")
+# Fournisseur du modèle (#270) : anthropic (défaut) ou groq. Toute autre valeur est refusée ici, avant toute saisie.
+PROVIDER="${LLM_PROVIDER:-anthropic}"
+case "$PROVIDER" in anthropic | groq) ;; *) echo "LLM_PROVIDER doit valoir anthropic ou groq (reçu : $PROVIDER)" >&2; exit 2 ;; esac
 
 TMP_DIR="$(mktemp -d)"
 chmod 700 "$TMP_DIR"
@@ -77,7 +84,7 @@ if [ "$DRY_RUN" -eq 0 ]; then
   gh auth status > /dev/null 2>&1 || { echo "gh n'est pas authentifié : lancez « gh auth login »." >&2; exit 1; }
 fi
 
-say "CronCare : mise en ligne de $REPO (étapes : ${STEPS[*]})"
+say "CrohnCare : mise en ligne de $REPO (étapes : ${STEPS[*]})"
 [ "$DRY_RUN" -eq 1 ] && echo "Mode --dry-run : rien n'est envoyé."
 ask PROJECT_REF "Reference ID du projet Supabase (Project Settings → General)"
 [[ "$PROJECT_REF" =~ ^[a-z0-9]{6,40}$ ]] || { echo "Reference ID invalide : $PROJECT_REF" >&2; exit 1; }
@@ -101,47 +108,51 @@ step_secrets() {
 
 step_crohnbot() {
   say "2. Clé de CrohnBot (secret Supabase, jamais dans GitHub ni dans le front)"
-  confirm "Enregistrer ANTHROPIC_API_KEY dans les secrets du projet Supabase ?" || { echo "  ignoré"; return; }
+  local key_name="ANTHROPIC_API_KEY"
+  [ "$PROVIDER" = "groq" ] && key_name="GROQ_API_KEY"
+  confirm "Enregistrer $key_name et LLM_PROVIDER=$PROVIDER dans les secrets du projet Supabase ?" || { echo "  ignoré"; return; }
   [ -z "$ACCESS_TOKEN" ] && ask_secret ACCESS_TOKEN "SUPABASE_ACCESS_TOKEN (Account → Access Tokens)"
   local api_key env_file="$TMP_DIR/crohnbot.env"
-  ask_secret api_key "ANTHROPIC_API_KEY"
-  ( umask 077; printf 'ANTHROPIC_API_KEY=%s\n' "$api_key" > "$env_file" )
+  ask_secret api_key "$key_name"
+  ( umask 077; printf '%s=%s\nLLM_PROVIDER=%s\n' "$key_name" "$api_key" "$PROVIDER" > "$env_file" )
   if [ "$DRY_RUN" -eq 1 ]; then
     echo "  [dry-run] npx supabase secrets set --env-file <fichier temporaire> --project-ref $PROJECT_REF"
   else
     SUPABASE_ACCESS_TOKEN="$ACCESS_TOKEN" npx --yes supabase secrets set --env-file "$env_file" --project-ref "$PROJECT_REF"
   fi
   rm -f "$env_file"
-  echo "  OK : CrohnBot répondra après le déploiement de l'Edge Function (étape deploy)."
+  echo "  OK : fournisseur $PROVIDER. Les fonctions d'IA répondront après le déploiement des Edge Functions (étape deploy)."
+  [ "$PROVIDER" = "groq" ] && echo "  Rappel : Groq (offre gratuite) = DÉMONSTRATION seulement, aucune vraie donnée de santé (#252)."
 }
 
 step_redirect() {
-  say "3. Lien « Mot de passe oublié » de l'APK (ADR-0009) : ajout de $REDIRECT_URL aux Redirect URLs"
-  confirm "Ajouter cette URL à la configuration Auth du projet ?" || { echo "  ignoré"; return; }
+  say "3. Liens reçus par e-mail (mot de passe oublié, confirmation d'inscription) : Redirect URLs"
+  echo "  $REDIRECT_URLS" | tr ',' '\n' | sed 's/^ */  - /'
+  confirm "Ajouter ces URL à la configuration Auth du projet ?" || { echo "  ignoré"; return; }
   [ -z "$ACCESS_TOKEN" ] && ask_secret ACCESS_TOKEN "SUPABASE_ACCESS_TOKEN (Account → Access Tokens)"
   local api="https://api.supabase.com/v1/projects/$PROJECT_REF/config/auth"
   if [ "$DRY_RUN" -eq 1 ]; then
-    echo "  [dry-run] GET $api, puis PATCH uri_allow_list en ajoutant $REDIRECT_URL (liste existante conservée)"
+    echo "  [dry-run] GET $api, puis PATCH uri_allow_list en ajoutant les URL manquantes (liste existante conservée)"
     return
   fi
   local hdr="$TMP_DIR/auth.hdr" current new_list
   ( umask 077; printf 'Authorization: Bearer %s\n' "$ACCESS_TOKEN" > "$hdr" )
   if ! current="$(curl -fsS -H @"$hdr" "$api")"; then
-    echo "  Échec de lecture de la configuration Auth : ajoutez l'URL à la main (Authentication → URL Configuration)."
+    echo "  Échec de lecture de la configuration Auth : ajoutez les URL à la main (Authentication → URL Configuration)."
     return
   fi
-  new_list="$(printf '%s' "$current" | REDIRECT_URL="$REDIRECT_URL" node -e '
+  new_list="$(printf '%s' "$current" | REDIRECT_URLS="$REDIRECT_URLS" node -e '
     let s = ""; process.stdin.on("data", (c) => (s += c)).on("end", () => {
       const urls = String(JSON.parse(s).uri_allow_list || "").split(",").map((u) => u.trim()).filter(Boolean);
-      if (urls.includes(process.env.REDIRECT_URL)) { process.stdout.write(""); return; }
-      urls.push(process.env.REDIRECT_URL);
-      process.stdout.write(JSON.stringify({ uri_allow_list: urls.join(",") }));
+      const missing = process.env.REDIRECT_URLS.split(",").filter((u) => !urls.includes(u));
+      if (!missing.length) { process.stdout.write(""); return; }
+      process.stdout.write(JSON.stringify({ uri_allow_list: [...urls, ...missing].join(",") }));
     });')"
-  if [ -z "$new_list" ]; then echo "  Déjà présente : rien à faire."; return; fi
+  if [ -z "$new_list" ]; then echo "  Déjà présentes : rien à faire."; return; fi
   if curl -fsS -X PATCH -H @"$hdr" -H 'Content-Type: application/json' -d "$new_list" "$api" > /dev/null; then
-    echo "  OK : $REDIRECT_URL ajoutée (les URL existantes sont conservées)."
+    echo "  OK : URL ajoutées (les URL existantes sont conservées)."
   else
-    echo "  Échec de la mise à jour : ajoutez l'URL à la main (Authentication → URL Configuration → Redirect URLs)."
+    echo "  Échec de la mise à jour : ajoutez les URL à la main (Authentication → URL Configuration → Redirect URLs)."
   fi
 }
 

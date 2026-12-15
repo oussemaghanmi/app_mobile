@@ -1,5 +1,5 @@
 {
-  "app": "CronCare",
+  "app": "CrohnCare",
   "login": {
     "title": "Connexion",
     "email": "E-mail",
@@ -13,7 +13,7 @@
     "firstName": "Prénom",
     "passwordRules": "Au moins 6 caractères",
     "createAccount": "Créer mon compte",
-    "signupSuccess": "Compte créé ! Vérifiez votre boîte de réception pour confirmer votre adresse e-mail.",
+    "signupSuccess": "Compte créé ! Ouvrez l'e-mail de confirmation sur ce téléphone (pensez aux courriers indésirables), puis touchez le lien : l'application s'ouvre et vous connecte.",
     "alreadyHaveAccount": "Déjà un compte ? Se connecter",
     "noAccount": "Pas encore de compte ? S'inscrire",
     "forgotPasswordLink": "Mot de passe oublié ?",
@@ -90,10 +90,10 @@
     "confirmDeleteAccount": "Votre compte et l'ensemble de vos données associées seront définitivement supprimés. Cette action est irréversible.",
     "journalDeleted": "Journal et symptômes supprimés.",
     "about": "À propos",
-    "aboutText": "CronCare accompagne les patients atteints de la maladie de Crohn en Tunisie. Projet de fin d'études.",
+    "aboutText": "CrohnCare accompagne les patients atteints de la maladie de Crohn en Tunisie. Projet de fin d'études.",
     "logout": "Se déconnecter",
     "exportError": "L'export a échoué. Vos données n'ont pas été téléchargées. Réessayez plus tard.",
-    "deleteAccountHasHistory": "Votre compte contient des prescriptions ou des observations qui font partie du dossier de patients : il ne peut pas être supprimé ici. Contactez l’équipe CronCare.",
+    "deleteAccountHasHistory": "Votre compte contient des prescriptions ou des observations qui font partie du dossier de patients : il ne peut pas être supprimé ici. Contactez l’équipe CrohnCare.",
     "circleLink": "Mon cercle de soins",
     "zonesLink": "Mes zones de sécurité",
     "devicesLink": "Mes appareils et mes mesures importées"
@@ -358,7 +358,7 @@
       },
       "adherence": {
         "title": "Bien prendre son traitement",
-        "text": "Prenez votre traitement même quand vous allez bien : c'est ce qui aide à éviter les poussées. N'arrêtez jamais et ne modifiez jamais un médicament sans l'avis de votre médecin. Les rappels de CronCare sont là pour vous aider."
+        "text": "Prenez votre traitement même quand vous allez bien : c'est ce qui aide à éviter les poussées. N'arrêtez jamais et ne modifiez jamais un médicament sans l'avis de votre médecin. Les rappels de CrohnCare sont là pour vous aider."
       }
     },
     "living": {
@@ -639,7 +639,7 @@
   },
   "reminders": {
     "title": "💊 C'est l'heure de votre traitement",
-    "body": "{{medication}} — {{dosage}}. Ouvrez CronCare pour indiquer la prise.",
+    "body": "{{medication}} — {{dosage}}. Ouvrez CrohnCare pour indiquer la prise.",
     "webOnly": "Les rappels fonctionnent dans l'application Android installée, pas dans le navigateur.",
     "denied": "Les notifications sont bloquées : autorisez-les dans les paramètres du téléphone pour recevoir les rappels.",
     "followUpTitle": "Prise à cocher",
@@ -873,7 +873,7 @@
     "limit": "Certains téléphones arrêtent les applications en arrière-plan malgré ces réglages. Si un rappel arrive en retard, signalez-le à l'équipe.",
     "notifications": {
       "title": "Notifications",
-      "ok": "Les notifications de CronCare sont autorisées.",
+      "ok": "Les notifications de CrohnCare sont autorisées.",
       "problem": "Les notifications sont bloquées : aucun rappel ni aucune vérification ne s'affichera.",
       "fix": "Autoriser les notifications"
     },
@@ -885,8 +885,8 @@
     },
     "battery": {
       "title": "Économie de batterie",
-      "ok": "CronCare n'est pas limitée par l'économie de batterie.",
-      "problem": "L'économie de batterie peut retarder ou bloquer les rappels sur certains téléphones. Vous pouvez choisir « Ne pas optimiser » pour CronCare.",
+      "ok": "CrohnCare n'est pas limitée par l'économie de batterie.",
+      "problem": "L'économie de batterie peut retarder ou bloquer les rappels sur certains téléphones. Vous pouvez choisir « Ne pas optimiser » pour CrohnCare.",
       "fix": "Ouvrir les réglages de batterie"
     }
   },
@@ -1174,12 +1174,12 @@
   },
   "healthImport": {
     "title": "Importer depuis Health Connect",
-    "text": "Les mesures enregistrées par vos montres et appareils (via leurs applications) dans Health Connect peuvent être copiées dans CronCare.",
+    "text": "Les mesures enregistrées par vos montres et appareils (via leurs applications) dans Health Connect peuvent être copiées dans CrohnCare.",
     "enable": "Configurer l'import",
     "accept": "J'ai compris, autoriser la lecture",
     "chooseTypes": "Mesures à importer",
     "info": {
-      "what": "Lu : seulement les types que vous cochez, en lecture ; CronCare n'écrit rien dans Health Connect.",
+      "what": "Lu : seulement les types que vous cochez, en lecture ; CrohnCare n'écrit rien dans Health Connect.",
       "who": "Vu par : vous et vos soignants affectés ; jamais vos proches.",
       "when": "Quand : à l'ouverture de l'application et sur demande, jamais en arrière-plan ; la première fois, les 30 derniers jours.",
       "stop": "Vous pouvez arrêter à tout moment ; les autorisations se retirent dans Health Connect."
@@ -1195,11 +1195,11 @@
     "report": "{{imported}} mesure(s) importée(s), {{ignored}} ignorée(s).",
     "ios": {
       "title": "Importer depuis Apple Santé",
-      "text": "Les mesures enregistrées par votre montre et vos appareils dans l'application Santé peuvent être copiées dans CronCare.",
+      "text": "Les mesures enregistrées par votre montre et vos appareils dans l'application Santé peuvent être copiées dans CrohnCare.",
       "unavailable": "Apple Santé n'est pas disponible sur cet appareil.",
       "stopText": "Plus aucune mesure ne sera copiée. Les mesures déjà importées restent ; vous pouvez les supprimer dans « Mes mesures ». Les réglages vont s'ouvrir : retirez l'accès dans Santé → Accès aux données.",
       "denied": "Aucun type choisi : rien n'est importé.",
-      "empty": "Aucune donnée lue : si vous avez des mesures dans Santé, vérifiez dans Réglages → Santé → Accès aux données que CronCare est autorisée (Apple ne dit pas à l'application si l'accès est refusé)."
+      "empty": "Aucune donnée lue : si vous avez des mesures dans Santé, vérifiez dans Réglages → Santé → Accès aux données que CrohnCare est autorisée (Apple ne dit pas à l'application si l'accès est refusé)."
     },
     "partialDenied": "Certaines autorisations ont été retirées : {{types}}. Elles se modifient dans Health Connect."
   },
@@ -1307,7 +1307,7 @@
     "consentSent": "Ce qui est envoyé à un service d'intelligence artificielle : le texte de votre phrase, et le nom et l'heure des prises du jour pas encore cochées.",
     "consentNever": "Jamais envoyés : votre nom, vos autres données de santé, votre journal privé.",
     "consentKept": "Votre phrase et la réponse ne sont pas conservées. Rien n'est enregistré sans votre confirmation.",
-    "consentKeyboard": "Pour dicter, utilisez le micro du clavier de votre téléphone : CronCare ne reçoit que le texte écrit dans le champ.",
+    "consentKeyboard": "Pour dicter, utilisez le micro du clavier de votre téléphone : CrohnCare ne reçoit que le texte écrit dans le champ.",
     "accept": "J'accepte",
     "manual": "Saisir à la main",
     "label": "Votre journée en une phrase",
@@ -1353,5 +1353,45 @@
   },
   "consent": {
     "saveError": "Le consentement n'a pas pu être enregistré. Réessayez."
+  },
+  "invite": {
+    "title": "Inviter",
+    "introDoctor": "Créez un code pour qu'un patient vous rejoigne, ou pour qu'un infirmier ou un médecin ouvre son espace soignant.",
+    "introNurse": "Créez un code pour qu'un patient vous rejoigne : il le saisit dans ses paramètres.",
+    "forWho": "Pour qui ?",
+    "kind": {
+      "patient": "Un patient",
+      "nurse": "Un infirmier ou une infirmière",
+      "doctor": "Un médecin"
+    },
+    "sharePatients": "Lui confier aussi mes patients",
+    "create": "Créer un code",
+    "codeFor": "Code créé ({{role}}) :",
+    "codeHelp": "Valable 7 jours, une seule fois. La personne l'entre dans CrohnCare → Paramètres → « J'ai un code d'invitation ». Il ne sera plus affiché ensuite.",
+    "copy": "Copier le code",
+    "copied": "Code copié",
+    "share": "Partager",
+    "shareText": "Votre code CrohnCare ({{role}}) : {{code}}. Ouvrez CrohnCare → Paramètres → « J'ai un code d'invitation ». Valable 7 jours.",
+    "recent": "Mes derniers codes",
+    "status": {
+      "active": "Actif",
+      "used": "Utilisé",
+      "expired": "Expiré"
+    },
+    "revoke": "Retirer",
+    "revokeTitle": "Retirer ce code ?",
+    "revokeText": "Il ne pourra plus être utilisé. Vous pourrez en créer un autre.",
+    "redeemTitle": "J'ai un code d'invitation",
+    "redeemIntro": "Votre médecin, votre infirmier ou l'équipe du projet vous a donné un code : entrez-le ici.",
+    "codeLabel": "Code d'invitation",
+    "redeem": "Valider le code",
+    "linked": "C’est fait : votre soignant peut maintenant suivre votre dossier.",
+    "errors": {
+      "invalid": "Code inconnu, expiré ou déjà utilisé. Demandez un nouveau code.",
+      "wrongRole": "Ce code est réservé à un compte patient.",
+      "hasCareTeam": "Ce compte est déjà suivi par des soignants : il ne peut pas devenir un compte soignant. Créez un autre compte avec une autre adresse e-mail.",
+      "tooMany": "Vous avez déjà 20 codes actifs : retirez-en un ou attendez qu’ils servent.",
+      "generic": "Une erreur est survenue. Réessayez."
+    }
   }
 }

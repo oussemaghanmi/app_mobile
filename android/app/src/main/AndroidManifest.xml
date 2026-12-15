@@ -28,6 +28,8 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="tn.croncare.app" android:host="reset-password" />
+                <!-- Confirmation de l'inscription : le lien rouvre l'application et connecte le compte. -->
+                <data android:scheme="tn.croncare.app" android:host="login" />
             </intent-filter>
 
         </activity>

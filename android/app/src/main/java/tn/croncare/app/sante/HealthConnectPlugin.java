@@ -57,7 +57,7 @@ import org.json.JSONException;
 )
 public class HealthConnectPlugin extends Plugin {
 
-    /** Types de mesure CronCare (codes de measurement_types) → permission Health Connect. */
+    /** Types de mesure CrohnCare (codes de measurement_types) → permission Health Connect. */
     static final Map<String, String> PERMISSIONS = new LinkedHashMap<>();
 
     static {
@@ -282,7 +282,7 @@ public class HealthConnectPlugin extends Plugin {
     }
 
     /**
-     * Une mesure normalisée : type CronCare, référence stable (pour le dédoublonnage), application d'origine, heure,
+     * Une mesure normalisée : type CrohnCare, référence stable (pour le dédoublonnage), application d'origine, heure,
      * valeurs et unité. Aucune coordonnée, aucun nom de personne.
      */
     @RequiresApi(api = Build.VERSION_CODES.UPSIDE_DOWN_CAKE)

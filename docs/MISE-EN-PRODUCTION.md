@@ -38,6 +38,8 @@ Suivre `docs/BOARD.md` de l'étape 1 à 7. Vérification finale : assigner une i
    npx supabase secrets set ANTHROPIC_API_KEY=<votre clé> --project-ref <ref>
    ```
    Tant que la clé manque, CrohnBot affiche « pas encore disponible » et ne consomme aucun message du quota (PR #53).
+   Sans rien acheter : `LLM_PROVIDER=groq bash scripts/mise-en-ligne.sh crohnbot` avec une clé Groq (démonstration seulement,
+   environ 100 requêtes par jour pour tous ; ADR-0030).
 4. Déploiement : automatique par `deploy-supabase.yml` au premier push sur `main` (étape 5), ou à la main :
    ```bash
    npx supabase db push --project-ref <ref>

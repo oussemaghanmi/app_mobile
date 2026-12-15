@@ -36,7 +36,7 @@ const WHITE = '#ffffff';
 const cream = token('cream');
 const ink = token('ink');
 
-describe('Contrastes du thème CronCare', () => {
+describe('Contrastes du thème CrohnCare', () => {
   it.each([
     ['texte ink sur blanc', ink, WHITE],
     ['texte ink sur crème', ink, cream],

@@ -1,11 +1,11 @@
 // Edge Function CrohnBot : vérifie le JWT, applique le quota quotidien, appelle l'API Claude.
 // N'envoie au modèle QUE le message et l'historique de la conversation : aucune donnée de santé,
-// jamais le journal privé. Secrets : ANTHROPIC_API_KEY (obligatoire), CROHNBOT_MODEL (optionnel).
-import Anthropic from 'npm:@anthropic-ai/sdk@1.8.0';
+// jamais le journal privé. Secrets : ANTHROPIC_API_KEY (ou GROQ_API_KEY avec LLM_PROVIDER=groq, #270), CROHNBOT_MODEL (optionnel).
 import { createClient } from 'npm:@supabase/supabase-js@2.119.0';
+import { LlmError, complete, llmApiKey, modelFor } from '../_shared/llm.ts';
 import { LANGS, systemPrompt, type Lang } from './prompt.ts';
 
-const MODEL = Deno.env.get('CROHNBOT_MODEL') || 'claude-haiku-5-5';
+const MODEL = () => modelFor('CROHNBOT_MODEL', { anthropic: 'claude-haiku-5-5', groq: 'qwen/qwen3.8-27b' });
 const DAILY_LIMIT = 30;
 const MAX_HISTORY = 20; // messages conservés (le reste est ignoré côté client et serveur)
 const MAX_CHARS = 2000; // par message
@@ -65,7 +65,7 @@ Deno.serve(async (req) => {
   if (!payload) return json(400, { error: 'invalid_request' });
 
   // 3. Service configuré ? Vérifié AVANT le quota : un service indisponible ne coûte aucun des 30 messages du jour.
-  const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
+  const apiKey = llmApiKey();
   if (!apiKey) return json(503, { error: 'not_configured' });
 
   // 4. Quota quotidien (incrément atomique en base, avec le JWT de l'utilisateur).
@@ -76,28 +76,21 @@ Deno.serve(async (req) => {
   if (remaining === -1) return json(429, { error: 'daily_limit', remaining: 0 });
 
   // 5. Appel du modèle : uniquement le prompt système et la conversation.
-  const anthropic = new Anthropic({ apiKey, maxRetries: 2, timeout: 60_000 });
-
   try {
-    const response = await anthropic.messages.create({
-      model: MODEL,
-      max_tokens: 2048,
-      output_config: { effort: 'low' }, // conversation courte : réponses rapides et peu coûteuses
+    const result = await complete(apiKey, {
+      model: MODEL(),
+      maxTokens: 2048,
+      lowEffort: true, // conversation courte : réponses rapides et peu coûteuses
       system: systemPrompt(payload.lang),
       messages: payload.messages,
     });
 
-    if (response.stop_reason === 'refusal') return json(200, { reply: null, refused: true, remaining });
-    const reply = response.content
-      .flatMap((block) => (block.type === 'text' ? [block.text] : []))
-      .join('\n')
-      .trim();
-    return json(200, { reply, truncated: response.stop_reason === 'max_tokens', remaining });
+    if (result.stop === 'refusal') return json(200, { reply: null, refused: true, remaining });
+    return json(200, { reply: result.text, truncated: result.stop === 'max_tokens', remaining });
   } catch (error) {
-    if (error instanceof Anthropic.RateLimitError) return json(503, { error: 'busy', remaining });
-    if (error instanceof Anthropic.AuthenticationError)
+    if (error instanceof LlmError && error.kind === 'busy') return json(503, { error: 'busy', remaining });
+    if (error instanceof LlmError && error.kind === 'auth')
       return json(503, { error: 'not_configured', remaining });
-    if (error instanceof Anthropic.APIError) return json(502, { error: 'upstream', remaining });
     return json(502, { error: 'upstream', remaining });
   }
 });

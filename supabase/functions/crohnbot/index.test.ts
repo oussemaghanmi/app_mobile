@@ -57,6 +57,52 @@ const fakeAnthropic = Deno.serve({ port: 0, onListen() {} }, async (req) => {
   return Response.json(body, { status, headers: { 'x-should-retry': 'false', ...headers } });
 });
 
+// ---------- Fournisseur Groq (#270) : mêmes garde-fous, autre modèle, FAUX serveur local ----------
+type GroqReply = { status: number; body: unknown; headers?: Record<string, string> };
+const groqState: { next: GroqReply; received: Record<string, any>[] } = {
+  next: { status: 200, body: {} },
+  received: [],
+};
+const fakeGroq = Deno.serve({ port: 0, onListen() {} }, async (req) => {
+  if (new URL(req.url).pathname !== '/openai/v1/chat/completions') return new Response('nf', { status: 404 });
+  groqState.received.push(await req.json());
+  return Response.json(groqState.next.body, {
+    status: groqState.next.status,
+    headers: groqState.next.headers,
+  });
+});
+const groqText = (content: string | null, finish = 'stop'): GroqReply => ({
+  status: 200,
+  body: { choices: [{ index: 0, message: { role: 'assistant', content }, finish_reason: finish }] },
+});
+const groqTool = (name: string, args: unknown): GroqReply => ({
+  status: 200,
+  body: {
+    choices: [
+      {
+        index: 0,
+        message: {
+          role: 'assistant',
+          content: null,
+          tool_calls: [{ id: 'c1', type: 'function', function: { name, arguments: JSON.stringify(args) } }],
+        },
+        finish_reason: 'tool_calls',
+      },
+    ],
+  },
+});
+const groqError = (status: number): GroqReply => ({
+  status,
+  body: { error: { message: 'détail du fournisseur' } },
+  headers: { 'retry-after': '0' },
+});
+const asGroq = () => {
+  Deno.env.set('LLM_PROVIDER', 'groq');
+  Deno.env.set('GROQ_API_KEY', 'cle-groq-de-test');
+  Deno.env.set('GROQ_BASE_URL', `http://127.0.0.1:${fakeGroq.addr.port}/openai/v1`);
+  groqState.received = [];
+};
+
 // ---------- Charger la fonction en capturant son handler (le code de production n'est pas modifié) ----------
 Deno.env.set('SUPABASE_URL', `http://127.0.0.1:${fakeSupabase.addr.port}`);
 Deno.env.set('SUPABASE_ANON_KEY', 'anon-key-de-test');
@@ -98,6 +144,7 @@ const reset = () => {
   anthropicState.next = textMessage('end_turn');
   anthropicState.received = [];
   Deno.env.set('ANTHROPIC_API_KEY', 'cle-de-test');
+  Deno.env.delete('LLM_PROVIDER');
 };
 const t = (name: string, fn: () => Promise<void> | void) =>
   Deno.test({
@@ -279,3 +326,78 @@ globalThis.addEventListener('unload', () => {
   fakeSupabase.shutdown();
   fakeAnthropic.shutdown();
 });
+
+t('Groq : la réponse est renvoyée, modèle Groq par défaut, jamais d’appel à Anthropic', async () => {
+  asGroq();
+  groqState.next = groqText('  Mangez des fruits cuits. ');
+  const res = await call();
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), {
+    reply: 'Mangez des fruits cuits.',
+    truncated: false,
+    remaining: LIMIT - 1,
+  });
+  assert.equal(anthropicState.received.length, 0);
+  assert.equal(groqState.received.length, 1);
+  const sent = groqState.received[0];
+  assert.equal(sent.model, 'qwen/qwen3.8-27b');
+  assert.deepEqual(Object.keys(sent).sort(), ['max_tokens', 'messages', 'model']);
+  assert.equal(sent.messages[0].role, 'system');
+  assert.deepEqual(sent.messages.slice(1), valid.messages);
+});
+t('Groq : CROHNBOT_MODEL change le modèle', async () => {
+  asGroq();
+  Deno.env.set('CROHNBOT_MODEL', 'autre-modele-groq');
+  groqState.next = groqText('ok');
+  await call();
+  Deno.env.delete('CROHNBOT_MODEL');
+  assert.equal(groqState.received[0].model, 'autre-modele-groq');
+});
+t(
+  'Groq : CONFIDENTIALITÉ : ni identité, ni e-mail, ni JWT, ni clé ne partent vers le fournisseur',
+  async () => {
+    asGroq();
+    groqState.next = groqText('ok');
+    await call();
+    const wire = JSON.stringify(groqState.received).toLowerCase();
+    for (const secret of [
+      USER.email,
+      USER.id,
+      GOOD_JWT,
+      'private_journal',
+      'anon-key-de-test',
+      'cle-groq-de-test',
+    ])
+      assert.equal(wire.includes(secret.toLowerCase()), false, `« ${secret} » envoyé`);
+  },
+);
+t('Groq choisi mais seule la clé Anthropic existe : 503 not_configured, quota intact', async () => {
+  asGroq();
+  Deno.env.delete('GROQ_API_KEY');
+  const res = await call();
+  assert.equal(res.status, 503);
+  assert.equal((await res.json()).error, 'not_configured');
+  assert.equal(anthropicState.received.length + groqState.received.length, 0);
+  assert.equal(supabaseState.quotaCalls, 0);
+});
+t('Groq : refus, réponse tronquée', async () => {
+  asGroq();
+  groqState.next = groqText('', 'content_filter');
+  assert.deepEqual(await (await call()).json(), { reply: null, refused: true, remaining: LIMIT - 1 });
+  groqState.next = groqText('début', 'length');
+  assert.equal((await (await call()).json()).truncated, true);
+});
+for (const [name, status, expected, error] of [
+  ['clé refusée', 401, 503, 'not_configured'],
+  ['limite de débit', 429, 503, 'busy'],
+  ['erreur du fournisseur', 500, 502, 'upstream'],
+] as const)
+  t(`Groq, ${name} : ${expected} ${error}, sans détail du fournisseur`, async () => {
+    asGroq();
+    groqState.next = groqError(status);
+    const res = await call();
+    assert.equal(res.status, expected);
+    const text = await res.text();
+    assert.equal((JSON.parse(text) as { error: string }).error, error);
+    assert.ok(!text.includes('détail du fournisseur'));
+  });

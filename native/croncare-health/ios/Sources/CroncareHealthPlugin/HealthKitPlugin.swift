@@ -23,7 +23,7 @@ public class HealthKitPlugin: CAPPlugin, CAPBridgedPlugin {
     private let requestedKey = "croncare.healthKit.requested"
     private static let maxSamples = 10_000
 
-    // Types CronCare (codes de measurement_types) → types HealthKit lus.
+    // Types CrohnCare (codes de measurement_types) → types HealthKit lus.
     private func readTypes(_ type: String) -> [HKObjectType] {
         switch type {
         case "heart_rate": return [HKQuantityType.quantityType(forIdentifier: .heartRate)].compactMap { $0 }

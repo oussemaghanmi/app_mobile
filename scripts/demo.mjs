@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// « npm run demo » : CronCare sur votre PC et votre téléphone, en une commande, SANS compte en ligne.
+// « npm run demo » : CrohnCare sur votre PC et votre téléphone, en une commande, SANS compte en ligne.
 //   1. démarre une base Supabase LOCALE (Docker) et y installe toutes les migrations (les données locales sont
 //      remises à zéro, sauf avec --keep) ;
 //   2. crée des comptes de démonstration et des données fictives (aucune vraie donnée de patient) ;

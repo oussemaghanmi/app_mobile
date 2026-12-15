@@ -745,6 +745,58 @@ export type Database = {
           },
         ];
       };
+      invitations: {
+        Row: {
+          code_hash: string;
+          created_at: string;
+          created_by: string;
+          expires_at: string;
+          id: string;
+          kind: string;
+          share_patients: boolean;
+          used_at: string | null;
+          used_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          code_hash: string;
+          created_at?: string;
+          created_by: string;
+          expires_at?: string;
+          id?: string;
+          kind: string;
+          share_patients?: boolean;
+          used_at?: string | null;
+          used_by?: string | null;
+        };
+        Update: {
+          code_hash?: string;
+          created_at?: string;
+          created_by?: string;
+          expires_at?: string;
+          id?: string;
+          kind?: string;
+          share_patients?: boolean;
+          used_at?: string | null;
+          used_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'invitations_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'invitations_used_by_fkey';
+            columns: ['used_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       live_locations: {
         Row: {
           accuracy_m: number | null;
@@ -1769,6 +1821,7 @@ export type Database = {
         Returns: string;
       };
       create_monitoring_key: { Args: Record<PropertyKey, never>; Returns: string };
+      create_invitation: { Args: { p_kind: string; p_share_patients?: boolean }; Returns: string };
       create_n1_experiment: {
         Args: {
           p_blocks?: number;
@@ -1857,6 +1910,7 @@ export type Database = {
       purge_stale_drug_candidates: { Args: { p_age?: unknown }; Returns: number };
       record_alert_dispatch: { Args: { p_event: string; p_recipients: number }; Returns: undefined };
       redeem_device_enrollment: { Args: { p_token: string }; Returns: string };
+      redeem_invitation: { Args: { p_code: string }; Returns: string };
       register_device_token: { Args: { p_platform: string; p_token: string }; Returns: undefined };
       search_passages: {
         Args: { p_document: string; p_limit?: number; p_query: string };

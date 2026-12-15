@@ -1,5 +1,5 @@
 {
-  "app": "CronCare",
+  "app": "CrohnCare",
   "login": {
     "title": "Sign in",
     "email": "Email",
@@ -13,7 +13,7 @@
     "firstName": "First name",
     "passwordRules": "At least 6 characters",
     "createAccount": "Create account",
-    "signupSuccess": "Account created! Please check your email to confirm your account.",
+    "signupSuccess": "Account created! Open the confirmation email on this phone (check your spam folder too), then tap the link: the app opens and signs you in.",
     "alreadyHaveAccount": "Already have an account? Sign in",
     "noAccount": "Don't have an account? Sign up",
     "forgotPasswordLink": "Forgot password?",
@@ -90,10 +90,10 @@
     "confirmDeleteAccount": "Your account and all associated data will be permanently deleted. This action cannot be undone.",
     "journalDeleted": "Journal and symptoms deleted.",
     "about": "About",
-    "aboutText": "CronCare supports Crohn's disease patients in Tunisia. Final-year project.",
+    "aboutText": "CrohnCare supports Crohn's disease patients in Tunisia. Final-year project.",
     "logout": "Sign out",
     "exportError": "The export failed. Your data was not downloaded. Please try again later.",
-    "deleteAccountHasHistory": "Your account contains prescriptions or notes that are part of patients' records, so it cannot be deleted here. Please contact the CronCare team.",
+    "deleteAccountHasHistory": "Your account contains prescriptions or notes that are part of patients' records, so it cannot be deleted here. Please contact the CrohnCare team.",
     "circleLink": "My care circle",
     "zonesLink": "My safety zones",
     "devicesLink": "My devices and imported measurements"
@@ -358,7 +358,7 @@
       },
       "adherence": {
         "title": "Taking your treatment well",
-        "text": "Keep taking your treatment even when you feel well: that is what helps prevent flares. Never stop or change a medicine without your doctor's advice. CronCare reminders are there to help."
+        "text": "Keep taking your treatment even when you feel well: that is what helps prevent flares. Never stop or change a medicine without your doctor's advice. CrohnCare reminders are there to help."
       }
     },
     "living": {
@@ -639,7 +639,7 @@
   },
   "reminders": {
     "title": "💊 Time for your treatment",
-    "body": "{{medication}} — {{dosage}}. Open CronCare to record the dose.",
+    "body": "{{medication}} — {{dosage}}. Open CrohnCare to record the dose.",
     "webOnly": "Reminders work in the installed Android app, not in the browser.",
     "denied": "Notifications are blocked: allow them in your phone settings to receive reminders.",
     "followUpTitle": "Dose to check off",
@@ -873,7 +873,7 @@
     "limit": "Some phones stop background apps despite these settings. If a reminder arrives late, please tell the team.",
     "notifications": {
       "title": "Notifications",
-      "ok": "CronCare notifications are allowed.",
+      "ok": "CrohnCare notifications are allowed.",
       "problem": "Notifications are blocked: no reminder or check will be shown.",
       "fix": "Allow notifications"
     },
@@ -885,8 +885,8 @@
     },
     "battery": {
       "title": "Battery saver",
-      "ok": "CronCare is not restricted by battery saving.",
-      "problem": "Battery saving can delay or block reminders on some phones. You can choose \"Don't optimise\" for CronCare.",
+      "ok": "CrohnCare is not restricted by battery saving.",
+      "problem": "Battery saving can delay or block reminders on some phones. You can choose \"Don't optimise\" for CrohnCare.",
       "fix": "Open battery settings"
     }
   },
@@ -1174,12 +1174,12 @@
   },
   "healthImport": {
     "title": "Import from Health Connect",
-    "text": "Measurements recorded by your watches and devices (through their apps) in Health Connect can be copied into CronCare.",
+    "text": "Measurements recorded by your watches and devices (through their apps) in Health Connect can be copied into CrohnCare.",
     "enable": "Set up import",
     "accept": "I understand, allow reading",
     "chooseTypes": "Measurements to import",
     "info": {
-      "what": "Read: only the types you tick, read-only; CronCare writes nothing to Health Connect.",
+      "what": "Read: only the types you tick, read-only; CrohnCare writes nothing to Health Connect.",
       "who": "Seen by: you and your assigned caregivers; never your loved ones.",
       "when": "When: when the app opens and on request, never in the background; the first time, the last 30 days.",
       "stop": "You can stop at any time; permissions are removed in Health Connect."
@@ -1195,11 +1195,11 @@
     "report": "{{imported}} measurement(s) imported, {{ignored}} ignored.",
     "ios": {
       "title": "Import from Apple Health",
-      "text": "Measurements recorded by your watch and devices in the Health app can be copied into CronCare.",
+      "text": "Measurements recorded by your watch and devices in the Health app can be copied into CrohnCare.",
       "unavailable": "Apple Health is not available on this device.",
       "stopText": "No more measurements will be copied. Measurements already imported stay; you can delete them in \"My measurements\". Settings will open: remove access in Health → Data Access.",
       "denied": "No type chosen: nothing is imported.",
-      "empty": "No data read: if you have measurements in Health, check in Settings → Health → Data Access that CronCare is allowed (Apple does not tell the app when access is denied)."
+      "empty": "No data read: if you have measurements in Health, check in Settings → Health → Data Access that CrohnCare is allowed (Apple does not tell the app when access is denied)."
     },
     "partialDenied": "Some permissions were withdrawn: {{types}}. They can be changed in Health Connect."
   },
@@ -1307,7 +1307,7 @@
     "consentSent": "What is sent to an artificial intelligence service: the text of your sentence, and the name and time of today's medicine intakes not yet ticked.",
     "consentNever": "Never sent: your name, your other health data, your private journal.",
     "consentKept": "Your sentence and the answer are not kept. Nothing is saved without your confirmation.",
-    "consentKeyboard": "To dictate, use the microphone of your phone's keyboard: CronCare only receives the text written in the field.",
+    "consentKeyboard": "To dictate, use the microphone of your phone's keyboard: CrohnCare only receives the text written in the field.",
     "accept": "I agree",
     "manual": "Enter by hand",
     "label": "Your day in one sentence",
@@ -1353,5 +1353,45 @@
   },
   "consent": {
     "saveError": "Your consent could not be saved. Try again."
+  },
+  "invite": {
+    "title": "Invite",
+    "introDoctor": "Create a code so a patient can join you, or so a nurse or doctor can open their care team space.",
+    "introNurse": "Create a code so a patient can join you: they enter it in their settings.",
+    "forWho": "For whom?",
+    "kind": {
+      "patient": "A patient",
+      "nurse": "A nurse",
+      "doctor": "A doctor"
+    },
+    "sharePatients": "Also give them access to my patients",
+    "create": "Create a code",
+    "codeFor": "Code created ({{role}}):",
+    "codeHelp": "Valid for 7 days, single use. The person enters it in CrohnCare → Settings → \"I have an invitation code\". It will not be shown again.",
+    "copy": "Copy code",
+    "copied": "Code copied",
+    "share": "Share",
+    "shareText": "Your CrohnCare code ({{role}}): {{code}}. Open CrohnCare → Settings → \"I have an invitation code\". Valid for 7 days.",
+    "recent": "My recent codes",
+    "status": {
+      "active": "Active",
+      "used": "Used",
+      "expired": "Expired"
+    },
+    "revoke": "Revoke",
+    "revokeTitle": "Revoke this code?",
+    "revokeText": "It can no longer be used. You can create another one.",
+    "redeemTitle": "I have an invitation code",
+    "redeemIntro": "Your doctor, your nurse or the project team gave you a code: enter it here.",
+    "codeLabel": "Invitation code",
+    "redeem": "Confirm code",
+    "linked": "Done: your care professional can now follow your record.",
+    "errors": {
+      "invalid": "Unknown, expired or already used code. Ask for a new one.",
+      "wrongRole": "This code is for a patient account only.",
+      "hasCareTeam": "This account is already followed by a care team, so it cannot become a professional account. Create another account with a different email address.",
+      "tooMany": "You already have 20 active codes: revoke one or wait until they are used.",
+      "generic": "Something went wrong. Please try again."
+    }
   }
 }
